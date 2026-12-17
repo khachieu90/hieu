@@ -23,9 +23,11 @@
 
 ## 4. Công thức nội dung (tóm tắt, chi tiết ở `hoc-34-kenh.md`)
 1. Có người bị thiệt, có con số tiền cụ thể trong phần mở đầu.
-2. Slide 1 vào thẳng xung đột, không chào hỏi.
+2. Slide 1 là câu thoại gắt nhất của tập, không chào hỏi.
 3. Nhịp 6 bước: buộc tội → con số tiền → người đứng giữa né tránh → phản bác bằng sự thật → câu chốt → cắt trước bí mật.
 4. Làm theo tập / phần. "Phần 1" là tập thử: chỉ làm tiếp ý tưởng nào nổ.
 5. Dài trên 1 phút (20–35 slide).
-6. Không xen bài bán hàng vào kênh truyện.
+6. Không xen bài bán hàng, video tổng hợp nhiều truyện hay nội dung ngoài chủ đề vào kênh truyện.
+8. Ảnh tĩnh + máy quay nhẹ: khoảng 60% slide đứng yên, mỗi slide một chuyển động, cao trào là cận cảnh phóng nhanh (chi tiết `hoc-manga-may-quay.md`).
+9. Mỗi ảnh tạo ra dùng được nhiều slide: thoại liền nhau chung ảnh, cận cảnh cắt từ toàn cảnh.
 7. Không bỏ cuộc trước khi thử ít nhất hai định dạng.

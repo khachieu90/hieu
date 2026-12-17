@@ -11,7 +11,7 @@ Báo cáo đầy đủ: Claude Doc, tab "Panel tĩnh + máy quay".
 - Chuyển cảnh: cắt thẳng là chính; nền đen 0,3s trước cao trào; thẻ chữ toàn màn hình; mờ dần chỉ ở cảnh kết.
 - Cao trào = cận cảnh + zoom nhanh. 2–3 điểm "sướng" mỗi video. Kết bằng câu hỏi treo.
 
-## Đề xuất (CHỜ ANH DUYỆT, chưa áp vào flow.md)
+## Đã duyệt 17/12/2026, đã áp vào flow.md, SKILL.md, nguyen-tac.md
 1. Cột `may_quay` trong kịch bản: binh_thuong=đứng/trôi 2–3%; xung_dot=zoom 113%/1,7s; cao_trao=zoom nhanh 0,3s + rung; mở hồi=zoom ra 85%.
 2. Slide 1 = câu thoại gắt nhất; slide 2 = thẻ tên truyện.
 3. 2–3 thẻ chữ mỗi tập (không tốn ảnh Gemini).
