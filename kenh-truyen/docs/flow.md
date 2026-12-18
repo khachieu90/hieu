@@ -197,19 +197,72 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 - Không dùng nhạc sôi động cho kênh Việt.
 - **Kênh Nhật:** nhạc vui hoặc hợp chủ đề trong thư viện TikTok Nhật, ví dụ "因果応報" (nhân quả báo ứng) mà ponko dùng cho truyện trả đũa. Truyện cảm động dùng piano nhẹ.
 
-## Google Drive
+## Lưu trữ: cái gì ở đâu (chốt 18/12)
+**Nguyên tắc:** chữ và số (tài liệu, kịch bản, công cụ, số liệu) lưu ở **GitHub**. Ảnh và video (nặng) lưu ở **Google Drive**. Máy cloud của em chỉ là bàn làm việc tạm, tắt phiên là mất, nên cuối mỗi phiên phải đẩy hết lên GitHub hoặc Drive.
+
+| Nơi | Chứa gì | Ai đọc/ghi |
+|---|---|---|
+| **GitHub** kho `khachieu90/hieu`, nhánh `claude/tiktok-storytelling-analysis-94q8aq`, thư mục `kenh-truyen/` (sau chuyển sang kho riêng `kenh-truyen`) | Tài liệu học, flow, nguyên tắc; hồ sơ kênh; kho chủ đề, mô-típ, ý tưởng; dàn ý, kịch bản CSV, chú thích; công cụ, phông chữ; dữ liệu học dạng gọn; số liệu đăng bài | Em ghi; anh xem trên GitHub |
+| **Google Drive** thư mục `Kenh-truyen/` (chưa tạo, tạo ở bước 0) | Ảnh mẫu nhân vật, kho cảnh trống, tranh Gemini vẽ, bộ ảnh xuất để đăng, bản duyệt | Em tải lên; anh tải về điện thoại để đăng |
+| **Google Drive** thư mục video gốc (`1JOMSI5UjrBY8f7H-mtF7wVHXZGdtOFm6` và 2 thư mục manga) | Video các kênh mẫu để học. Học xong anh xóa cho nhẹ | Anh tải lên; em đọc |
+| **Claude Doc** báo cáo phân tích | Bản đọc dễ cho anh: cẩm nang, kết quả học từng đợt | Em ghi; anh đọc, bình luận |
+| **Máy cloud của em** (tạm) | Video tải về để học, ảnh tải từ TikTok, tranh khi đang xuất | Chỉ em. Không giữ gì quan trọng ở đây |
+| **Gemini API** | Không lưu. Nhận mô tả, trả tranh | Em gọi; key nằm trong Network secrets |
+| **TikTok** | 2 tài khoản: Nhật, Việt | Anh đăng |
+
+### Cây thư mục GitHub `kenh-truyen/`
+```
+kenh-truyen/
+├── docs/            flow.md, nguyen-tac.md, hoc-*.md (kết quả học)
+├── ho_so_kenh/      ho_so_kenh.md (5 vai, bản Nhật + Việt, mô tả ngoại hình)
+├── y_tuong/         chu_de.md + chu_de_top.json (17 chủ đề), mo_tip.md, kho_y_tuong.csv
+├── kich_ban/
+│   └── truyen_01/   dan_y.md, kich_ban_ja.csv, chu_thich_ja.txt, kich_ban_vi.csv, chu_thich_vi.txt
+├── so_lieu/         so_lieu.csv (view 48 giờ, cột thi_truong)
+├── du_lieu_hoc/     bai_nhat_chu_de.json.gz (4.285 bài Nhật đã gắn chủ đề)
+└── tools/
+    ├── xuat_anh.py  công cụ xuất bộ ảnh (bước 5)
+    ├── gemimg.py    gọi Gemini vẽ tranh (bước 4)
+    ├── phan_chu_de.py  phân 17 chủ đề
+    ├── hoc/         pm.py (tải ảnh lướt TikTok), hoso.py (số liệu kênh)
+    ├── fonts/       Noto Sans JP, Noto Serif JP, Noto Serif
+    └── mau_thu/     kịch bản và tranh giả để chạy thử
+```
+
+### Cây thư mục Drive `Kenh-truyen/`
 ```
 Kenh-truyen/
-├── 00_ho_so_kenh/          ← ảnh mẫu nhân vật
-│   └── boi_canh/           ← kho tranh cảnh trống dùng lại
+├── 00_ho_so_kenh/
+│   ├── ja/                 ← ảnh mẫu nhân vật kênh Nhật (nv_me_chong.png …)
+│   ├── vi/                 ← ảnh mẫu nhân vật kênh Việt
+│   └── boi_canh/           ← cảnh trống dùng lại (phòng khách, bếp …)
 └── truyen_01/
     ├── ja/
-    │   ├── tranh/          ← t01.png ... (tranh chưa có chữ)
-    │   └── xuat/           ← 01.jpg ... (ảnh đã có chữ, để đăng)
+    │   ├── tranh/          ← t01.png … (tranh Gemini vẽ, chưa có chữ)
+    │   └── xuat/           ← 01.jpg … 23.jpg (để đăng) + xem_nhanh.jpg
+    │       └── duyet/      ← bản có dải dịch tiếng Việt cho anh duyệt
     └── vi/
         ├── tranh/
         └── xuat/
 ```
+
+## Luồng dữ liệu từng bước
+| Bước | Đầu vào (lấy ở đâu) | Ai làm, bằng gì | Đầu ra (lưu ở đâu) | Anh làm gì | Trạng thái 18/12 |
+|---|---|---|---|---|---|
+| Học liên tục | Tên kênh anh gửi; video trên Drive | Em: `tools/hoc/` (yt-dlp, tải ảnh lướt), phân chủ đề | `docs/hoc-*.md`, `y_tuong/chu_de.md` (GitHub); tab mới trong Claude Doc | Gửi tên kênh theo chủ đề | Chờ anh gửi tên kênh |
+| 0. Hồ sơ kênh (1 lần) | 4 điểm anh chốt; nét vẽ (skill) | Em viết hồ sơ; Gemini vẽ ảnh mẫu | `ho_so_kenh/ho_so_kenh.md` (GitHub); ảnh mẫu (Drive `00_ho_so_kenh/`) | **Duyệt** nhân vật và ảnh mẫu | Chờ 4 điểm + Gemini |
+| 1. Ý tưởng | Kho chủ đề, mô-típ, ý thô của anh, số liệu | Em | `y_tuong/kho_y_tuong.csv` (GitHub) | Góp ý thô, chọn ý | Sẵn sàng |
+| 2a. Dàn ý | Ý đã chọn | Em | `kich_ban/truyen_XX/dan_y.md` (GitHub) | **Duyệt logic truyện** | Sẵn sàng |
+| 2b. Kịch bản | Dàn ý đã duyệt | Em | `kich_ban_ja.csv` (cột `vi` dịch từng dòng) + `chu_thich_ja.txt` (GitHub) | **Duyệt** qua cột `vi` | Sẵn sàng |
+| 3. Mô tả ảnh | Kịch bản + hồ sơ kênh + STYLE | Code tự ghép | Mô tả từng ảnh (đi thẳng vào bước 4) | — | Chưa viết công cụ |
+| 4. Tạo tranh | Mô tả + ảnh mẫu nhân vật (Drive) | Gemini API, em điều khiển | `t01.png`… (Drive `truyen_XX/ja/tranh/`) | **Xem** trang tổng, báo ảnh cần vẽ lại | Gemini báo hết tiền |
+| 5. Xuất bộ ảnh | Tranh + kịch bản | `tools/xuat_anh.py` | `01.jpg`…, `xem_nhanh.jpg`, `duyet/` (Drive `truyen_XX/ja/xuat/`) | **Lướt thử** bản duyệt trên điện thoại | Sẵn sàng (đã thử tranh giả) |
+| 6. Đăng và đo | Bộ ảnh + chú thích | Anh đăng: chọn nhạc, bật nhãn AI, dán chú thích, 19–20h giờ Nhật | Số view 48 giờ → `so_lieu/so_lieu.csv` (GitHub) | Đăng, ghi số (hoặc chụp màn hình gửi em) | — |
+| ↺ | Số liệu | Em | Truyện ≥ 3 lần trung vị → ngoại truyện; quay lại bước 1 | — | — |
+
+**Chưa thử:** em tải ảnh lên Drive qua kết nối. Thử ở bước 0. Nếu không được: em đẩy bộ ảnh lên GitHub (nhánh riêng), anh tải về.
+
+**Quy ước tên:** truyện `truyen_01`, `truyen_02`…; tranh `t01.png` (2 chữ số, khớp cột `anh_so`); ảnh xuất `01.jpg`; ảnh mẫu `nv_<vai>.png`.
 
 ## Lịch 30 ngày đầu
 | Ngày | Việc | Mục tiêu |
@@ -221,6 +274,6 @@ Kenh-truyen/
 **Đổi hướng khi:** sau 30 bài không bài nào vượt 5 lần trung vị → đổi hình ảnh hoặc kiểu nhân vật, giữ tài khoản.
 
 ## Thứ tự triển khai
-1. Viết công cụ xuất bộ ảnh song ngữ (khuôn Nhật, khuôn Việt), chạy thử bằng tranh giả.
+1. ~~Viết công cụ xuất bộ ảnh song ngữ, chạy thử bằng tranh giả.~~ Xong 18/12.
 2. Bước 0: hồ sơ kênh, 5 vai với bản Nhật và bản Việt, ảnh mẫu nhân vật (cần Gemini có tiền).
 3. Truyện 1 bản Nhật: dàn ý → kịch bản → tranh → xuất → đăng thử.
