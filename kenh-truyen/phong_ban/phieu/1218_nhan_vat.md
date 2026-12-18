@@ -18,3 +18,6 @@
 - Giữ mặt: tranh gốc tả đủ ngoại hình, tranh sau đính kèm + "Using the first image as character reference…". Mẫu prompt 4a trong `mau_dan_vai.md` sửa theo.
 - Phiếu vẽ nay 8 tranh: thêm `thu_00_demo_so_sanh.png` (Panel 1 video mẫu ở khung 4:5). `thu_01`–`thu_05` đính kèm `thu_00` làm style reference; `thu_04` thử bản nam (sếp kiêm bố chồng) vì bản nữ đã có ở `thu_00`; quy tắc vẽ khuôn `co_quyen` khớp mẹ chồng video mẫu.
 - Câu hỏi cho anh: Muse có cho chọn khung 4:5 và đính nhiều ảnh tham chiếu không?
+
+## Anh duyệt · 18/12
+- Hồ sơ kênh お茶の間劇場: **ĐẠT**. Nét vẽ: anh vẽ 4 panel video mẫu trên Muse, chốt **tông ấm**. 7 tranh thử nét còn lại (5 khuôn vai, 2 cảnh trống) để vẽ khi cần, không chặn truyện 01.
