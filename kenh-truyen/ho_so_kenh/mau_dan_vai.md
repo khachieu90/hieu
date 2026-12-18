@@ -3,7 +3,7 @@
 Phòng Dàn ý chép mẫu này vào thư mục truyện ở bước 2a và điền. Phòng Họa sĩ dùng ở bước 4a (ảnh mẫu nhân vật) và 4b (mọi cảnh có nhân vật đó).
 
 ## Quy tắc điền
-- Mỗi truyện 3–5 nhân vật có mặt trong tranh. Ít nhất 1 `bi_oan` và 1 `gay_chuyen`.
+- Mỗi truyện 3–5 nhân vật có mặt trong tranh. Ít nhất 1 `bi_oan` và 1 kẻ xấu: kẻ xấu có thể mang khuôn `gay_chuyen` hoặc `co_quyen` (mẹ chồng, sếp vừa có quyền vừa gây chuyện; anh duyệt 18/12), ghi rõ ở cột ghi chú.
 - Tên Nhật phổ thông, 2–3 âm tiết, không trùng tên nhân vật truyện trước (soát `kich_ban/*/dan_vai.md`). Kẻ xấu có thể có biệt danh trong truyện (ズル子, 自慢ママ…) kèm nghĩa tiếng Việt.
 - **Ngoại hình cố định** = câu quy tắc vẽ của khuôn (chép nguyên từ `ho_so_kenh/ho_so_kenh.md` mục 4) + phần riêng của nhân vật. Viết một đoạn tiếng Anh liền, **dùng nguyên văn mọi lần vẽ**, không sửa lẻ từng tranh.
 - Phần riêng phải đủ để phân biệt: tuổi, giới, chiều cao/dáng, kiểu và màu tóc, một nét riêng (kính, nốt ruồi, tạp dề, đồng phục công ty…).
