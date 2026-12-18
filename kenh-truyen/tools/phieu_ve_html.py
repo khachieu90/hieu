@@ -33,7 +33,9 @@ html = '''<title>Phiếu vẽ Muse</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#17191c);--card:light-dark(#ffffff,#22252a);--ink:light-dark(#1d1b19,#ece8e2);--mute:light-dark(#6b655e,#a39d95);--line:light-dark(#e3ddd4,#34383e);--acc:#c83e3a;--ok:light-dark(#2f6b4f,#7cc49d);--pr:light-dark(#f3efe8,#1b1d21)}
+:root{color-scheme:light dark;--bg:#f6f3ee;--card:#ffffff;--ink:#1d1b19;--mute:#6b655e;--line:#e3ddd4;--acc:#c83e3a;--ok:#2f6b4f;--pr:#f3efe8}
+:root[data-theme=dark]{--bg:#17191c;--card:#22252a;--ink:#ece8e2;--mute:#a39d95;--line:#34383e;--ok:#7cc49d;--pr:#1b1d21}
+@supports (color:light-dark(#000,#fff)){:root{--bg:light-dark(#f6f3ee,#17191c);--card:light-dark(#ffffff,#22252a);--ink:light-dark(#1d1b19,#ece8e2);--mute:light-dark(#6b655e,#a39d95);--line:light-dark(#e3ddd4,#34383e);--ok:light-dark(#2f6b4f,#7cc49d);--pr:light-dark(#f3efe8,#1b1d21)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
