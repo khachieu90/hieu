@@ -28,7 +28,7 @@ Color manga illustration panel, vertical 4:5. <cảnh: ai, làm gì, ở đâu, 
 ```
 - **Ánh sáng ghi theo cảnh**, không ép một kiểu cho mọi tranh: `bright ... in the morning`, `warm evening light`, `dim night lamp`… và theo cột `tong_mau` (mục 5).
 - **Giữ mặt nhân vật (cách anh đã làm video mẫu):** tranh gốc mô tả đầy đủ ngoại hình từng người (tuổi, tóc, kính, áo + màu). Mọi tranh sau đính kèm tranh gốc và mở đầu: `Using the first image as character reference, keep <các nhân vật>'s faces, hairstyles and outfits exactly the same. New color manga panel, vertical 4:5: ...`. Mẫu khối: `phong_ban/mau_phieu_ve.md`.
-- Chừa khoảng trống phía trên cho bong bóng chữ dọc: `Leave empty space at the top for speech bubbles.`
+- **Không xin "chừa khoảng trống"** (thử 18/12: Muse vẽ hẳn một mảng trống 40% phía trên). Tranh tràn kín khung, bong bóng đặt đè lên tường/cửa sổ: `The illustration fills the entire frame edge to edge with the room visible behind the characters, no blank or empty areas, no borders; keep faces out of the top right corner.`
 - Bối cảnh Nhật: マンション 2LDK hoặc nhà riêng nhỏ, sàn gỗ, rèm vải sáng, bàn trà thấp, bếp quầy đối diện (対面キッチン), cây xanh trong chậu, cửa kính ra ban công. Không logo, không nhãn hàng thật.
 
 ## 4. Năm khuôn vai

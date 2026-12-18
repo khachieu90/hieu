@@ -6,7 +6,7 @@ Mỗi tranh một khối:
 ### t03.png  (ảnh 3 · cảnh · hồi 1)
 Đính kèm: nv_yumi.png, nv_reiko.png
 Prompt:
-Using the first image as character reference, keep <tên vai>'s faces, hairstyles and outfits exactly the same. New color manga panel, vertical 4:5: <cảnh: ai, làm gì, ở đâu, nét mặt, góc máy, ánh sáng>. Leave empty space at the top right for speech bubbles. Same <bối cảnh>, clean line art, soft cel shading, expressive faces, detailed background, no text, no speech bubbles, no watermark.
+Using the first image as character reference, keep <tên vai>'s faces, hairstyles and outfits exactly the same. New color manga panel, vertical 4:5: <cảnh: ai, làm gì, ở đâu, nét mặt, góc máy, ánh sáng>. The illustration fills the entire frame edge to edge with the room visible behind the characters, no blank or empty areas, no borders; keep faces out of the top right corner. Same <bối cảnh>, clean line art, soft cel shading, expressive faces, detailed background, no text, no speech bubbles, no watermark.
 Ghi chú tiếng Việt: <một dòng cho anh biết tranh này vẽ gì>
 ```
 Prompt viết thành một đoạn tiếng Anh liền, dán được ngay, không cần sửa.

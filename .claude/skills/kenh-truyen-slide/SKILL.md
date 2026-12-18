@@ -47,7 +47,8 @@ Anh chốt 18/12: kênh Nhật **お茶の間劇場** (`@ochanoma_gekijo`, màu 
   - Kênh Nhật (lấy nguyên từ prompt video mẫu anh làm trên Muse, `docs/prompt-demo-muse.md`): `Color manga illustration panel, vertical 4:5. <cảnh>. Clean line art, soft cel shading, expressive faces, detailed background, no text, no speech bubbles, no watermark.` Ánh sáng ghi theo cảnh (`bright ... in the morning`, `warm evening light`…), không ép nắng chiều mọi tranh.
   - **Giữ mặt nhân vật (cách anh đã làm):** vẽ tranh gốc trước; mọi tranh sau đính kèm tranh gốc và mở đầu prompt bằng `Using the first image as character reference, keep <các nhân vật>'s faces, hairstyles and outfits exactly the same. New color manga panel, vertical 4:5: ...`
   - Kênh Việt: `Hand-drawn colored pencil illustration, soft graphite outlines, light watercolor wash, cream paper texture, muted warm palette, storybook style. No text, no letters, no captions, no speech bubbles in the image.`
-  - Khung tranh: kênh Nhật `4:5 vertical composition` (tràn khung 1080×1350), bối cảnh Nhật; kênh Việt `5:4 composition` (vùng tranh 1080×950), bối cảnh Việt. Chừa khoảng trống phía trên cho bong bóng.
+  - Khung tranh: kênh Nhật `4:5 vertical composition` (tràn khung 1080×1350), bối cảnh Nhật; kênh Việt `5:4 composition` (vùng tranh 1080×950), bối cảnh Việt. **Không** xin chừa khoảng trống (Muse sẽ vẽ hẳn một mảng trống): tranh tràn kín khung, mặt nhân vật tránh góc trên phải, bong bóng đặt đè lên tường hoặc cửa sổ.
+  - Muse (thử 18/12): có khung 4:5 (ra 1408×1760); giữ mặt bằng tranh gốc đính kèm rất tốt qua 4 tranh (tóc, kẹp tóc, kính, trâm cài, đồng hồ đều giữ).
 - 3 tông màu: `binh_thuong`, `xung_dot`, `cao_trao`, và quy tắc một đồ vật then chốt tô màu nổi.
 Vẽ **1 bộ thử nét**: 5 khuôn vai (mặt trước, toàn thân) + 2 cảnh trống (phòng khách, bếp) bằng `tools/gemimg.py`, gửi anh duyệt nét vẽ và cách phân biệt vai. Lưu vào Drive `Kenh-truyen/00_ho_so_kenh/ja/`. Ảnh mẫu nhân vật thật vẽ theo từng truyện (bước 4a).
 
