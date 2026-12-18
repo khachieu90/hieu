@@ -133,7 +133,7 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 | 4. Lật và khép | 16–22 | Chửi bằng lý lẽ 3 bước (正論パンチ) hoặc bằng chứng lộ ra; người thứ ba phán xử; cú hả dạ (スカッと); câu kết |
 
 - Công cụ tự thêm **thẻ cuối** 「次のお話も/フォローして/待っててね」 (truyện tiếp theo, theo dõi kênh và chờ nhé) kèm @tên kênh và dòng "※この物語はフィクションです" (truyện hư cấu). Không ghi "dựa trên chuyện có thật".
-- Dàn nhân vật Nhật cố định cho cả kênh. Kẻ xấu quen mặt có biệt danh (kiểu ズル子). Bài nào cũng trọn, không treo.
+- Kiểu tuyển tập (anh chốt 18/12): mỗi truyện một dàn vai riêng theo 5 khuôn vai trong `ho_so_kenh/ho_so_kenh.md`. Truyện được xem nhiều thì giữ dàn vai làm ngoại truyện; kẻ xấu quen mặt có thể có biệt danh (kiểu ズル子). Bài nào cũng trọn, không treo.
 - Văn phong:
   - Thoại ngắn, có câu cảm thán một chữ đứng riêng một ảnh: 「は？」「え…？」「ぐっ」.
   - Kính ngữ đúng vai: con dâu với mẹ chồng dùng です/ます, mẹ chồng nói trống không.
