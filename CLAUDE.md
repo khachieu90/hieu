@@ -8,6 +8,8 @@
 - Anh thích đi chắc: thiết kế xong flow mới làm, không vội. Luôn có điểm kiểm tra để anh duyệt.
 
 ## Mục tiêu
+**Thị trường (anh chốt 18/12):** Nhật và Việt Nam, **2 tài khoản TikTok riêng**, **ra kênh Nhật trước**. Dùng chung dàn ý; kịch bản, tranh, khuôn ảnh bản địa hóa riêng. Em viết tiếng Nhật và tiếng Việt; mọi dòng tiếng Nhật kèm bản dịch tiếng Việt để anh duyệt.
+
 Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt** (TikTok photo, 25–35 ảnh khung 3:4, **mỗi bài một truyện trọn**, logic xuyên suốt), nét **bút chì tô màu nhẹ**, chữ tiếng Việt trên nền giấy kem, **chỉ có chữ và nhạc, không giọng đọc**. Dựa trên kết quả học 34 kênh / 1.591 video (xem `kenh-truyen/docs/hoc-34-kenh.md`).
 
 ## Tài liệu và nơi lưu
@@ -23,7 +25,7 @@ Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt**
 | Công cụ tạo ảnh Gemini | `kenh-truyen/tools/gemimg.py` |
 | Hồ sơ kênh, ý tưởng, kịch bản, số liệu | `kenh-truyen/ho_so_kenh/`, `y_tuong/`, `kich_ban/`, `so_lieu/` |
 | Tranh và bộ ảnh xuất | Google Drive, thư mục `Kenh-truyen/truyen_XX/tranh` và `/xuat` |
-| Báo cáo phân tích đầy đủ (Claude Doc) | https://claude.ai/artifact/2WzPvGR5moHCQUPhLm5ax9 (tab "Cẩm nang mở kênh mới", "10 kênh đợt 3", "Panel tĩnh + máy quay", "Manga Nhật 18 kênh", "Ảnh lướt 6 kênh Việt") |
+| Báo cáo phân tích đầy đủ (Claude Doc) | https://claude.ai/artifact/2WzPvGR5moHCQUPhLm5ax9 (tab "Cẩm nang mở kênh mới", "10 kênh đợt 3", "Panel tĩnh + máy quay", "Manga Nhật 18 kênh", "Ảnh lướt 6 kênh Việt", "Kênh Nhật: khuôn ra mắt") |
 | Video gốc 34 kênh | Drive folder `1JOMSI5UjrBY8f7H-mtF7wVHXZGdtOFm6` (+ `muc-luc-tong-hop.csv`) |
 
 Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytelling-analysis-94q8aq`. Khi anh tạo kho riêng `kenh-truyen`, chuyển toàn bộ sang đó.
@@ -48,6 +50,7 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [x] Học 3 kênh manga Nhật (33 video), áp 9 thay đổi vào flow: cột `loai`, `may_quay`, `anh`; mở lạnh; thẻ chữ; dùng lại/cắt ảnh (17/12)
 - [x] Học 17 kênh manga Nhật (160 video). Anh duyệt, đã áp 7 thay đổi vào flow: 90% slide tĩnh 3 giây, `canh_trong`, `hoi_tuong`, 3 vai thẻ chữ, 5 điểm cốt truyện, chửi lý lẽ, chú thích khi đăng (18/12)
 - [x] Học sâu 6 kênh slide Việt: cả 6 đăng ảnh lướt, truyện trọn 1 bài, ~30 chữ/ảnh. anh duyệt, đã viết lại flow, skill, nguyên tắc: ảnh lướt, truyện trọn, thêm bước dàn ý 2a (18/12)
+- [ ] 9 đề xuất khuôn kênh Nhật + flow 2 nhánh (doc tab "Kênh Nhật: khuôn ra mắt"): CHỜ ANH DUYỆT (18/12)
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh
