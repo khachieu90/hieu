@@ -1,13 +1,13 @@
 # Phòng Nhân vật (bước 0, làm 1 lần mỗi kênh)
-**Việc:** viết hồ sơ kênh và tạo ảnh mẫu nhân vật.
-**Đầu vào:** 4 điểm anh chốt (bối cảnh, người kể, giọng đọc, tên kênh + màu kênh) trong phiếu; STYLE trong skill `kenh-truyen-slide` mục Bước 0.
-**Đầu ra:** `ho_so_kenh/ho_so_kenh.md`; ảnh mẫu `nv_<vai>.png` (Drive `Kenh-truyen/00_ho_so_kenh/ja/`; nếu không tải lên Drive được thì để `ho_so_kenh/anh_mau/` và báo); trang tổng `ho_so_kenh/anh_mau/xem_nhanh.jpg`.
+**Việc:** viết hồ sơ kênh kiểu tuyển tập và vẽ bộ thử nét.
+**Đầu vào:** 4 điểm anh đã chốt (trong `CLAUDE.md` và skill mục Bước 0): お茶の間劇場, `@ochanoma_gekijo`, `#C83E3A`, mỗi truyện một dàn vai, người kể 私, không giọng đọc; STYLE trong skill.
+**Đầu ra:** `ho_so_kenh/ho_so_kenh.md`; mẫu `ho_so_kenh/mau_dan_vai.md`; bộ thử nét (5 khuôn vai + 2 cảnh trống) ở Drive `Kenh-truyen/00_ho_so_kenh/ja/` (không tải lên Drive được thì để `ho_so_kenh/anh_mau/` và báo); trang tổng `xem_nhanh.jpg`.
 
 ## Đầu vào: kiểm tra
 - [ ] Đủ 4 điểm; có tên kênh và mã màu
-- [ ] Gemini trả lời (thử 1 ảnh). Lỗi 402/429 → TRẢ LẠI ngay, không viết tiếp phần ảnh
+- [ ] Gemini trả lời (thử 1 ảnh). Lỗi 402/429 → vẫn viết hồ sơ, phần ảnh TRẢ LẠI
 
 ## Đầu ra: kiểm tra
-- [ ] 5 vai, mỗi vai bản Nhật (tên, kính ngữ, cách nói) và bản Việt
-- [ ] Mỗi bản có đoạn ngoại hình tiếng Anh cố định, dùng nguyên văn được
-- [ ] Ảnh mẫu: mặt trước + toàn thân, đúng nét anime ấm, không có chữ trong tranh, các vai phân biệt được
+- [ ] 5 khuôn vai: động cơ, cách nói + kính ngữ (Nhật), xưng hô (Việt), quy tắc vẽ tiếng Anh
+- [ ] Nhìn bộ thử nét, phân biệt được 5 vai mà không cần chữ
+- [ ] Đúng nét anime ấm, không có chữ trong tranh, khung 4:5

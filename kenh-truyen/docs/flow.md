@@ -26,12 +26,12 @@
 
 | Bước | Ai làm | Đầu vào | Đầu ra | Điểm kiểm tra | Token |
 |---|---|---|---|---|---|
-| 0. Hồ sơ kênh (1 lần) | Claude Code viết hồ sơ và mô tả nhân vật, Gemini vẽ ảnh mẫu | 4 điểm anh chốt | `ho_so_kenh/ho_so_kenh.md`: 5 vai, mỗi vai một bản Nhật và một bản Việt, ảnh mẫu riêng | Anh duyệt nhân vật và 3 ảnh mẫu | Vừa, 1 lần |
+| 0. Hồ sơ kênh (1 lần) | Claude Code viết hồ sơ, Gemini vẽ bộ thử nét | 4 điểm anh chốt (đã chốt 18/12) | `ho_so_kenh/ho_so_kenh.md`: kiểu tuyển tập, 5 khuôn vai, STYLE, mẫu `dan_vai.md` | Anh duyệt nét vẽ và cách phân biệt vai | Vừa, 1 lần |
 | 1. Ý tưởng | Anh ghi ý thô, Claude Code chuẩn hóa 10–20 ý một lượt | Ý tưởng của anh và mô-típ đã kiểm chứng | `y_tuong/kho_y_tuong.csv` | Đạt 5 điểm cốt truyện, có câu mở | Ít |
-| 2a. Dàn ý | Claude Code | Ý tưởng đã chọn | `kich_ban/truyen_XX/dan_y.md` | **Anh duyệt logic truyện** trước khi viết từng ảnh | Vừa |
+| 2a. Dàn ý | Claude Code | Ý tưởng đã chọn | `kich_ban/truyen_XX/dan_y.md` + `dan_vai.md` (dàn vai riêng của truyện) | **Anh duyệt logic truyện** trước khi viết từng ảnh | Vừa |
 | 2b. Kịch bản ảnh | Claude Code | Dàn ý đã duyệt | `kich_ban/truyen_XX/kich_ban_ja.csv` (kèm cột `vi` dịch từng dòng), `kich_ban_vi.csv`, `chu_thich_ja.txt`, `chu_thich_vi.txt` | Anh duyệt (bản Nhật qua cột `vi`) trước khi tạo ảnh | Chính |
 | 3. Mô tả ảnh | Code tự ghép | Kịch bản và hồ sơ kênh | Mô tả từng ảnh | Máy tự soát | 0 |
-| 4. Tạo ảnh | Gemini API (Claude Code điều khiển) | Mô tả và ảnh mẫu nhân vật | Tranh `t01.png`… (chỉ ảnh có `anh = moi`), trang xem nhanh | Anh xem trang tổng, báo ảnh cần vẽ lại | Rất ít |
+| 4. Tạo ảnh | Gemini API (Claude Code điều khiển) | 4a: vẽ dàn vai truyện trước, anh xem; 4b: vẽ cảnh theo mô tả và ảnh mẫu | Tranh `t01.png`… (chỉ ảnh có `anh = moi`), trang xem nhanh | Anh xem trang tổng, báo ảnh cần vẽ lại | Rất ít |
 | 5. Xuất bộ ảnh | Công cụ Claude Code viết | Tranh, kịch bản, khuôn ảnh | Bộ ảnh đã có chữ theo khuôn từng nước, lưu lên Drive | Anh lướt thử trên điện thoại | Rất ít |
 | 6. Đăng và đo | Anh (đăng ảnh lướt trên đúng tài khoản, chọn nhạc trong TikTok) | Bộ ảnh + chú thích | `so_lieu/so_lieu.csv` (cột `thi_truong`), số sau 48 giờ; kênh Nhật kiểm tra quốc gia người xem sau 5 bài | Truyện ≥ 3 lần trung vị → viết ngoại truyện | Rất ít |
 
@@ -214,7 +214,7 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 ```
 kenh-truyen/
 ├── docs/            flow.md, nguyen-tac.md, hoc-*.md (kết quả học)
-├── ho_so_kenh/      ho_so_kenh.md (5 vai, bản Nhật + Việt, mô tả ngoại hình)
+├── ho_so_kenh/      ho_so_kenh.md (kiểu tuyển tập, 5 khuôn vai, STYLE)
 ├── y_tuong/         chu_de.md + chu_de_top.json (17 chủ đề), mo_tip.md, kho_y_tuong.csv
 ├── kich_ban/
 │   └── truyen_01/   dan_y.md, kich_ban_ja.csv, chu_thich_ja.txt, kich_ban_vi.csv, chu_thich_vi.txt
@@ -233,11 +233,12 @@ kenh-truyen/
 ```
 Kenh-truyen/
 ├── 00_ho_so_kenh/
-│   ├── ja/                 ← ảnh mẫu nhân vật kênh Nhật (nv_me_chong.png …)
+│   ├── ja/                 ← bộ thử nét: 5 khuôn vai kênh Nhật
 │   ├── vi/                 ← ảnh mẫu nhân vật kênh Việt
 │   └── boi_canh/           ← cảnh trống dùng lại (phòng khách, bếp …)
 └── truyen_01/
     ├── ja/
+    │   ├── nhan_vat/       ← ảnh mẫu dàn vai của truyện (nv_<ten>.png)
     │   ├── tranh/          ← t01.png … (tranh Gemini vẽ, chưa có chữ)
     │   └── xuat/           ← 01.jpg … 23.jpg (để đăng) + xem_nhanh.jpg
     │       └── duyet/      ← bản có dải dịch tiếng Việt cho anh duyệt
@@ -250,12 +251,12 @@ Kenh-truyen/
 | Bước | Đầu vào (lấy ở đâu) | Ai làm, bằng gì | Đầu ra (lưu ở đâu) | Anh làm gì | Trạng thái 18/12 |
 |---|---|---|---|---|---|
 | Học liên tục | Tên kênh anh gửi; video trên Drive | Em: `tools/hoc/` (yt-dlp, tải ảnh lướt), phân chủ đề | `docs/hoc-*.md`, `y_tuong/chu_de.md` (GitHub); tab mới trong Claude Doc | Gửi tên kênh theo chủ đề | Chờ anh gửi tên kênh |
-| 0. Hồ sơ kênh (1 lần) | 4 điểm anh chốt; nét vẽ (skill) | Em viết hồ sơ; Gemini vẽ ảnh mẫu | `ho_so_kenh/ho_so_kenh.md` (GitHub); ảnh mẫu (Drive `00_ho_so_kenh/`) | **Duyệt** nhân vật và ảnh mẫu | Chờ 4 điểm + Gemini |
+| 0. Hồ sơ kênh (1 lần) | 4 điểm đã chốt; nét vẽ (skill) | Em viết hồ sơ; Gemini vẽ bộ thử nét | `ho_so_kenh/ho_so_kenh.md` (GitHub); bộ thử nét (Drive `00_ho_so_kenh/ja/`) | **Duyệt** nét vẽ, khuôn vai | Chờ Gemini |
 | 1. Ý tưởng | Kho chủ đề, mô-típ, ý thô của anh, số liệu | Em | `y_tuong/kho_y_tuong.csv` (GitHub) | Góp ý thô, chọn ý | Sẵn sàng |
-| 2a. Dàn ý | Ý đã chọn | Em | `kich_ban/truyen_XX/dan_y.md` (GitHub) | **Duyệt logic truyện** | Sẵn sàng |
+| 2a. Dàn ý | Ý đã chọn | Em | `dan_y.md` + `dan_vai.md` (GitHub) | **Duyệt logic truyện** | Sẵn sàng |
 | 2b. Kịch bản | Dàn ý đã duyệt | Em | `kich_ban_ja.csv` (cột `vi` dịch từng dòng) + `chu_thich_ja.txt` (GitHub) | **Duyệt** qua cột `vi` | Sẵn sàng |
 | 3. Mô tả ảnh | Kịch bản + hồ sơ kênh + STYLE | Code tự ghép | Mô tả từng ảnh (đi thẳng vào bước 4) | — | Chưa viết công cụ |
-| 4. Tạo tranh | Mô tả + ảnh mẫu nhân vật (Drive) | Gemini API, em điều khiển | `t01.png`… (Drive `truyen_XX/ja/tranh/`) | **Xem** trang tổng, báo ảnh cần vẽ lại | Gemini báo hết tiền |
+| 4. Tạo tranh | 4a: `dan_vai.md` → ảnh mẫu nhân vật truyện (Drive `truyen_XX/ja/nhan_vat/`, anh xem); 4b: mô tả + ảnh mẫu | Gemini API, em điều khiển | `t01.png`… (Drive `truyen_XX/ja/tranh/`) | **Xem** trang tổng, báo ảnh cần vẽ lại | Gemini báo hết tiền |
 | 5. Xuất bộ ảnh | Tranh + kịch bản | `tools/xuat_anh.py` | `01.jpg`…, `xem_nhanh.jpg`, `duyet/` (Drive `truyen_XX/ja/xuat/`) | **Lướt thử** bản duyệt trên điện thoại | Sẵn sàng (đã thử tranh giả) |
 | 6. Đăng và đo | Bộ ảnh + chú thích | Anh đăng: chọn nhạc, bật nhãn AI, dán chú thích, 19–20h giờ Nhật | Số view 48 giờ → `so_lieu/so_lieu.csv` (GitHub) | Đăng, ghi số (hoặc chụp màn hình gửi em) | — |
 | ↺ | Số liệu | Em | Truyện ≥ 3 lần trung vị → ngoại truyện; quay lại bước 1 | — | — |
@@ -275,5 +276,5 @@ Kenh-truyen/
 
 ## Thứ tự triển khai
 1. ~~Viết công cụ xuất bộ ảnh song ngữ, chạy thử bằng tranh giả.~~ Xong 18/12.
-2. Bước 0: hồ sơ kênh, 5 vai với bản Nhật và bản Việt, ảnh mẫu nhân vật (cần Gemini có tiền).
+2. Bước 0: hồ sơ kênh お茶の間劇場, 5 khuôn vai, bộ thử nét (cần Gemini có tiền).
 3. Truyện 1 bản Nhật: dàn ý → kịch bản → tranh → xuất → đăng thử.

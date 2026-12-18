@@ -65,7 +65,7 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [x] Tên kênh Nhật (anh chốt 18/12): **お茶の間劇場**, handle đề xuất `@ochanoma_gekijo` (còn trống lúc kiểm tra 18/12; anh đăng ký sớm), màu kênh `#C83E3A`. Chạy xuất: `--kenh "@ochanoma_gekijo" --mau-kenh "#C83E3A"`
-- [ ] Anh chốt 3 điểm còn lại bước 0: bối cảnh/cách dựng vai (kênh nhiều chủ đề), người kể "tôi", giọng đọc (đề xuất: không)
-- [ ] Bước 0: hồ sơ kênh và ảnh mẫu nhân vật
+- [x] Anh chốt bước 0 (18/12): kiểu tuyển tập, mỗi truyện một dàn vai riêng (`dan_vai.md` ở bước 2a, vẽ ảnh mẫu ở bước 4a); bước 0 chỉ làm 5 khuôn vai + bộ thử nét; người kể 私; không giọng đọc
+- [ ] Bước 0: hồ sơ kênh お茶の間劇場 + bộ thử nét (phòng Nhân vật, chờ Gemini)
 - [ ] Viết công cụ bước 3–4 (ghép mô tả, gọi Gemini)
 - [ ] Truyện 1: dàn ý → kịch bản → ảnh → đăng thử

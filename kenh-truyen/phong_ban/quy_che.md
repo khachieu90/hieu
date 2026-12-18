@@ -54,10 +54,10 @@ Không dán nguyên văn kịch bản vào tin nhắn; trưởng phòng tự đ�
 ## Điểm anh duyệt (không phòng nào được bỏ qua)
 | Sau phòng | Anh duyệt |
 |---|---|
-| Nhân vật | Nhân vật và ảnh mẫu |
+| Nhân vật | Nét vẽ và 5 khuôn vai (1 lần) |
 | Dàn ý (+ Kiểm duyệt) | Logic truyện |
 | Kịch bản (+ Kiểm duyệt) | Kịch bản qua cột `vi` |
-| Họa sĩ | Trang tổng tranh |
+| Họa sĩ | 4a dàn vai truyện; 4b trang tổng tranh |
 | Dàn trang (+ Kiểm duyệt) | Lướt thử bản duyệt |
 
 ## Kỹ thuật

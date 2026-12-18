@@ -39,16 +39,17 @@ Hỏi hoặc suy ra anh đang ở bước nào, rồi chỉ làm đúng bước 
 | "số liệu", "truyện nào nên viết tiếp" | 6 |
 
 ## Bước 0: Hồ sơ kênh (1 lần)
-Cần 4 điểm anh chốt: bối cảnh, người kể "tôi", giọng đọc (mặc định không), tên kênh. Viết `kenh-truyen/ho_so_kenh/ho_so_kenh.md` gồm:
-- Định vị một đoạn.
-- 5 vai: người bị oan / người gây chuyện / người đứng giữa né tránh / người có quyền / người phán xử. Mỗi vai có **bản Nhật** (tên Nhật, cách nói, kính ngữ) và **bản Việt** (tên Việt, xưng hô), cùng động cơ và tính cách. Mỗi bản có **đoạn mô tả ngoại hình cố định bằng tiếng Anh** (tuổi, tóc, trang phục, màu chủ đạo, bối cảnh Nhật hoặc Việt) để dùng nguyên văn mỗi lần tạo ảnh.
+Anh chốt 18/12: kênh Nhật **お茶の間劇場** (`@ochanoma_gekijo`, màu `#C83E3A`), **kiểu tuyển tập: mỗi truyện một dàn vai riêng** (như ponko, tamako), người kể 私 (người trong cuộc), không giọng đọc. Viết `kenh-truyen/ho_so_kenh/ho_so_kenh.md` gồm:
+- Định vị một đoạn: "sân khấu phòng khách", 17 chủ đề, người xem chính phụ nữ Nhật 30–50.
+- **5 khuôn vai** (không phải nhân vật cố định): người bị oan / kẻ gây chuyện / người đứng giữa né tránh / người có quyền / người phán xử. Mỗi khuôn ghi: động cơ thường gặp, cách nói và kính ngữ (bản Nhật), xưng hô (bản Việt), **quy tắc vẽ** bằng tiếng Anh để người xem nhận ra vai ngay (ví dụ kẻ gây chuyện: sharp eyes, flashy branded clothes, cold color accent; người bị oan: soft eyes, plain warm-colored clothes).
+- Mẫu "dàn vai truyện" (`dan_vai.md`) để phòng Dàn ý điền mỗi truyện: tên Nhật, tuổi, nghề, khuôn vai, đoạn ngoại hình tiếng Anh cố định (dùng nguyên văn mỗi lần vẽ).
 - Đoạn mô tả nét vẽ cố định (STYLE), mỗi kênh một đoạn:
   - Kênh Nhật (anh chốt 18/12, theo video mẫu anh tạo): `Warm Japanese anime illustration, clean thin lineart, soft cel shading, painterly detailed background, golden-hour sunlight through windows, warm amber, beige and wood-brown palette with soft green plants, cozy Japanese home interior, expressive faces, same character design in every image. No text, no letters, no captions, no speech bubbles in the image.`
   - Kênh Việt: `Hand-drawn colored pencil illustration, soft graphite outlines, light watercolor wash, cream paper texture, muted warm palette, storybook style. No text, no letters, no captions, no speech bubbles in the image.`
   - Nếu anh gửi prompt gốc đã dùng cho video mẫu, thay đoạn kênh Nhật bằng prompt đó.
   - Khung tranh: kênh Nhật `4:5 vertical composition` (tràn khung 1080×1350), bối cảnh Nhật; kênh Việt `5:4 composition` (vùng tranh 1080×950), bối cảnh Việt. Chừa khoảng trống phía trên cho bong bóng.
 - 3 tông màu: `binh_thuong`, `xung_dot`, `cao_trao`, và quy tắc một đồ vật then chốt tô màu nổi.
-Tạo ảnh mẫu mỗi nhân vật của cả 2 bản (mặt trước, toàn thân) bằng `tools/gemimg.py`, làm bản Nhật trước, gửi anh duyệt. Lưu ảnh đã duyệt vào Drive `Kenh-truyen/00_ho_so_kenh/`.
+Vẽ **1 bộ thử nét**: 5 khuôn vai (mặt trước, toàn thân) + 2 cảnh trống (phòng khách, bếp) bằng `tools/gemimg.py`, gửi anh duyệt nét vẽ và cách phân biệt vai. Lưu vào Drive `Kenh-truyen/00_ho_so_kenh/ja/`. Ảnh mẫu nhân vật thật vẽ theo từng truyện (bước 4a).
 
 ## Bước 1: Ý tưởng
 Chuẩn hóa 10–20 ý một lượt vào `kenh-truyen/y_tuong/kho_y_tuong.csv`, cột: `id, ten_truyen, ai_bi_thiet, con_so_tien, bi_mat, cau_mo, ket, trang_thai`. Loại ý nào không đạt 5 điểm cốt truyện trong `flow.md` hoặc chưa có câu mở đủ sốc.
@@ -90,6 +91,7 @@ Viết `kenh-truyen/kich_ban/truyen_XX/kich_ban_vi.csv` và `chu_thich_vi.txt` t
 Gửi anh duyệt. Chỉ sang bước 3 khi anh đồng ý.
 
 ## Bước 3 + 4: Mô tả ảnh và tạo tranh
+- **4a. Dàn vai trước:** vẽ ảnh mẫu từng nhân vật của truyện theo `dan_vai.md` (mặt trước, toàn thân), lưu Drive `truyen_XX/ja/nhan_vat/nv_<ten>.png`, gửi anh xem nhanh. Anh đồng ý mới vẽ cảnh (4b). Ngoại truyện dùng lại dàn vai cũ.
 - Tranh Nhật và tranh Việt tạo riêng (nhân vật, nhà cửa, trang phục theo từng nước). Tranh Nhật tràn khung 4:5, chừa chỗ cho bong bóng ở góc trên.
 - Chỉ tạo tranh cho ảnh có `anh = moi` và `loai` là `canh` hoặc `canh_trong`. Tranh `canh_trong` lưu vào kho `00_ho_so_kenh/boi_canh/` để dùng lại.
 - Khung toàn cảnh chừa khoảng trống cho bong bóng thoại; mặt nhân vật đủ rõ để cắt phóng làm cận cảnh.
