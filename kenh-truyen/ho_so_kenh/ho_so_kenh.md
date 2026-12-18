@@ -15,7 +15,6 @@ Phòng Nhân vật soạn 18/12/2026 (bước 0, chế độ Muse). **Chờ anh 
 | Dòng cuối | ※この物語はフィクションです (Truyện này là hư cấu). Không bao giờ ghi "dựa trên chuyện có thật" |
 | Nhãn AI | Bật khi đăng |
 
-**Lưu ý cho trưởng phòng:** `docs/flow.md` mục Khung truyện Nhật còn dòng "Dàn nhân vật Nhật cố định cho cả kênh. Kẻ xấu quen mặt có biệt danh". Dòng này trái với quyết định tuyển tập của anh (18/12). Đề xuất sửa thành: "Mỗi truyện một dàn vai riêng theo 5 khuôn vai; kẻ xấu có thể có biệt danh trong truyện (kiểu ズル子)".
 
 ## 2. Định vị
 **Sân khấu phòng khách:** mỗi bài là một vở kịch nhỏ diễn ra quanh bàn trà, gian bếp, phòng họp phụ huynh hay chỗ làm của một người phụ nữ Nhật bình thường. Người xem chính: **phụ nữ Nhật 30–50 tuổi**, đã quen manga truyện gia đình (ponko, tamako, youichi). Lời hứa với người xem: kẻ quá quắt bị lật mặt bằng lý lẽ và bằng chứng, người hiền được đền bù, xem xong thấy hả dạ (スカッと) hoặc ấm lòng.
