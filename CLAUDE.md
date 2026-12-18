@@ -21,6 +21,8 @@ Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt**
 | Học manga Nhật: panel tĩnh + máy quay | `kenh-truyen/docs/hoc-manga-may-quay.md` |
 | Học 17 kênh manga Nhật + văn phong Nhật/Trung | `kenh-truyen/docs/hoc-manga-18-kenh.md` |
 | Học sâu 6 kênh slide Việt: định dạng ảnh lướt | `kenh-truyen/docs/hoc-anh-luot.md` |
+| Kho chủ đề Nhật (17 chủ đề tách riêng, đo view) | `kenh-truyen/y_tuong/chu_de.md`, thô: `chu_de_top.json` |
+| Kho mô-típ | `kenh-truyen/y_tuong/mo_tip.md` |
 | Skill chạy flow | `.claude/skills/kenh-truyen-slide/SKILL.md` |
 | Công cụ tạo ảnh Gemini | `kenh-truyen/tools/gemimg.py` |
 | Hồ sơ kênh, ý tưởng, kịch bản, số liệu | `kenh-truyen/ho_so_kenh/`, `y_tuong/`, `kich_ban/`, `so_lieu/` |
