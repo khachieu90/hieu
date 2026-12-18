@@ -91,3 +91,12 @@
 - Đầu ra: `kich_ban/truyen_01/dan_y.md`, `kich_ban/truyen_01/dan_vai.md`
 - Ghi chú cho phòng sau: Dàn trang chỉnh màu ấm cho 8 ảnh R1–R4; ảnh nào phóng vỡ nét thì báo để vẽ mới (còn 1 suất). Không sửa `mau_dan_vai.md`.
 - Câu hỏi cho anh: không.
+
+## Kiểm duyệt vòng 2 · 18/12 · ĐẠT
+- 5 lỗi vòng 1 đều đã sửa đúng: (1) chửi lý lẽ tách thành ảnh 16 và 17, câu chốt chữ đỏ; (2) Kenji có kết cục ở ảnh 21 (Misaki giữ 100% cổ phần nên miễn nhiệm 取締役 là hợp lý); (3) đơn ly hôn ghi rõ hai ô trống, 証人欄 được gài ở ảnh 9 và gặt ở ảnh 19; (4) có vùng cắt cho từng ảnh, cảnh 4 người vẽ mới; (5) dấu vuông của 登記官 ghi ở cả prompt và lời thoại. 5 lỗi nhỏ cũng đã sửa.
+- Đếm lại: 22 ảnh, 13 tranh mới (N1–N13 khớp giữa dàn ý và dàn vai), dòng thời gian và nhân quả vẫn liền mạch. Không có lỗi mới chặn việc.
+- Vùng cắt R1–R4: cả 8 vùng đều đúng tỉ lệ 4:5 và lấy đúng nội dung khi đối chiếu với tranh gốc.
+- Ghi chú cho phòng sau (không chặn việc):
+  1. Ảnh 16 (R3 x 140–800): mép phải lọt bàn tay Sawako đang với tới tập hồ sơ, trong khi ở ảnh 14 bà đã cầm tờ giấy, nên cảnh bị lùi lại. Nên cắt x 0–660, y 900–1725. Việc của Dàn trang.
+  2. Phòng Họa sĩ: tranh N7, N10, N11 giữ chỗ ngồi giống tranh gốc (Misaki bên trái, Sawako bên phải); Kenji và Shigeru ngồi hai đầu bàn. Như vậy các ảnh cắt cận từ R2–R4 không bị lệch chỗ.
+  3. Phòng Kịch bản: ảnh 16 có 3 câu, phải tách thành 2–3 bong bóng, mỗi bong bóng dưới 25 ký tự. Bố chồng tự xưng 「わし」 hơi cổ so với người 65 tuổi làm ngân hàng, cân nhắc đổi sang 「私」.
