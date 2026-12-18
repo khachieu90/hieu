@@ -81,3 +81,6 @@
   - (1) Mẹ chồng mang khuôn `co_quyen` đóng vai kẻ xấu: **chấp nhận**. Tranh gốc và hồ sơ kênh đều định nghĩa mẹ chồng là `co_quyen`; Kenji đỡ phần `gay_chuyen` (đổ lỗi). Nhờ trưởng phòng sửa `mau_dan_vai.md` (dòng "ít nhất 1 `gay_chuyen`") thành "hoặc `co_quyen` đóng vai kẻ xấu".
   - (2) Thêm chi tiết Misaki mang thai: **không nên**. Chi tiết này mở thêm một chuyện không khép được trong 22 ảnh, dễ thành sáo, lại tốn thêm tranh. Thế yếu đã đủ: làm dâu, bị đòi ly hôn, bị chồng đổ lỗi và im lặng. Nếu cần tăng thì làm rõ hơn ảnh 8 (chồng đổ lỗi).
 - Vòng sau: soát lại riêng 5 lỗi cần sửa.
+
+## Anh quyết · 18/12
+- **Không thêm chi tiết Misaki mang thai.**
