@@ -61,3 +61,23 @@
   - Ảnh "dùng lại R1–R4" có thật khớp nội dung 4 tranh đã vẽ không (xem ảnh).
   - Ý kiến cho 2 câu hỏi của phòng Dàn ý: (1) mẹ chồng khuôn `co_quyen` đóng vai kẻ xấu, không có `gay_chuyen` riêng; (2) có nên thêm chi tiết Misaki mang thai để tăng "yếu thế".
 - Đầu ra: mục "Kiểm duyệt · 18/12" trong phiếu này.
+
+## Kiểm duyệt · 18/12 · SỬA (vòng 1)
+- Xét đầu vào: đủ (dàn ý, dàn vai, Y01, hồ sơ kênh, flow, 4 tranh gốc đã xem).
+- Pháp lý Nhật: **ĐẠT**. 履歴事項全部証明書 ai cũng xin được, 600円 ở quầy 法務局; ghi tên + địa chỉ 代表取締役, các 取締役, 資本金, ngày thành lập; không ghi cổ đông. Lý do 3 năm không biết hợp lý. Dòng thời gian, tiền, tuổi khớp. Cốt truyện liền mạch, không có trùng hợp cứu nguy, 7 cặp gài–gặt đủ.
+- Lỗi cần sửa:
+  1. **Ảnh 18** dồn 4 câu, trái quy tắc "chửi lý lẽ: mỗi câu một ảnh" (flow). Tách ra 2 ảnh: 18a (① quy tắc + ② bằng chứng 200万/500万) và 18b (③ 「家族でも、筋は通します」 tô đỏ). Muốn giữ 22 ảnh thì gộp ý nghĩ ở ảnh 12 vào ảnh 11.
+  2. **Kenji chưa có kết cục.** Kẻ nói dối và đổ lỗi cho vợ chỉ thú nhận ở ảnh 19, sau đó không còn gì, nên cú hả dạ hụt. Thêm 1 dòng ở ảnh 20 hoặc 22, ví dụ Misaki: 「次に嘘をついたら、取締役も夫も解任です」 = "Nói dối lần nữa thì miễn nhiệm cả chức giám đốc lẫn chức chồng."
+  3. **Đơn ly hôn chưa rõ:** cột của Kenji đã ký chưa? Nên ghi rõ (gợi ý: chưa ký). Đồng thời tận dụng chuyện 離婚届 bắt buộc có 2 người làm chứng (証人欄): Sawako mang chồng đến để ký ô chứng → 「証人よ」 ở ảnh 10 thành gài thật, và ảnh 20 bố chồng từ chối ký ô đó.
+  4. **Tranh dùng lại R1/R3/R4:** phần tranh chỉ cao khoảng 1050 px, nên khung 4:5 tràn cắt ra rộng tối đa khoảng 840/1408 px, không lấy đủ 2 người. Ngoài ra R2–R4 chỉ có 2 người ngồi ở bàn, không có đơn ly hôn, trong khi buổi họp có 4 người. Ghi vùng cắt cho từng ảnh: ảnh 14 cắt giữa (tay Misaki, tập hồ sơ, tay Sawako với tới); ảnh 3 cắt Sawako khoanh tay + chén trà, hoặc giữ dải trống làm ô chữ. Ảnh 13–18 phải cắt cận để không lộ chỗ ngồi trống. R4 có tờ giấy + bút phía Misaki, có thể coi là đơn ly hôn. R1–R4 tông sáng, nên ghi cho Dàn trang chỉnh màu ấm cho đồng bộ với tranh mới.
+  5. **Con dấu:** trên 証明書 là con dấu vuông đỏ của 登記官, không phải con dấu tròn. Sửa prompt đồ vật trong `dan_vai.md` thành "square red official seal"; lời ảnh 19 「法務局の印」 nên đổi thành 「登記官の印」.
+- Lỗi nhỏ (tùy):
+  6. Ảnh 3 「結婚して三年」: thực tế là 3 năm 8 tháng, có thể ghi 「三年半」 hoặc giữ nguyên.
+  7. Khung Nhật đặt hồi lật ở ảnh 16–22, dàn ý lật từ ảnh 14. Chấp nhận được; sau khi sửa lỗi 1 thì nhịp tự dời.
+  8. `dan_vai.md` misaki: đổi "long straight" thành "long slightly wavy" (tóc dài hơi gợn, mái thưa) và "cable-knit" thành "chunky ribbed knit" cho khớp tranh gốc.
+  9. Prompt `living_room`: thêm "warm" theo tông ấm đã chốt.
+  10. Ảnh 10 ガチャッ: ghi rõ Misaki mở cửa (Sawako không có chìa). 「出ていきなさい」 ở nhà của chính Misaki: kịch bản nên hiểu là "rời công ty và rời nhà con trai tôi".
+- Ý kiến 2 câu hỏi của Dàn ý:
+  - (1) Mẹ chồng mang khuôn `co_quyen` đóng vai kẻ xấu: **chấp nhận**. Tranh gốc và hồ sơ kênh đều định nghĩa mẹ chồng là `co_quyen`; Kenji đỡ phần `gay_chuyen` (đổ lỗi). Nhờ trưởng phòng sửa `mau_dan_vai.md` (dòng "ít nhất 1 `gay_chuyen`") thành "hoặc `co_quyen` đóng vai kẻ xấu".
+  - (2) Thêm chi tiết Misaki mang thai: **không nên**. Chi tiết này mở thêm một chuyện không khép được trong 22 ảnh, dễ thành sáo, lại tốn thêm tranh. Thế yếu đã đủ: làm dâu, bị đòi ly hôn, bị chồng đổ lỗi và im lặng. Nếu cần tăng thì làm rõ hơn ảnh 8 (chồng đổ lỗi).
+- Vòng sau: soát lại riêng 5 lỗi cần sửa.
