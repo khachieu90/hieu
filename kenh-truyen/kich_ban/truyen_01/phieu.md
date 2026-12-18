@@ -127,3 +127,21 @@
 - Việc: soát `kich_ban_ja.csv`, `chu_thich_ja.txt`, `thu_xuat/duyet/xem_nhanh.jpg` theo thẻ `phong_ban/kiem_duyet.md`. Đối chiếu dàn ý đã duyệt: đúng cốt, đúng nhân quả, đúng giọng từng vai, tiếng Nhật tự nhiên (kính ngữ, giọng mẹ chồng お局, giọng bố chồng cựu ngân hàng), số chữ mỗi bong bóng, cột `vi` dịch sát nghĩa. Kiểm tra dấu ※この物語はフィクションです và không có chữ "chuyện có thật".
 - Cho ý kiến 2 câu hỏi của phòng Kịch bản (ảnh 21 chơi chữ 「取締役も夫も解任です」; ảnh 8 lời mẹ chồng qua điện thoại để bong bóng hay ô lời kể). Anh quyết, Kiểm duyệt chỉ đề xuất.
 - Kết quả: ĐẠT hoặc SỬA (liệt kê lỗi theo số ảnh), ghi vào phiếu này.
+
+## Kiểm duyệt kịch bản (bản Nhật) · 18/12 · ĐẠT
+- Đã soát `kich_ban_ja.csv`, `chu_thich_ja.txt`, `thu_xuat/duyet/xem_nhanh.jpg` (23 ảnh).
+- Đạt:
+  - Bám đúng dàn ý đã duyệt: 22 ảnh, 4 hồi, 7 cặp gài–gặt.
+  - Con số khớp (五百万, 二百万, 六百円, 三年/三年半).
+  - Kính ngữ đúng vai: Misaki dùng です・ます với mẹ chồng, nói thường với chồng, riêng ảnh 21 nói lạnh lịch sự. Sawako nói giọng お局 (〜よ, 〜なさい, 〜わ, あんた). Kenji né tránh. Shigeru không dùng わし.
+  - Ngắt `/` đúng giới hạn: bong bóng gai ≤ 6 ký tự, bong bóng thường ≤ 7; không cắt đôi từ.
+  - Chửi lý lẽ đủ 3 bước (ảnh 16 → 17). Cột `vi` dịch sát nghĩa.
+  - Ảnh bìa có viền màu kênh. Bong bóng không che mặt ở 8 ảnh dùng tranh thật. Thẻ cuối có ※この物語はフィクションです. Không có chữ "chuyện có thật" hay 実話.
+- Lỗi nhỏ (sửa nhanh, không cần soát lại):
+  1. Ảnh 9, cột `vi`: "Mẹ dẫn cả bố đến" trái với xưng hô trong dàn vai (Sawako lạnh, xưng "tôi" gọi "cô" cho tới lúc xin lỗi ở ảnh 20). Sửa: "Tôi dẫn cả ông nhà đến. Để làm chứng."
+  2. Ảnh 19: 「署名しない」 nghe cứng như văn viết. Gợi ý 「この証人欄には/署名できない」: người ngân hàng không ký xác nhận điều sai, nên "không thể ký" hợp vai hơn. Cột `vi` sửa thành "…tôi không thể ký."
+  3. Ảnh 15 và 16 liền nhau, cùng là Misaki ngồi bên trái nên hình hơi lặp; ở ảnh 16 tay Misaki còn đặt trên tập hồ sơ. Không phải lỗi logic. Dàn trang có thể cắt ảnh 16 cận hơn (mặt + bong bóng) cho khác nhịp.
+  4. Ảnh 1: lọn tóc Misaki ló ở mép trái, phòng Kịch bản đã ghi lại, để Dàn trang xử lý.
+- Đề xuất cho 2 câu hỏi (anh quyết):
+  - Ảnh 21 「取締役も夫も解任です」: **giữ**. Đây là câu hả dạ chốt cho Kenji. Misaki nói lạnh bằng です, đúng vai người giám đốc giữ 100% cổ phần. Chơi chữ nhẹ, hợp giọng スカッと, không thành hài.
+  - Ảnh 8, lời mẹ chồng qua điện thoại: **chuyển thành ô lời kể** (đúng dàn ý anh đã duyệt), vì bong bóng thường mà không có người nói trong tranh dễ làm người xem tưởng Sawako đang có mặt. Gợi ý: ô kể 「木曜、義母の電話。/『日曜、あんたの/今後の話よ』」 (24 ký tự); bong bóng ý nghĩ 「金曜、法務局で/紙一枚。六百円。」. Nếu anh muốn giữ bong bóng thì Họa sĩ vẽ N5 có điện thoại trên bàn để người xem hiểu đây là cuộc gọi.
