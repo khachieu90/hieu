@@ -84,3 +84,10 @@
 
 ## Anh quyết · 18/12
 - **Không thêm chi tiết Misaki mang thai.**
+
+## Dàn ý · 18/12 · XONG (vòng 2)
+- Xét đầu vào: Kiểm duyệt vòng 1 (5 lỗi chính + 5 lỗi nhỏ), anh quyết không thêm mang thai, chỉ đạo trưởng phòng (≤22 ảnh, ≤14 tranh mới, không sửa `mau_dan_vai.md`).
+- Đã làm: (1) chửi lý lẽ tách 2 ảnh: 16 (①②), 17 (③ 「家族でも、筋は通します」 chữ đỏ); bù bằng gộp hồi tưởng 4–5 và gộp ý nghĩ vào ảnh họp. (2) Kenji có kết cục ảnh 21: 「次に嘘をついたら、取締役も夫も解任です」. (3) Đơn ly hôn: ô Kenji và Misaki trống; cần 2 người làm chứng nên Sawako kéo bố chồng đến (「証人よ」, ảnh 9), ảnh 19 ông từ chối ký 「この証人欄に、わしは書かん」, ảnh 20 Sawako tự xé. (4) Ghi vùng cắt px cho 8 ảnh dùng lại (R1: 3; R2: 1, 2, 11; R3: 12, 16; R4: 14, 15), đều cận nên không lộ bàn 2 người; cảnh 4 người vẽ mới. Tranh mới 13 (N1–N13). (5) Con dấu vuông đỏ của 登記官; lời ảnh 18 「登記官の印」. Lỗi nhỏ: 「三年半」; tóc hơi gợn + áo len gân to; phòng khách thêm warm; Misaki mở cửa ảnh 9; 「出ていきなさい」 = ra khỏi công ty và đời con trai tôi.
+- Đầu ra: `kich_ban/truyen_01/dan_y.md`, `kich_ban/truyen_01/dan_vai.md`
+- Ghi chú cho phòng sau: Dàn trang chỉnh màu ấm cho 8 ảnh R1–R4; ảnh nào phóng vỡ nét thì báo để vẽ mới (còn 1 suất). Không sửa `mau_dan_vai.md`.
+- Câu hỏi cho anh: không.
