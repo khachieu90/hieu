@@ -416,7 +416,11 @@ def ve_ja(dong, tranh, cuoi, so):
         for i, (c, vt) in enumerate(bong, 1):
             gat = i in do
             co = (56 if gat else 46) * S
-            cot = chia_cot(tach_o(c), 7 if gat else 8)
+            toi_da = 7 if gat else 8
+            for doan in c.split("/"):
+                if "/" in c and len(tach_o(doan)) > toi_da:
+                    canh_bao(so, f"đoạn {doan!r} dài hơn {toi_da} ký tự/cột, máy sẽ tự cắt giữa chừng")
+            cot = chia_cot(tach_o(c), toi_da)
             rong, cao = do_khoi_doc(cot, co)
             a = rong / 2 * 1.45 + 26 * S
             b = cao / 2 * 1.32 + 30 * S
