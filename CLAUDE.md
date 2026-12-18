@@ -23,6 +23,7 @@ Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt**
 | Học sâu 6 kênh slide Việt: định dạng ảnh lướt | `kenh-truyen/docs/hoc-anh-luot.md` |
 | Kho chủ đề Nhật (17 chủ đề tách riêng, đo view) | `kenh-truyen/y_tuong/chu_de.md`, thô: `chu_de_top.json` |
 | Kho mô-típ | `kenh-truyen/y_tuong/mo_tip.md` |
+| Quy chế phòng ban + thẻ 10 phòng | `kenh-truyen/phong_ban/` |
 | Skill chạy flow | `.claude/skills/kenh-truyen-slide/SKILL.md` |
 | Công cụ tạo ảnh Gemini | `kenh-truyen/tools/gemimg.py` |
 | Hồ sơ kênh, ý tưởng, kịch bản, số liệu | `kenh-truyen/ho_so_kenh/`, `y_tuong/`, `kich_ban/`, `so_lieu/` |
@@ -33,6 +34,7 @@ Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt**
 Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytelling-analysis-94q8aq`. Khi anh tạo kho riêng `kenh-truyen`, chuyển toàn bộ sang đó.
 
 ## Phân vai đã chốt
+- **Chế độ phòng ban (18/12):** phiên này ("học Tiktok") là phiên chính, đóng vai trưởng phòng: anh thảo luận ở đây, em giao từng khâu cho phiên phụ `KT · <Phòng>` rồi nhận báo cáo về. Quy chế, phiếu giao việc, thẻ 10 phòng: `kenh-truyen/phong_ban/`. Phiên chính id `session_01GDMCGKRymrzygexGQoJQXc`.
 - **Claude Code:** ý tưởng, kịch bản, mô tả ảnh, viết công cụ xuất bộ ảnh, chạy công cụ.
 - **Gemini API** (Claude Code điều khiển): tạo ảnh nhân vật mẫu và ảnh từng slide. Dự phòng: anh tự dán mô tả vào ChatGPT.
 - **Công cụ xuất do Claude Code viết:** chèn chữ, bong bóng thoại vào tranh, xuất 01.jpg…35.jpg để đăng ảnh lướt. Mấy truyện đầu đi qua Google Drive, em xuất. Khi khuôn ổn định thì chuyển sang chạy trên máy anh.

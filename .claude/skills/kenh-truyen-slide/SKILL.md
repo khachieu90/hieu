@@ -7,6 +7,24 @@ description: Chạy flow sản xuất bài truyện TikTok dạng ảnh lướt 
 
 Đọc `CLAUDE.md` ở gốc kho trước. Flow chi tiết: `kenh-truyen/docs/flow.md`. Nguyên tắc: `kenh-truyen/docs/nguyen-tac.md`. Chỉ mở thêm file khi bước đang làm cần.
 
+## Chế độ phòng ban (anh chốt 18/12)
+- **Phiên chính "học Tiktok" là trưởng phòng:** anh chỉ thảo luận ở phiên chính. Phiên chính không tự làm các khâu; nó giao việc cho phiên phụ.
+- **Mỗi khâu có một phiên phụ riêng, tên `KT · <Phòng>`.** Quy chế ở `kenh-truyen/phong_ban/quy_che.md`. Thẻ từng phòng nằm ở `kenh-truyen/phong_ban/<phong>.md`.
+- **Giao việc:**
+  - Ghi phần giao vào `phieu.md`, commit và push.
+  - Nếu phòng chưa có phiên thì mở phiên mới bằng `create_session` với các tham số:
+    - `source_url` `https://github.com/khachieu90/hieu`
+    - `source_revision` và `outcome_branch`: nhánh làm việc
+    - `title` `KT · <Phòng>`
+    - `model` theo quy chế
+  - Nếu phòng đã có phiên thì gửi việc bằng `send_message`.
+  - Lời giao: "Em là phòng <X>. Đọc CLAUDE.md, kenh-truyen/phong_ban/quy_che.md, kenh-truyen/phong_ban/<x>.md, rồi làm phiếu <đường dẫn>."
+- **Nhận báo cáo:**
+  - Đọc file đầu ra.
+  - Với Dàn ý, Kịch bản và Dàn trang: gửi phòng Kiểm duyệt trước, rồi mới đưa anh duyệt.
+  - Anh duyệt xong thì ghi dòng duyệt vào phiếu và giao phòng sau.
+- **Phiên phụ khi nhận việc:** làm đúng 5 bước trong quy chế: nhận, xét đầu vào, làm, tự soát, giao. Không hỏi anh trực tiếp.
+
 ## Xác định bước đang làm
 Hỏi hoặc suy ra anh đang ở bước nào, rồi chỉ làm đúng bước đó:
 
