@@ -109,3 +109,16 @@
 - Đầu vào: `kich_ban/truyen_01/dan_y.md`, `dan_vai.md`, các mục Kiểm duyệt trong phiếu này (nhất là 3 ghi chú vòng 2: ảnh 16 tách 2–3 bong bóng < 25 ký tự, cân nhắc 「わし」→「私」); `ho_so_kenh/ho_so_kenh.md`; `docs/flow.md` mục Bước 2b-ja, Khuôn ảnh Nhật; skill mục Bước 2b-ja; mẫu cột `tools/mau_thu/kich_ban_ja_v2.csv`.
 - Đầu ra: `kich_ban/truyen_01/kich_ban_ja.csv` (cột `vi` dịch từng dòng), `chu_thich_ja.txt`, và `kich_ban/truyen_01/thu_xuat/duyet/xem_nhanh.jpg`: chạy thử `tools/xuat_anh.py` với 4 tranh thật ở `tranh_goc/` cho ảnh R1–R4 (theo vùng cắt dàn ý ghi) + tranh giả cho N1–N13, `--kenh "@ochanoma_gekijo" --mau-kenh "#C83E3A"`. Sửa hết cảnh báo của công cụ.
 - Lưu ý: cột `anh` cho ảnh dùng R1–R4 trỏ đúng file tranh; ảnh dùng tranh mới ghi `moi` và tên N tương ứng ở cột `mo_ta_canh`.
+
+## Kịch bản (bản Nhật) · 18/12 · XONG
+- Xét đầu vào: đủ. Dàn ý + dàn vai anh đã duyệt (c64e7fd), Kiểm duyệt vòng 2 ĐẠT. Không đổi cốt truyện.
+- Đã làm: 22 ảnh + thẻ cuối tự động, bám đúng dàn ý (lời, số ảnh, R1–R4/N1–N13). Áp 3 ghi chú Kiểm duyệt vòng 2: ảnh 16 tách 3 bong bóng, mỗi bong bóng 14 ký tự; ảnh 16 cắt R3 x 0–660 (tránh lọt tay Sawako); bố chồng không dùng 「わし」, câu viết không đại từ: 「この証人欄には署名しない」. Số tiền viết chữ Hán (五百万, 二百万, 六百円) để chữ dọc không bị xếp từng chữ số. Có 20 tiếng động, 3 vệt tập trung (ảnh 13, 14, 17), câu chốt ảnh 17 là bong bóng gai chữ đỏ.
+- Cột `anh`: công cụ chỉ đọc `t<số>.*`, nên tranh gốc đặt tên theo ảnh dùng đầu tiên: **t01 = muse_panel2 (R2)**, **t03 = muse_panel1 (R1)**, **t12 = muse_panel3 (R3)**, **t14 = muse_panel4 (R4)**. Vùng cắt px của dàn ý đã đổi sang dạng `=NN@x;y;r`. Ảnh vẽ mới ghi `moi`, mã N ở `mo_ta_canh`. N11 nằm ở t20 (ảnh 20 = cả cảnh); ảnh 19 = `=20@0.35;0.55;0.6` cắt cận Shigeru, **tọa độ tạm**, Dàn trang chỉnh khi có tranh.
+- Chạy thử: `thu_xuat/tao_tranh_thu.py` (4 tranh thật + 13 tranh giả có nhãn N). `xuat_anh.py --kenh "@ochanoma_gekijo" --mau-kenh "#C83E3A"`: **0 cảnh báo**. Đã xem từng ảnh dùng tranh thật: ảnh 1 dời bong bóng gai sang phải cho thấy mặt và ngón tay chỉ. Bong bóng không che mặt ở cả 8 ảnh R.
+- Đầu ra: `kich_ban/truyen_01/kich_ban_ja.csv`, `chu_thich_ja.txt`, `thu_xuat/xem_nhanh.jpg`, `thu_xuat/duyet/xem_nhanh.jpg` (có dải dịch Việt).
+- Ghi chú cho phòng sau:
+  - Họa sĩ: các tranh N chừa góc trên trái hoặc trên phải cho bong bóng (mặt nhân vật ở giữa hoặc dưới). N9 đặt mặt lệch phải-dưới, chừa góc trên trái cho bong bóng gai to.
+  - Dàn trang: ảnh 1 có lọn tóc Misaki ló ở mép trái (cắt R2 từ x 520), có thể dời x sang phải một chút. Chỉnh màu ấm cho 8 ảnh R như dàn ý đã dặn.
+  - Bản duyệt: cột `vi` không chứa chữ Nhật, vì phông của dải dịch không có chữ Nhật (hiện thành ô vuông).
+- Chú thích khi đăng (dịch): 【Tờ đăng ký của con dâu】 / Mẹ chồng: "Công ty này là của con trai tôi. Cô cút đi." Tôi: "Mẹ ơi, mẹ xem kỹ giấy này ạ." → Kết cục… / ※Truyện hư cấu / hashtag: truyện tranh, hả dạ, mẹ chồng, hashtag đọc truyện tranh, dâu–mẹ chồng.
+- Câu hỏi cho anh: (1) Câu 「次に嘘をついたら、取締役も夫も解任です」 (ảnh 21) chơi chữ "miễn nhiệm chức chồng": anh thấy hợp giọng kênh, hay đổi thành câu nghiêm hơn? (2) Ảnh 8, lời mẹ chồng qua điện thoại đặt trong bong bóng thường (bà không có trong tranh): giữ, hay chuyển thành ô lời kể?
