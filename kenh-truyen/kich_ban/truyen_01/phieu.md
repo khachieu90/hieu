@@ -145,3 +145,19 @@
 - Đề xuất cho 2 câu hỏi (anh quyết):
   - Ảnh 21 「取締役も夫も解任です」: **giữ**. Đây là câu hả dạ chốt cho Kenji. Misaki nói lạnh bằng です, đúng vai người giám đốc giữ 100% cổ phần. Chơi chữ nhẹ, hợp giọng スカッと, không thành hài.
   - Ảnh 8, lời mẹ chồng qua điện thoại: **chuyển thành ô lời kể** (đúng dàn ý anh đã duyệt), vì bong bóng thường mà không có người nói trong tranh dễ làm người xem tưởng Sawako đang có mặt. Gợi ý: ô kể 「木曜、義母の電話。/『日曜、あんたの/今後の話よ』」 (24 ký tự); bong bóng ý nghĩ 「金曜、法務局で/紙一枚。六百円。」. Nếu anh muốn giữ bong bóng thì Họa sĩ vẽ N5 có điện thoại trên bàn để người xem hiểu đây là cuộc gọi.
+
+## Anh duyệt · 18/12 — Kịch bản bản Nhật: DUYỆT
+- Ảnh 21: **giữ** 「取締役も夫も解任です」.
+- Ảnh 8: **chuyển** lời mẹ chồng qua điện thoại sang ô lời kể + bong bóng ý nghĩ theo gợi ý Kiểm duyệt.
+- Phòng Kịch bản sửa luôn lỗi nhỏ 1–2 (ảnh 9 cột `vi`, ảnh 19 「署名できない」) và ảnh 8, xuất lại bản duyệt. Không cần soát lại. Lỗi 3–4 để Dàn trang.
+
+## Giao: Họa sĩ (chế độ Muse) · 18/12
+- Việc: soạn `kich_ban/truyen_01/phieu_ve_4a.md` (ảnh mẫu dàn vai) và `phieu_ve_4b.md` (13 tranh mới N1–N13) theo `phong_ban/mau_phieu_ve.md`, thẻ `phong_ban/hoa_si.md`.
+- Đầu vào: `dan_vai.md` (bảng N1–N13, khuôn vai, bối cảnh, tông), `dan_y.md`, `kich_ban_ja.csv`, `ho_so_kenh/ho_so_kenh.md` (STYLE, 3 câu tông, quy tắc vật chốt đỏ #C83E3A), `docs/prompt-demo-muse.md`, 4 tranh gốc `tranh_goc/muse_panel1–4.jpg`.
+- Yêu cầu:
+  - 4a: Misaki, Sawako, Kenji đã có trong 4 tranh gốc. Chỉ soạn ảnh mẫu cho vai **chưa có** (Shigeru) và ảnh mẫu toàn thân/cận nếu dàn vai cần; mỗi phiếu ghi rõ đính kèm tranh gốc nào.
+  - 4b: mỗi tranh ghi đính kèm (tranh gốc hoặc ảnh mẫu 4a), ghi rõ nếu cần nhiều tranh tham chiếu (Muse chưa rõ có nhận nhiều ảnh: ghi phương án 1 ảnh tham chiếu).
+  - Ghi chú Kiểm duyệt: N7, N10, N11 giữ chỗ ngồi như tranh gốc (Misaki trái, Sawako phải; Kenji và Shigeru hai đầu bàn). Ghi chú Kịch bản: mặt nhân vật ở giữa hoặc dưới, không xin chừa khoảng trống; N9 mặt lệch phải-dưới.
+  - Ảnh 8 đã chuyển sang ô lời kể, N5 không cần vẽ điện thoại trừ khi dàn ý ghi.
+  - Câu full-bleed + câu tông đúng theo mẫu phiếu. Mỗi phiếu có ghi chú tiếng Việt.
+- Đầu ra: 2 file phiếu vẽ. Chạy `python3 kenh-truyen/tools/phieu_ve_html.py /tmp/x.html "4a=…" "4b=…"` để chắc trình phân tích đọc đủ khối (không commit file html, trưởng phòng tự xuất trang).
