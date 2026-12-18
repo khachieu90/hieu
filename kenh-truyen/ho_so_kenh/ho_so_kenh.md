@@ -24,9 +24,10 @@ Phòng Nhân vật soạn 18/12/2026 (bước 0, chế độ Muse). **Chờ anh 
 ## 3. STYLE (lấy từ prompt video mẫu anh làm trên Muse, `docs/prompt-demo-muse.md`)
 Khuôn mọi prompt:
 ```
-Color manga illustration panel, vertical 4:5. <cảnh: ai, làm gì, ở đâu, nét mặt, góc máy, ánh sáng>. Clean line art, soft cel shading, expressive faces, detailed background, no text, no speech bubbles, no watermark.
+Color manga illustration panel, vertical 4:5. <cảnh: ai, làm gì, ở đâu, nét mặt, góc máy, ánh sáng>. Warm golden sunlight, rich warm wood tones, warm amber palette. Clean line art, soft cel shading, expressive faces, detailed background, no text, no speech bubbles, no watermark.
 ```
-- **Ánh sáng ghi theo cảnh**, không ép một kiểu cho mọi tranh: `bright ... in the morning`, `warm evening light`, `dim night lamp`… và theo cột `tong_mau` (mục 5).
+- **Tông ấm là nền (anh chốt 18/12, giống video mẫu):** mọi tranh có `warm golden sunlight, rich warm wood tones, warm amber palette`; trừ tranh `xung_dot`/`cao_trao` thay bằng câu của tông đó. Thử Muse 18/12 cho thấy bỏ câu này thì tranh nhạt, trắng kem hơn video mẫu.
+- **Ánh sáng ghi theo cảnh**: `bright ... in the morning`, `warm evening light`, `dim night lamp`… và theo cột `tong_mau` (mục 5).
 - **Giữ mặt nhân vật (cách anh đã làm video mẫu):** tranh gốc mô tả đầy đủ ngoại hình từng người (tuổi, tóc, kính, áo + màu). Mọi tranh sau đính kèm tranh gốc và mở đầu: `Using the first image as character reference, keep <các nhân vật>'s faces, hairstyles and outfits exactly the same. New color manga panel, vertical 4:5: ...`. Mẫu khối: `phong_ban/mau_phieu_ve.md`.
 - **Không xin "chừa khoảng trống"** (thử 18/12: Muse vẽ hẳn một mảng trống 40% phía trên). Tranh tràn kín khung, bong bóng đặt đè lên tường/cửa sổ: `The illustration fills the entire frame edge to edge with the room visible behind the characters, no blank or empty areas, no borders; keep faces out of the top right corner.`
 - Bối cảnh Nhật: マンション 2LDK hoặc nhà riêng nhỏ, sàn gỗ, rèm vải sáng, bàn trà thấp, bếp quầy đối diện (対面キッチン), cây xanh trong chậu, cửa kính ra ban công. Không logo, không nhãn hàng thật.
@@ -112,7 +113,7 @@ Nhân vật truyện = **quy tắc vẽ của khuôn** + **ngoại hình riêng*
 Thêm câu tương ứng vào cuối prompt mỗi tranh, theo cột `tong_mau`:
 | `tong_mau` | Dùng khi | Câu thêm vào prompt |
 |---|---|---|
-| `binh_thuong` | Đặt nền, yên ấm, kết ấm | `Bright soft natural lighting, warm cozy tones.` (ghi rõ giờ: morning / afternoon / warm evening) |
+| `binh_thuong` | Đặt nền, yên ấm, kết ấm | `Warm golden sunlight through the windows, rich warm wood tones, warm amber palette, cozy atmosphere.` (ghi rõ giờ: morning / afternoon / evening) |
 | `xung_dot` | Leo thang, mỉa mai, nội tâm bị đè | `Desaturated cool lighting, grayish-blue shadows, overcast light through the window, tense atmosphere.` |
 | `cao_trao` | Lật mặt, bằng chứng lộ, cú hả dạ | `Dramatic high-contrast lighting, strong rim light on the faces, deep shadows, intense moment.` |
 

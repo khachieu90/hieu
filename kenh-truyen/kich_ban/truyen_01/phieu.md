@@ -29,3 +29,18 @@
 - Câu mở ảnh 1: 「その服、何年着てるの？」 = "Áo đó mặc mấy năm rồi?"
 
 - Câu hỏi cho anh: truyện đầu chọn Y02 (số liệu cao) hay Y01 (video mẫu anh thích)?
+
+## Anh duyệt · 18/12
+- Ý tưởng: **anh chọn Y01 「嫁の登記簿」**. Tông màu: **tông ấm** như video mẫu (đã ghi vào STYLE).
+- Anh đã vẽ trên Muse 4 panel của video mẫu ở khung 4:5: `kich_ban/truyen_01/tranh_goc/muse_panel1–4.jpg` (bản trên Drive `truyen_01/ja/nhan_vat/`). Mặt nhân vật giữ tốt, dùng làm **tranh gốc dàn vai** của truyện này. Lưu ý: 4 panel này tông sáng, có mảng trống phía trên; tranh vẽ mới sẽ theo tông ấm, tràn khung.
+
+## Giao: Dàn ý · 18/12
+- Việc: viết dàn ý 1 trang và dàn vai cho Y01, bản Nhật 14–22 ảnh, truyện trọn, kết khép (không 「続きは本編で」).
+- Đầu vào: dòng Y01 trong `y_tuong/kho_y_tuong.csv`; `ho_so_kenh/ho_so_kenh.md`, `ho_so_kenh/mau_dan_vai.md`; `docs/prompt-demo-muse.md` (kịch bản 7 câu video mẫu); `docs/flow.md` mục Bước 2a và Khung truyện Nhật; xem 4 ảnh trong `kich_ban/truyen_01/tranh_goc/`.
+- Đầu ra cần có: `kich_ban/truyen_01/dan_y.md`, `kich_ban/truyen_01/dan_vai.md`.
+- Ràng buộc:
+  - **Giữ 2 nhân vật đã vẽ**: con dâu (~30, tóc đen dài buộc thấp, kẹp tóc kem, áo len kem, váy dài be) và mẹ chồng (~60, tóc bạc búi cao, kính gọng mảnh, cardigan tím đậm, áo ren kem, trâm cài, đồng hồ). Ngoại hình tiếng Anh trong `dan_vai.md` viết khớp đúng 4 ảnh. Thêm tối đa 2 vai (chồng né tránh; người phán xử nếu cần).
+  - ≤ 3 bối cảnh, phòng khách là chính (đã có tranh).
+  - Ghi rõ ảnh nào **dùng lại 4 panel đã vẽ** (cắt phóng), ảnh nào cần vẽ mới; mục tiêu ≤ 12 tranh mới.
+  - Lý do bí mật phải hợp lý pháp lý Nhật (代表取締役, 登記簿謄本, vì sao mẹ chồng không biết suốt 3 năm). Không trùng hợp cứu nguy.
+  - Mọi câu tiếng Nhật kèm dịch Việt.

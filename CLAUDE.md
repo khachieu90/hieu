@@ -67,6 +67,8 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [x] Tên kênh Nhật (anh chốt 18/12): **お茶の間劇場**, handle đề xuất `@ochanoma_gekijo` (còn trống lúc kiểm tra 18/12; anh đăng ký sớm), màu kênh `#C83E3A`. Chạy xuất: `--kenh "@ochanoma_gekijo" --mau-kenh "#C83E3A"`
 - [x] Anh chốt bước 0 (18/12): kiểu tuyển tập, mỗi truyện một dàn vai riêng (`dan_vai.md` ở bước 2a, vẽ ảnh mẫu ở bước 4a); bước 0 chỉ làm 5 khuôn vai + bộ thử nét; người kể 私; không giọng đọc
-- [ ] Bước 0: hồ sơ kênh お茶の間劇場 + bộ thử nét (phòng Nhân vật, chờ Gemini)
+- [x] Thử Muse (18/12): anh vẽ lại 4 panel video mẫu ở 4:5. Muse có khung 4:5, giữ mặt rất tốt. Đã bỏ câu "chừa khoảng trống" (gây mảng trống 40%). **Anh chốt tông ấm** như video mẫu. Tải ảnh lên Drive qua kết nối: chạy được (4 panel ở `truyen_01/ja/nhan_vat/`)
+- [ ] Bước 0: hồ sơ kênh お茶の間劇場 đã viết (`ho_so_kenh/`), chờ anh đọc duyệt; bộ thử nét 7 tranh còn lại vẽ khi cần
+- [ ] **Truyện 01 = Y01 「嫁の登記簿」 (anh chọn 18/12)**, chạy thử flow hoàn chỉnh chế độ Muse. Theo dõi ở `kenh-truyen/kich_ban/truyen_01/phieu.md`
 - [ ] Viết công cụ bước 3–4 (ghép mô tả, gọi Gemini)
 - [ ] Truyện 1: dàn ý → kịch bản → ảnh → đăng thử
