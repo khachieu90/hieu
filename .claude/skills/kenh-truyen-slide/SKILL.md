@@ -25,7 +25,8 @@ Cần 4 điểm anh chốt: bối cảnh, người kể "tôi", giọng đọc (
 - Định vị một đoạn.
 - 5 vai: người bị oan / người gây chuyện / người đứng giữa né tránh / người có quyền / người phán xử. Mỗi vai có **bản Nhật** (tên Nhật, cách nói, kính ngữ) và **bản Việt** (tên Việt, xưng hô), cùng động cơ và tính cách. Mỗi bản có **đoạn mô tả ngoại hình cố định bằng tiếng Anh** (tuổi, tóc, trang phục, màu chủ đạo, bối cảnh Nhật hoặc Việt) để dùng nguyên văn mỗi lần tạo ảnh.
 - Đoạn mô tả nét vẽ cố định (STYLE), ví dụ:
-  `Hand-drawn colored pencil illustration, soft graphite outlines, light watercolor wash, cream paper texture, muted warm palette, Vietnamese everyday setting, storybook style. No text, no letters, no captions, no speech bubbles in the image. Square 1:1 composition (cropped later to the 1080x950 picture area).`
+  `Hand-drawn colored pencil illustration, soft graphite outlines, light watercolor wash, cream paper texture, muted warm palette, storybook style. No text, no letters, no captions, no speech bubbles in the image.`
+  - Khung tranh: kênh Nhật `4:5 vertical composition` (tràn khung 1080×1350), bối cảnh Nhật; kênh Việt `5:4 composition` (vùng tranh 1080×950), bối cảnh Việt. Chừa khoảng trống phía trên cho bong bóng.
 - 3 tông màu: `binh_thuong`, `xung_dot`, `cao_trao`, và quy tắc một đồ vật then chốt tô màu nổi.
 Tạo ảnh mẫu mỗi nhân vật của cả 2 bản (mặt trước, toàn thân) bằng `tools/gemimg.py`, làm bản Nhật trước, gửi anh duyệt. Lưu ảnh đã duyệt vào Drive `Kenh-truyen/00_ho_so_kenh/`.
 

@@ -50,10 +50,11 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [x] Học 3 kênh manga Nhật (33 video), áp 9 thay đổi vào flow: cột `loai`, `may_quay`, `anh`; mở lạnh; thẻ chữ; dùng lại/cắt ảnh (17/12)
 - [x] Học 17 kênh manga Nhật (160 video). Anh duyệt, đã áp 7 thay đổi vào flow: 90% slide tĩnh 3 giây, `canh_trong`, `hoi_tuong`, 3 vai thẻ chữ, 5 điểm cốt truyện, chửi lý lẽ, chú thích khi đăng (18/12)
 - [x] Học sâu 6 kênh slide Việt: cả 6 đăng ảnh lướt, truyện trọn 1 bài, ~30 chữ/ảnh. anh duyệt, đã viết lại flow, skill, nguyên tắc: ảnh lướt, truyện trọn, thêm bước dàn ý 2a (18/12)
-- [ ] 9 đề xuất khuôn kênh Nhật + flow 2 nhánh (doc tab "Kênh Nhật: khuôn ra mắt"): CHỜ ANH DUYỆT (18/12)
+- [x] 9 đề xuất khuôn kênh Nhật + flow 2 nhánh: anh duyệt, đã áp vào flow, skill, nguyên tắc (18/12)
+- [x] Viết công cụ xuất song ngữ `tools/xuat_anh.py`, chạy thử tranh giả (18/12). Chờ anh duyệt khuôn qua ảnh mẫu
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh
 - [ ] Bước 0: hồ sơ kênh và ảnh mẫu nhân vật
-- [ ] Viết công cụ bước 3–5 (xuất bộ ảnh), chạy thử bằng tranh giả
+- [ ] Viết công cụ bước 3–4 (ghép mô tả, gọi Gemini)
 - [ ] Truyện 1: dàn ý → kịch bản → ảnh → đăng thử

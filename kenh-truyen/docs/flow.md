@@ -62,7 +62,7 @@ Mỗi dòng một ảnh, các cột:
 - `anh`:
   - `moi` = tạo tranh mới.
   - `=05` = dùng lại tranh của ảnh 05.
-  - `=05@x,y,r` = cắt phóng từ tranh ảnh 05 thành cận cảnh (tỉ lệ 0–1).
+  - `=05@x,y,r` = cắt phóng từ tranh ảnh 05 thành cận cảnh: `x,y` là tâm, `r` là bề rộng vùng cắt so với tranh (0.5 = phóng 2 lần), mọi số 0–1. Trong CSV đặt ô này trong ngoặc kép, hoặc dùng `;` thay dấu phẩy.
   - Mục tiêu: số tranh cần tạo ít hơn số ảnh 30–40%.
 - `hoi_tuong`: `co` = ảnh thuộc đoạn hồi tưởng. Công cụ phủ xám lên tranh. Ảnh đầu đoạn có "Nhớ lại…", ảnh sau đoạn có thẻ nhảy thời gian.
 - Một ảnh chỉ một tranh. Không ghép nhiều ô nhỏ vào một ảnh.
@@ -111,10 +111,10 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
   - `canh_trong`: bối cảnh không người.
   - `noi_tam`: tranh phủ tối, chữ trắng là ý nghĩ thật của nhân vật. Dùng cho kẻ xấu hai mặt: ngoài ngọt (bong bóng trắng), trong độc (nền tối).
   - `the_chu`: nền đen, chữ dọc to, ví dụ "8年前に遡る".
-- `thoai`: một hoặc nhiều bong bóng, ngăn bằng ` | `, dạng `người nói:câu` (ví dụ `夫:親父なりに考えてるんだよ | 私:……え？`). Mỗi bong bóng dưới 25 ký tự. Người nói chỉ để soát, không in ra.
+- `thoai`: một hoặc nhiều bong bóng, ngăn bằng ` | `, dạng `người nói:câu` (ví dụ `夫:親父なりに考えてるんだよ | 私:……え？`). Mỗi bong bóng dưới 25 ký tự. Người nói chỉ để soát, không in ra. Dấu `/` trong câu = ngắt sang cột mới; nên ngắt ở chỗ tự nhiên (`あんたの子に/お祝い？/3千円で/十分でしょ`), không để máy cắt đôi một từ.
 - `bong`: vị trí từng bong bóng, cùng thứ tự với `thoai`: `phai_tren`, `trai_tren`, `phai_duoi`, `trai_duoi`, `giua`.
 - `loi_ke`: ô lời kể vuông chữ dọc, dưới 25 ký tự, chỉ ghi thời gian, bối cảnh hoặc một ý ngắn: "出産から三日後。"
-- `chu_do`: `1` = câu gắt nhất của ảnh, in đỏ đậm.
+- `chu_do`: số thứ tự bong bóng in đỏ (thường `1`; nhiều thì `1,2`). Bong bóng đỏ vẽ dạng gai, chữ to hơn. Với `noi_tam`, `the_chu`: điền bất kỳ = chữ đỏ.
 - `vi`: bản dịch tiếng Việt của mọi chữ trên ảnh, để anh duyệt. Không in ra.
 - Các cột `mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong` giống nhánh Việt.
 
@@ -153,6 +153,9 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 - Dòng 2: 義母「…」私「…」→結果… (kết lửng).
 - Dòng 3: ※この物語はフィクションです.
 - 3–5 hashtag: `#漫画 #スカッと #義母 #漫画が読めるハッシュタグ` + 1 thẻ riêng truyện.
+
+## Công cụ xuất (bước 5)
+`kenh-truyen/tools/xuat_anh.py` (đã chạy thử bằng tranh giả 18/12). Ra `01.jpg`… và `xem_nhanh.jpg`; in cảnh báo: số ảnh, chữ quá dài, lời kể ngoài 20–35 chữ, thiếu tranh, thiếu cột `vi`. Mẫu thử: `kenh-truyen/tools/mau_thu/`.
 
 ## Khuôn ảnh Việt (bước 5)
 - 1080×1440 (3:4), nền giấy kem.

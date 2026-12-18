@@ -1,0 +1,670 @@
+#!/usr/bin/env python3
+"""Bước 5: xuất bộ ảnh lướt TikTok từ kịch bản CSV + tranh chưa có chữ.
+
+Hai khuôn:
+  --thi-truong ja : 1080x1350, tranh tràn khung, bong bóng chữ dọc (縦書き)
+  --thi-truong vi : 1080x1440, nền kem, lời kể ở trên, tranh ở dưới, chân trang
+
+Cách chạy:
+  python3 kenh-truyen/tools/xuat_anh.py --thi-truong ja \
+      --kich-ban kich_ban/truyen_01/kich_ban_ja.csv \
+      --tranh <thư mục t01.png...> --ra <thư mục xuất> --ten-truyen "Tên truyện"
+
+Cột kịch bản dùng tới (xem docs/flow.md):
+  anh_so, loai, loi_ke, thoai, bong, chu_do (ja), tu_khoa_do (vi), anh, hoi_tuong
+  - thoai : nhiều bong bóng ngăn bằng " | ", dạng "người nói:câu" (người nói không in ra).
+            Dấu "/" trong câu = ép xuống cột (ja) hoặc xuống dòng (vi).
+  - bong  : vị trí từng bong bóng, ngăn bằng " | ": phai_tren, trai_tren, phai_duoi,
+            trai_duoi, giua (vi nhận thêm: trai, phai).
+  - chu_do: (ja) số thứ tự bong bóng in đỏ, thường là 1. Ví dụ "1" hoặc "1,2".
+  - anh   : moi | =05 (dùng lại tranh ảnh 05) | =05@x,y,r (cắt phóng: tâm x,y; r = bề
+            rộng vùng cắt so với tranh, 0.5 = phóng 2 lần; mọi số trong khoảng 0–1).
+  - hoi_tuong: co = phủ xám.
+Đầu ra: 01.jpg, 02.jpg... và xem_nhanh.jpg (trang xem nhanh cả bộ).
+"""
+import argparse
+import csv
+import math
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont, ImageOps
+
+GOC = Path(__file__).resolve().parent
+FONT_JA = GOC / "fonts" / "NotoSansJP.ttf"
+FONT_VI = GOC / "fonts" / "NotoSerif.ttf"
+S = 2  # vẽ ở cỡ gấp đôi rồi thu nhỏ cho nét mịn
+
+DEN = (20, 20, 20)
+DO = (205, 28, 28)
+DO_SANG = (255, 80, 72)  # đỏ trên nền tối
+KEM = (245, 237, 220)
+TRANG = (255, 255, 255)
+
+CANH_BAO = []
+
+
+def canh_bao(so, noi_dung):
+    CANH_BAO.append(f"ảnh {so:02d}: {noi_dung}")
+
+
+# ---------------------------------------------------------------- phông chữ
+_PHONG = {}
+
+
+def phong(duong_dan, co, dam=700):
+    khoa = (str(duong_dan), int(co), dam)
+    if khoa not in _PHONG:
+        f = ImageFont.truetype(str(duong_dan), int(co))
+        try:
+            gia_tri = []
+            for truc in f.get_variation_axes():
+                ten = truc["name"]
+                ten = ten.decode() if isinstance(ten, bytes) else ten
+                gia_tri.append(dam if ten.lower().startswith("weight") else truc["default"])
+            f.set_variation_by_axes(gia_tri)
+        except OSError:
+            pass  # phông không có trục biến thiên
+        _PHONG[khoa] = f
+    return _PHONG[khoa]
+
+
+# ---------------------------------------------------------------- tranh
+DUOI_FILE = (".png", ".jpg", ".jpeg", ".webp")
+
+
+def doc_cot_anh(so, gia_tri):
+    a = (gia_tri or "").strip()
+    if a in ("", "moi"):
+        return so, None
+    m = re.fullmatch(r"=?\s*(\d+)\s*(?:@\s*([\d.]+)\s*[,;]\s*([\d.]+)\s*[,;]\s*([\d.]+))?", a)
+    if not m:
+        raise ValueError(f"ảnh {so}: cột anh không hiểu được: {a!r}")
+    nguon = int(m.group(1))
+    cat = tuple(float(m.group(i)) for i in (2, 3, 4)) if m.group(2) else None
+    return nguon, cat
+
+
+def mo_tranh(thu_muc, so):
+    for duoi in DUOI_FILE:
+        p = Path(thu_muc) / f"t{so:02d}{duoi}"
+        if p.exists():
+            return Image.open(p).convert("RGB")
+    return None
+
+
+def tranh_thieu(so):
+    img = Image.new("RGB", (1024, 1024), (200, 200, 200))
+    d = ImageDraw.Draw(img)
+    d.text((512, 512), f"THIEU t{so:02d}", font=phong(FONT_VI, 80), fill=(120, 0, 0), anchor="mm")
+    return img
+
+
+def cat_vua(img, w, h, cat=None, tam_y=0.5):
+    """Cắt tranh vừa khung w x h (cắt phủ kín). cat = (x, y, r) để cắt phóng."""
+    W0, H0 = img.size
+    ti_le = w / h
+    if cat:
+        x, y, r = cat
+        cw = max(16.0, W0 * r)
+        ch = cw / ti_le
+        if ch > H0:
+            ch = H0
+            cw = ch * ti_le
+    else:
+        x, y = 0.5, tam_y
+        if W0 / H0 > ti_le:
+            ch, cw = H0, H0 * ti_le
+        else:
+            cw, ch = W0, W0 / ti_le
+    cx = min(max(x * W0, cw / 2), W0 - cw / 2)
+    cy = min(max(y * H0, ch / 2), H0 - ch / 2)
+    hop = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
+    return img.resize((w, h), Image.LANCZOS, box=hop)
+
+
+def phu_hoi_tuong(img):
+    xam = ImageOps.grayscale(img).convert("RGB")
+    xam = Image.blend(xam, Image.new("RGB", xam.size, (95, 85, 75)), 0.18)
+    return ImageEnhance.Brightness(xam).enhance(0.9)
+
+
+# ---------------------------------------------------------------- thoại
+def tach_thoai(thoai, bong, mac_dinh):
+    """Trả về [(câu, vị trí)], bỏ phần 'người nói:'."""
+    cau = [c.strip() for c in (thoai or "").split("|") if c.strip()]
+    vi_tri = [v.strip() for v in (bong or "").split("|") if v.strip()]
+    ket_qua = []
+    for i, c in enumerate(cau):
+        m = re.match(r"^([^:：]{1,12})[:：]\s*(.+)$", c)
+        if m:
+            c = m.group(2).strip()
+        vt = vi_tri[i] if i < len(vi_tri) else mac_dinh[i % len(mac_dinh)]
+        ket_qua.append((c, vt))
+    return ket_qua
+
+
+def so_bong_do(chu_do):
+    return {int(x) for x in re.findall(r"\d+", chu_do or "")}
+
+
+# ---------------------------------------------------------------- chữ dọc (tiếng Nhật)
+DOC_THAY = {
+    "、": "︑", "。": "︒", "，": "︐", "「": "﹁", "」": "﹂", "『": "﹃", "』": "﹄",
+    "（": "︵", "）": "︶", "(": "︵", ")": "︶", "【": "︻", "】": "︼", "〔": "︹", "〕": "︺",
+    "…": "︙", "‥": "︰", "：": "︓", "；": "︔", "!": "！", "?": "？", " ": "　",
+}
+XOAY = set("ー〜～―─－-—–=＝~")
+NHO = set("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ")
+CAM_DAU = set("︑︒︐﹂﹄︶︼︺︙︰ー〜～！？ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮ・")
+CAM_CUOI = set("﹁﹃︵︻︹")
+NGAT_SAU = set("︑︒﹂﹄︶！？")
+MAU_O = re.compile(r"(?P<doi>(?<![0-9０-９])[0-9０-９]{2}(?![0-9０-９])|[!！?？]{2})|(?P<c>.)", re.S)
+
+
+def tach_o(chu):
+    """Chuỗi -> [(ký tự, kiểu)]. kiểu: thuong | xoay | nho | ngang | ngat."""
+    o = []
+    for m in MAU_O.finditer(chu):
+        if m.group("doi"):
+            t = m.group("doi").translate(str.maketrans("０１２３４５６７８９！？", "0123456789!?"))
+            o.append((t, "ngang"))
+            continue
+        c = m.group("c")
+        if c == "/":
+            o.append(("", "ngat"))
+        elif c in ("\n", "\r"):
+            continue
+        elif c in XOAY:
+            o.append((c, "xoay"))
+        elif c in NHO:
+            o.append((c, "nho"))
+        elif c.isascii() and c.isalpha():
+            o.append((c, "xoay"))
+        else:
+            o.append((DOC_THAY.get(c, c), "thuong"))
+    return o
+
+
+def chia_cot(o, toi_da):
+    """Chia ô thành các cột (phải sang trái), cân độ dài, tránh đầu cột là dấu câu."""
+    doan = [[]]
+    for x in o:
+        if x[1] == "ngat":
+            doan.append([])
+        else:
+            doan[-1].append(x)
+    cot = []
+    for d in doan:
+        if not d:
+            continue
+        n_cot = math.ceil(len(d) / toi_da)
+        dai = math.ceil(len(d) / n_cot)
+        hien = []
+        for x in d:
+            if len(hien) >= dai:
+                if x[0] in CAM_DAU and len(hien) < dai + 2:
+                    hien.append(x)
+                    continue
+                moi = []
+                # ưu tiên ngắt ngay sau dấu 、。 nếu nó nằm gần cuối cột
+                for k in range(len(hien) - 1, max(len(hien) - 4, 0), -1):
+                    if hien[k][0] in NGAT_SAU and k < len(hien) - 1:
+                        moi = hien[k + 1:]
+                        hien = hien[:k + 1]
+                        break
+                while hien and hien[-1][0] in CAM_CUOI:
+                    moi.insert(0, hien.pop())
+                cot.append(hien)
+                hien = moi
+            hien.append(x)
+        if hien:
+            cot.append(hien)
+    return cot
+
+
+BUOC_COT = 1.28  # khoảng cách cột / cỡ chữ
+BUOC_O = 1.04  # chiều cao ô / cỡ chữ
+
+
+def do_khoi_doc(cot, co):
+    rong = co * (1 + BUOC_COT * (len(cot) - 1)) if cot else 0
+    cao = co * BUOC_O * max((len(c) for c in cot), default=0)
+    return rong, cao
+
+
+def ve_khoi_doc(lop, cot, x0, y0, co, mau, dam=800, vien=0, mau_vien=None):
+    """Vẽ khối chữ dọc, góc trên trái (x0, y0). Cột đầu tiên ở bên phải."""
+    f = phong(FONT_JA, co, dam)
+    f_nho = phong(FONT_JA, int(co * 0.78), dam)
+    d = ImageDraw.Draw(lop)
+    rong, _ = do_khoi_doc(cot, co)
+    for j, c in enumerate(cot):
+        cx = x0 + rong - co / 2 - j * co * BUOC_COT
+        for i, (chu, kieu) in enumerate(c):
+            cy = y0 + co * BUOC_O * (i + 0.5)
+            day = cy + 0.38 * co  # đường chân chữ của ô vuông CJK
+            if kieu == "xoay":
+                t = Image.new("L", (co * 2, co * 2), 0)
+                ImageDraw.Draw(t).text((co, co + 0.38 * co), chu, font=f, fill=255, anchor="ms")
+                t = t.rotate(-90)
+                lop.paste(Image.new("RGBA", t.size, mau), (int(cx - co), int(cy - co)), t)
+            elif kieu == "nho":
+                d.text((cx + co * 0.1, day - co * 0.1), chu, font=f, fill=mau, anchor="ms",
+                       stroke_width=vien, stroke_fill=mau_vien)
+            elif kieu == "ngang":
+                d.text((cx, day), chu, font=f_nho if len(chu) > 1 else f, fill=mau, anchor="ms",
+                       stroke_width=vien, stroke_fill=mau_vien)
+            else:
+                d.text((cx, day), chu, font=f, fill=mau, anchor="ms",
+                       stroke_width=vien, stroke_fill=mau_vien)
+
+
+# ---------------------------------------------------------------- bong bóng
+def ve_bong_tron(d, cx, cy, a, b, duoi, vien):
+    """Bong bóng elip, có đuôi hướng theo vector duoi (hoặc None)."""
+    if duoi:
+        dx, dy = duoi
+        goc = math.atan2(dy / b, dx / a)
+        lech = 0.22
+        chan = [(cx + a * math.cos(goc + s) , cy + b * math.sin(goc + s)) for s in (-lech, lech)]
+        dai = 0.42 * min(a, b) + 18 * S
+        dinh = (cx + (a + dai) * math.cos(goc), cy + (b + dai) * math.sin(goc))
+        d.polygon([chan[0], dinh, chan[1]], fill=TRANG, outline=DEN, width=vien)
+    d.ellipse((cx - a, cy - b, cx + a, cy + b), fill=TRANG, outline=DEN, width=vien)
+    if duoi:
+        chan2 = [(cx + 0.9 * a * math.cos(goc + s), cy + 0.9 * b * math.sin(goc + s))
+                 for s in (-lech * 0.8, lech * 0.8)]
+        dinh2 = (cx + (a + dai - 3 * vien) * math.cos(goc), cy + (b + dai - 3 * vien) * math.sin(goc))
+        d.polygon([chan2[0], dinh2, chan2[1]], fill=TRANG)
+
+
+def ve_bong_gai(d, cx, cy, a, b, vien, so_gai=20):
+    """Bong bóng gai (câu gắt)."""
+    diem = []
+    for k in range(so_gai * 2):
+        g = math.pi * k / so_gai
+        r = 1.16 if k % 2 == 0 else 0.98
+        diem.append((cx + a * r * math.cos(g), cy + b * r * math.sin(g)))
+    d.polygon(diem, fill=TRANG, outline=DEN, width=vien)
+    d.line(diem + [diem[0]], fill=DEN, width=vien, joint="curve")
+
+
+def chong_lan(hop, da_dat, gioi_han):
+    """Dịch hộp xuống (rồi lên) cho tới khi không chồng hộp đã đặt."""
+    x0, y0, x1, y1 = hop
+    W, H = gioi_han
+
+    def cham(h):
+        return any(not (h[2] <= o[0] or h[0] >= o[2] or h[3] <= o[1] or h[1] >= o[3]) for o in da_dat)
+
+    buoc = 12 * S
+    for k in range(200):
+        dy = (k // 2 + 1) * buoc * (1 if k % 2 == 0 else -1) if k else 0
+        h = (x0, y0 + dy, x1, y1 + dy)
+        if h[1] >= 0 and h[3] <= H and not cham(h):
+            return h
+    return hop
+
+
+def kep(hop, W, H, le):
+    x0, y0, x1, y1 = hop
+    dx = max(0, le - x0) - max(0, x1 - (W - le))
+    dy = max(0, le - y0) - max(0, y1 - (H - le))
+    return (x0 + dx, y0 + dy, x1 + dx, y1 + dy)
+
+
+# ---------------------------------------------------------------- khuôn Nhật
+JA_W, JA_H = 1080, 1350
+JA_VI_TRI = {
+    "phai_tren": (0.79, 0.20), "trai_tren": (0.21, 0.20),
+    "phai_duoi": (0.79, 0.72), "trai_duoi": (0.21, 0.72),
+    "giua": (0.50, 0.45), "phai": (0.79, 0.30), "trai": (0.21, 0.30),
+}
+
+
+def ve_ja(dong, tranh, cuoi, so):
+    W, H = JA_W * S, JA_H * S
+    loai = (dong.get("loai") or "canh").strip()
+    if loai == "the_chu":
+        nen = Image.new("RGB", (W, H), (10, 10, 10))
+    else:
+        nen = cat_vua(tranh, W, H, dong["_cat"])
+        if (dong.get("hoi_tuong") or "").strip() == "co":
+            nen = phu_hoi_tuong(nen)
+    lop = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lop)
+    bong = tach_thoai(dong.get("thoai"), dong.get("bong"), ["phai_tren", "trai_duoi", "giua"])
+    do = so_bong_do(dong.get("chu_do"))
+    loi_ke = (dong.get("loi_ke") or "").strip()
+    da_dat = []
+
+    for c, _ in bong:
+        if len(c.replace("/", "")) > 25:
+            canh_bao(so, f"bong bóng dài {len(c)} ký tự (> 25): {c}")
+    if len(loi_ke) > 25:
+        canh_bao(so, f"lời kể dài {len(loi_ke)} ký tự (> 25)")
+
+    if loai in ("the_chu", "noi_tam"):
+        if loai == "noi_tam":
+            d.rectangle((0, 0, W, H), fill=(0, 0, 0, int(255 * 0.7)))
+        noi_dung = [c for c, _ in bong] or ([loi_ke] if loai == "the_chu" else [])
+        if loai == "the_chu" and bong and loi_ke:
+            noi_dung = [loi_ke] + noi_dung
+        chu = "/".join(noi_dung)
+        co = (80 if loai == "the_chu" else 62) * S
+        cot = chia_cot(tach_o(chu), 9)
+        while True:
+            rong, cao = do_khoi_doc(cot, co)
+            if (rong <= W * 0.8 and cao <= H * 0.75) or co <= 36 * S:
+                break
+            co -= 4 * S
+        mau = DO_SANG if do else TRANG
+        ve_khoi_doc(lop, cot, (W - rong) / 2, (H - cao) / 2, co, mau, dam=900)
+        if loai == "the_chu":
+            loi_ke = ""  # đã in ở giữa
+
+    if loi_ke:
+        co = 40 * S
+        cot = chia_cot(tach_o(loi_ke), 10)
+        rong, cao = do_khoi_doc(cot, co)
+        dem = 22 * S
+        x1, y0 = W - 34 * S, 34 * S
+        hop = (x1 - rong - 2 * dem, y0, x1, y0 + cao + 2 * dem)
+        d.rectangle(hop, fill=(255, 250, 236), outline=DEN, width=3 * S)
+        ve_khoi_doc(lop, cot, hop[0] + dem, hop[1] + dem, co, DEN, dam=700)
+        da_dat.append((hop[0] - 10 * S, hop[1], hop[2], hop[3] + 14 * S))
+
+    if loai not in ("the_chu", "noi_tam"):
+        for i, (c, vt) in enumerate(bong, 1):
+            gat = i in do
+            co = (56 if gat else 46) * S
+            cot = chia_cot(tach_o(c), 7 if gat else 8)
+            rong, cao = do_khoi_doc(cot, co)
+            a = rong / 2 * 1.45 + 26 * S
+            b = cao / 2 * 1.32 + 30 * S
+            a = max(a, b * 0.46)
+            if gat:
+                a, b = a * 1.1, b * 1.08
+            tx, ty = JA_VI_TRI.get(vt, JA_VI_TRI["giua"])
+            if vt not in JA_VI_TRI:
+                canh_bao(so, f"vị trí bong bóng lạ {vt!r}, dùng 'giua'")
+            le = 18 * S
+            hop = kep((tx * W - a, ty * H - b, tx * W + a, ty * H + b), W, H, le)
+            hop = chong_lan(hop, da_dat, (W, H))
+            hop = kep(hop, W, H, le)
+            da_dat.append(hop)
+            cx, cy = (hop[0] + hop[2]) / 2, (hop[1] + hop[3]) / 2
+            vien = 3 * S
+            if gat:
+                ve_bong_gai(d, cx, cy, a / 1.08, b / 1.08, vien)
+            else:
+                huong = (W / 2 - cx, H * 0.62 - cy)
+                if math.hypot(*huong) < 1:
+                    huong = (0, 1)
+                ve_bong_tron(d, cx, cy, a, b, huong, vien)
+            ve_khoi_doc(lop, cot, cx - rong / 2, cy - cao / 2, co, DO if gat else DEN, dam=800)
+
+    if cuoi:
+        f = phong(FONT_JA, 30 * S, 500)
+        d.text((W / 2, H - 30 * S), "※この物語はフィクションです", font=f, fill=TRANG,
+               anchor="ms", stroke_width=3 * S, stroke_fill=(0, 0, 0))
+
+    anh = Image.alpha_composite(nen.convert("RGBA"), lop).convert("RGB")
+    return anh.resize((JA_W, JA_H), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- khuôn Việt
+VI_W, VI_H = 1080, 1440
+VI_CHU = 430  # chiều cao vùng chữ phía trên
+VI_TRANH = 950  # chiều cao vùng tranh
+VI_VI_TRI = {
+    "trai": (0.27, 0.17), "phai": (0.73, 0.17), "giua": (0.50, 0.17),
+    "trai_tren": (0.27, 0.17), "phai_tren": (0.73, 0.17),
+    "trai_duoi": (0.27, 0.80), "phai_duoi": (0.73, 0.80),
+}
+_NEN_KEM = {}
+
+
+def nen_kem(W, H):
+    if (W, H) not in _NEN_KEM:
+        hat = Image.effect_noise((W, H), 22).convert("RGB")
+        _NEN_KEM[(W, H)] = Image.blend(Image.new("RGB", (W, H), KEM), hat, 0.05)
+    return _NEN_KEM[(W, H)].copy()
+
+
+def danh_dau_do(chu, tu_khoa):
+    do = [False] * len(chu)
+    for k in [x.strip() for x in (tu_khoa or "").split(",") if x.strip()]:
+        for m in re.finditer(re.escape(k), chu):
+            for i in range(m.start(), m.end()):
+                do[i] = True
+    return do
+
+
+def xep_dong(chu, do, f, rong_toi_da):
+    """Chia đoạn thành dòng theo từ. Trả về [[(từ, [cờ đỏ])]]. '/' ép xuống dòng."""
+    dong, hien, rong_hien = [], [], 0
+    khoang = f.getlength(" ")
+    i = 0
+    for m in re.finditer(r"\S+", chu):
+        tu = m.group()
+        co_do = do[m.start():m.end()]
+        if tu == "/":
+            dong.append(hien)
+            hien, rong_hien = [], 0
+            continue
+        r = f.getlength(tu)
+        if hien and rong_hien + khoang + r > rong_toi_da:
+            dong.append(hien)
+            hien, rong_hien = [], 0
+        rong_hien += (khoang if hien else 0) + r
+        hien.append((tu, co_do))
+        i += 1
+    if hien:
+        dong.append(hien)
+    return dong
+
+
+def ve_doan_ngang(d, chu, tu_khoa, hop, co_max, co_min, mau, mau_do, max_dong, so, ten="lời kể",
+                  dam=700, gian=1.38):
+    chu = unicodedata.normalize("NFC", chu.strip())
+    do = danh_dau_do(chu, tu_khoa)
+    x0, y0, x1, y1 = hop
+    co = co_max
+    while True:
+        f = phong(FONT_VI, co, dam)
+        dong = xep_dong(chu, do, f, x1 - x0)
+        if (len(dong) <= max_dong and len(dong) * co * gian <= y1 - y0) or co <= co_min:
+            break
+        co -= 2 * S
+    if len(dong) > max_dong or len(dong) * co * gian > y1 - y0:
+        canh_bao(so, f"{ten} tràn khung ({len(dong)} dòng)")
+    khoang = f.getlength(" ")
+    cao = len(dong) * co * gian
+    y = y0 + (y1 - y0 - cao) / 2 + co * gian * 0.5 + co * 0.36
+    for dg in dong:
+        rong = sum(f.getlength(t) for t, _ in dg) + khoang * (len(dg) - 1)
+        x = x0 + (x1 - x0 - rong) / 2
+        for t, cd in dg:
+            # vẽ từng khúc cùng màu
+            k = 0
+            while k < len(t):
+                j = k
+                while j < len(t) and cd[j] == cd[k]:
+                    j += 1
+                khuc = t[k:j]
+                d.text((x, y), khuc, font=f, fill=mau_do if cd[k] else mau, anchor="ls")
+                x += f.getlength(khuc)
+                k = j
+            x += khoang
+        y += co * gian
+    return co
+
+
+def ve_vi(dong, tranh, ten_truyen, so):
+    W, H = VI_W * S, VI_H * S
+    loai = (dong.get("loai") or "canh").strip()
+    loi_ke = (dong.get("loi_ke") or "").strip()
+    tu_khoa = dong.get("tu_khoa_do")
+    bong = tach_thoai(dong.get("thoai"), dong.get("bong"), ["phai", "trai", "giua"])
+
+    if loai == "the_chu":
+        nen = Image.new("RGB", (W, H), (30, 28, 26))
+        d = ImageDraw.Draw(nen)
+        chu = loi_ke or " / ".join(c for c, _ in bong)
+        ve_doan_ngang(d, chu, tu_khoa, (110 * S, 300 * S, W - 110 * S, H - 300 * S),
+                      66 * S, 40 * S, (250, 246, 238), DO_SANG, 6, so, "thẻ chữ", dam=700, gian=1.45)
+        mau_chan = (150, 142, 130)
+    else:
+        nen = nen_kem(W, H)
+        t = cat_vua(tranh, W, VI_TRANH * S, dong["_cat"], tam_y=0.45)
+        if (dong.get("hoi_tuong") or "").strip() == "co":
+            t = phu_hoi_tuong(t)
+        nen.paste(t, (0, VI_CHU * S))
+        d = ImageDraw.Draw(nen)
+        if loi_ke:
+            so_chu = len(loi_ke.replace("/", " ").split())
+            if not 20 <= so_chu <= 35:
+                canh_bao(so, f"lời kể {so_chu} chữ (chuẩn 20–35)")
+            ve_doan_ngang(d, loi_ke, tu_khoa, (56 * S, 30 * S, W - 56 * S, (VI_CHU - 24) * S),
+                          52 * S, 36 * S, (34, 30, 26), DO, 5, so)
+        lop = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dl = ImageDraw.Draw(lop)
+        da_dat = []
+        for c, vt in bong:
+            c = unicodedata.normalize("NFC", c)
+            if len(c.split()) > 20:
+                canh_bao(so, f"thoại dài {len(c.split())} chữ (> 20): {c}")
+            co = 38 * S
+            f = phong(FONT_VI, co, 700)
+            rong_bong = 400 * S
+            dg = xep_dong(c, [False] * len(c), f, rong_bong)
+            while len(dg) > 1 and rong_bong > 160 * S:  # cân dòng, tránh một chữ lẻ
+                thu = xep_dong(c, [False] * len(c), f, rong_bong - 10 * S)
+                if len(thu) != len(dg):
+                    break
+                rong_bong -= 10 * S
+                dg = thu
+            gian = 1.3
+            rong = max(sum(f.getlength(t) for t, _ in x) + f.getlength(" ") * (len(x) - 1) for x in dg)
+            cao = len(dg) * co * gian
+            a = rong / 2 * 1.36 + 24 * S
+            b = cao / 2 * 1.45 + 22 * S
+            tx, ty = VI_VI_TRI.get(vt, VI_VI_TRI["giua"])
+            if vt not in VI_VI_TRI:
+                canh_bao(so, f"vị trí bong bóng lạ {vt!r}, dùng 'giua'")
+            cx, cy = tx * W, VI_CHU * S + ty * VI_TRANH * S
+            le = 16 * S
+            hop = kep((cx - a, cy - b, cx + a, cy + b), W, H, le)
+            hop = (hop[0], max(hop[1], (VI_CHU + 12) * S), hop[2], max(hop[3], (VI_CHU + 12) * S + 2 * b))
+            hop = chong_lan(hop, da_dat, (W, (VI_CHU + VI_TRANH) * S))
+            da_dat.append(hop)
+            cx, cy = (hop[0] + hop[2]) / 2, (hop[1] + hop[3]) / 2
+            huong = (W / 2 - cx, (VI_CHU + VI_TRANH * 0.6) * S - cy)
+            ve_bong_tron(dl, cx, cy, a, b, huong, 3 * S)
+            y = cy - cao / 2 + co * gian * 0.5 + co * 0.36
+            for x in dg:
+                chu = " ".join(t for t, _ in x)
+                dl.text((cx - f.getlength(chu) / 2, y), chu, font=f, fill=DEN, anchor="ls")
+                y += co * gian
+        nen = Image.alpha_composite(nen.convert("RGBA"), lop).convert("RGB")
+        d = ImageDraw.Draw(nen)
+        mau_chan = (138, 126, 110)
+
+    f = phong(FONT_VI, 24 * S, 500)
+    d.text((W / 2, H - 22 * S), f"{ten_truyen}  ·  {so}", font=f, fill=mau_chan, anchor="ms")
+    return nen.resize((VI_W, VI_H), Image.LANCZOS)
+
+
+# ---------------------------------------------------------------- trang xem nhanh
+def xem_nhanh(anh, duong_dan, so_cot=6, rong=270):
+    w0, h0 = anh[0].size
+    cao = int(rong * h0 / w0)
+    hang = math.ceil(len(anh) / so_cot)
+    trang = Image.new("RGB", (so_cot * (rong + 10) + 10, hang * (cao + 44) + 10), (235, 235, 235))
+    d = ImageDraw.Draw(trang)
+    f = phong(FONT_VI, 22, 700)
+    for i, a in enumerate(anh):
+        x = 10 + (i % so_cot) * (rong + 10)
+        y = 10 + (i // so_cot) * (cao + 44)
+        trang.paste(a.resize((rong, cao), Image.LANCZOS), (x, y))
+        d.text((x + rong / 2, y + cao + 30), f"{i + 1:02d}", font=f, fill=(40, 40, 40), anchor="ms")
+    trang.save(duong_dan, quality=88)
+
+
+# ---------------------------------------------------------------- chạy
+def doc_kich_ban(duong_dan):
+    with open(duong_dan, encoding="utf-8-sig", newline="") as fh:
+        dong = []
+        for r in csv.DictReader(fh):
+            if None in r:
+                sys.exit(f"Dòng anh_so={r.get('anh_so')}: thừa cột. Ô có dấu phẩy phải đặt trong ngoặc kép.")
+            r = {(k or "").strip(): (v or "").strip() for k, v in r.items()}
+            if r.get("anh_so"):
+                dong.append(r)
+    return dong
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="Xuất bộ ảnh lướt TikTok (khuôn Nhật / Việt)")
+    p.add_argument("--thi-truong", choices=["ja", "vi"], required=True)
+    p.add_argument("--kich-ban", required=True)
+    p.add_argument("--tranh", required=True, help="thư mục chứa t01.png, t02.png...")
+    p.add_argument("--ra", required=True, help="thư mục xuất 01.jpg...")
+    p.add_argument("--ten-truyen", default="", help="tên truyện (chân trang khuôn Việt)")
+    p.add_argument("--khong-xem-nhanh", action="store_true")
+    a = p.parse_args(argv)
+
+    dong = doc_kich_ban(a.kich_ban)
+    if not dong:
+        sys.exit("Kịch bản trống.")
+    tran = 35
+    if len(dong) > tran:
+        sys.exit(f"Có {len(dong)} ảnh, TikTok chỉ nhận tối đa {tran}.")
+    if a.thi_truong == "ja" and not 12 <= len(dong) <= 20:
+        CANH_BAO.append(f"cả bài: {len(dong)} ảnh (khuôn Nhật chuẩn 12–20)")
+    if a.thi_truong == "vi" and not 25 <= len(dong) <= 35:
+        CANH_BAO.append(f"cả bài: {len(dong)} ảnh (khuôn Việt chuẩn 25–35)")
+
+    ra = Path(a.ra)
+    ra.mkdir(parents=True, exist_ok=True)
+    kho = {}
+    ket_qua = []
+    for i, r in enumerate(dong, 1):
+        so = int(r["anh_so"])
+        if so != i:
+            canh_bao(so, f"số thứ tự lệch (dòng {i})")
+        if a.thi_truong == "ja" and not r.get("vi") and (r.get("thoai") or r.get("loi_ke")):
+            canh_bao(so, "thiếu cột vi (bản dịch để anh duyệt)")
+        nguon, cat = doc_cot_anh(so, r.get("anh"))
+        r["_cat"] = cat
+        tranh = None
+        if (r.get("loai") or "canh") != "the_chu":
+            if nguon not in kho:
+                kho[nguon] = mo_tranh(a.tranh, nguon)
+                if kho[nguon] is None:
+                    canh_bao(so, f"không thấy tranh t{nguon:02d}, dùng ảnh xám thay")
+                    kho[nguon] = tranh_thieu(nguon)
+            tranh = kho[nguon]
+        if a.thi_truong == "ja":
+            anh = ve_ja(r, tranh, cuoi=(i == len(dong)), so=so)
+        else:
+            anh = ve_vi(r, tranh, a.ten_truyen, so)
+        anh.save(ra / f"{i:02d}.jpg", quality=92)
+        ket_qua.append(anh)
+
+    if not a.khong_xem_nhanh:
+        xem_nhanh(ket_qua, ra / "xem_nhanh.jpg")
+    print(f"Đã xuất {len(ket_qua)} ảnh vào {ra}")
+    if CANH_BAO:
+        print("Cảnh báo:")
+        for c in CANH_BAO:
+            print("  -", c)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
