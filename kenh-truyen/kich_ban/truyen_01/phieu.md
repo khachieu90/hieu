@@ -122,3 +122,8 @@
   - Bản duyệt: cột `vi` không chứa chữ Nhật, vì phông của dải dịch không có chữ Nhật (hiện thành ô vuông).
 - Chú thích khi đăng (dịch): 【Tờ đăng ký của con dâu】 / Mẹ chồng: "Công ty này là của con trai tôi. Cô cút đi." Tôi: "Mẹ ơi, mẹ xem kỹ giấy này ạ." → Kết cục… / ※Truyện hư cấu / hashtag: truyện tranh, hả dạ, mẹ chồng, hashtag đọc truyện tranh, dâu–mẹ chồng.
 - Câu hỏi cho anh: (1) Câu 「次に嘘をついたら、取締役も夫も解任です」 (ảnh 21) chơi chữ "miễn nhiệm chức chồng": anh thấy hợp giọng kênh, hay đổi thành câu nghiêm hơn? (2) Ảnh 8, lời mẹ chồng qua điện thoại đặt trong bong bóng thường (bà không có trong tranh): giữ, hay chuyển thành ô lời kể?
+
+## Giao: Kiểm duyệt kịch bản · 18/12
+- Việc: soát `kich_ban_ja.csv`, `chu_thich_ja.txt`, `thu_xuat/duyet/xem_nhanh.jpg` theo thẻ `phong_ban/kiem_duyet.md`. Đối chiếu dàn ý đã duyệt: đúng cốt, đúng nhân quả, đúng giọng từng vai, tiếng Nhật tự nhiên (kính ngữ, giọng mẹ chồng お局, giọng bố chồng cựu ngân hàng), số chữ mỗi bong bóng, cột `vi` dịch sát nghĩa. Kiểm tra dấu ※この物語はフィクションです và không có chữ "chuyện có thật".
+- Cho ý kiến 2 câu hỏi của phòng Kịch bản (ảnh 21 chơi chữ 「取締役も夫も解任です」; ảnh 8 lời mẹ chồng qua điện thoại để bong bóng hay ô lời kể). Anh quyết, Kiểm duyệt chỉ đề xuất.
+- Kết quả: ĐẠT hoặc SỬA (liệt kê lỗi theo số ảnh), ghi vào phiếu này.
