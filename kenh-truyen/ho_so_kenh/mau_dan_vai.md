@@ -30,7 +30,10 @@ yumi: [quy tắc vẽ khuôn bi_oan] + a 34-year-old Japanese woman, slim averag
 ## Đồ vật then chốt của truyện
 - Đồ vật: … (tiếng Anh cho prompt: `…`). Xuất hiện ở ảnh: …, gặt ở ảnh: …
 
-## Mẫu prompt ảnh mẫu nhân vật (bước 4a, một tranh mỗi người)
+## Mẫu prompt ảnh mẫu nhân vật (bước 4a)
+Tranh gốc của truyện = tranh đầu tiên có đủ các nhân vật chính, viết theo khuôn "Panel 1" trong `docs/prompt-demo-muse.md`: mô tả đầy đủ ngoại hình từng người, không có câu "Using the first image". Mọi tranh cảnh sau (4b) đính kèm tranh gốc và mở đầu bằng `Using the first image as character reference, keep <tên>'s faces, hairstyles and outfits exactly the same. New color manga panel, vertical 4:5: ...` (mẫu ở `phong_ban/mau_phieu_ve.md`).
+
+Ảnh mẫu từng người (nếu cần cho anh xem trước):
 ```
-<STYLE> + Character reference sheet of one character: on the left a head-and-shoulders portrait facing the viewer, on the right the same character standing in full body facing the viewer, neutral expression with a hint of the personality, plain soft warm beige background. <Ngoại hình cố định>. Vertical 4:5 composition. No text, no letters, no speech bubbles.
+Color manga illustration panel, vertical 4:5. Character reference sheet of one character: on the left a head-and-shoulders portrait facing the viewer, on the right the same character standing in full body facing the viewer, plain soft beige background, bright soft lighting. <Ngoại hình cố định>. Clean line art, soft cel shading, expressive faces, no text, no speech bubbles, no watermark.
 ```

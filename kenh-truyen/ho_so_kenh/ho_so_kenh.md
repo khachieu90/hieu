@@ -22,14 +22,15 @@ Phòng Nhân vật soạn 18/12/2026 (bước 0, chế độ Muse). **Chờ anh 
 
 17 chủ đề luân phiên (chi tiết, chỉ số view: `y_tuong/chu_de.md`). Ưu tiên ra mắt: **trường học – giáo viên** (chỉ số 3,37), **mẹ bỉm – hội phụ huynh ママ友** (1,94), cảm động, công sở. Còn lại: tình yêu, siêu nhiên, vợ chồng – ngoại tình, nơi công cộng, hàng xóm, khách quá quắt, trinh thám, kẻ ám ảnh, mẹ chồng, tiền bạc – gia tài, con cái – sinh nở, chăm bố mẹ, tội phạm.
 
-## 3. STYLE (đoạn nét vẽ cố định, dán đầu mọi prompt)
+## 3. STYLE (lấy từ prompt video mẫu anh làm trên Muse, `docs/prompt-demo-muse.md`)
+Khuôn mọi prompt:
 ```
-Warm Japanese anime illustration, clean thin lineart, soft cel shading, painterly detailed background, golden-hour sunlight through windows, warm amber, beige and wood-brown palette with soft green plants, cozy Japanese home interior, expressive faces, same character design in every image. No text, no letters, no captions, no speech bubbles in the image.
+Color manga illustration panel, vertical 4:5. <cảnh: ai, làm gì, ở đâu, nét mặt, góc máy, ánh sáng>. Clean line art, soft cel shading, expressive faces, detailed background, no text, no speech bubbles, no watermark.
 ```
-- Khung: `Vertical 4:5 composition`, chừa khoảng trống phía trên cho bong bóng chữ dọc.
-- Bối cảnh Nhật: マンション 2LDK hoặc nhà riêng nhỏ, sàn gỗ, rèm vải sáng, bàn ăn gỗ, bếp quầy đối diện (対面キッチン), cây xanh trong chậu, cửa kéo kính ra ban công. Không logo, không nhãn hàng thật.
-- Khi cảnh ngoài nhà (trường, công ty, ga tàu): thay `cozy Japanese home interior` bằng bối cảnh tương ứng, giữ nguyên phần còn lại.
-- Nếu anh gửi prompt gốc đã dùng làm video mẫu trên Muse: thay đoạn trên bằng prompt đó (giữ câu "No text…").
+- **Ánh sáng ghi theo cảnh**, không ép một kiểu cho mọi tranh: `bright ... in the morning`, `warm evening light`, `dim night lamp`… và theo cột `tong_mau` (mục 5).
+- **Giữ mặt nhân vật (cách anh đã làm video mẫu):** tranh gốc mô tả đầy đủ ngoại hình từng người (tuổi, tóc, kính, áo + màu). Mọi tranh sau đính kèm tranh gốc và mở đầu: `Using the first image as character reference, keep <các nhân vật>'s faces, hairstyles and outfits exactly the same. New color manga panel, vertical 4:5: ...`. Mẫu khối: `phong_ban/mau_phieu_ve.md`.
+- Chừa khoảng trống phía trên cho bong bóng chữ dọc: `Leave empty space at the top for speech bubbles.`
+- Bối cảnh Nhật: マンション 2LDK hoặc nhà riêng nhỏ, sàn gỗ, rèm vải sáng, bàn trà thấp, bếp quầy đối diện (対面キッチン), cây xanh trong chậu, cửa kính ra ban công. Không logo, không nhãn hàng thật.
 
 ## 4. Năm khuôn vai
 Khuôn vai **không phải nhân vật**: mỗi truyện tạo nhân vật mới (tên, tuổi, nghề khác) nhưng mặc "bộ quy tắc vẽ" của khuôn, để người xem lướt 1 giây là biết ai tốt ai xấu. Mỗi khuôn giữ **một màu nhận diện** riêng, không trùng nhau và không dùng đỏ son `#C83E3A` (đỏ son dành cho đồ vật then chốt).
@@ -88,9 +89,9 @@ averted eyes looking sideways, awkward forced smile, a small sweat drop on the t
   - 「うちのやり方に従いなさい。」 (Theo cách của nhà này đi.)
   - 「この件は、私が決めます。」 (Việc này tôi quyết.)
 - **Xưng hô (Việt):** mẹ chồng gọi con dâu "cô", "chị", tự xưng "tôi" (lạnh) hoặc "mẹ" (khi giả hiền); sếp "cô – tôi".
-- **Quy tắc vẽ:**
+- **Quy tắc vẽ** (khớp mẹ chồng trong video mẫu: tóc bạc búi cao, kính gọng mảnh, cardigan tím đậm):
 ```
-older person (50s to 60s), stern narrowed eyes looking down, deep nasolabial lines, neatly set short permed gray-streaked hair, rigid upright posture with arms crossed, dark formal clothes in deep plum purple (plum cardigan with pearl necklace, or dark suit with plum tie), thin-framed glasses optional, deep plum-purple color accent
+older person (50s to 60s), haughty stern eyes looking down, deep nasolabial lines, silver or gray-streaked hair kept severely neat (high bun for women, short combed hair for men), thin-framed glasses, rigid upright posture with arms crossed, dark formal clothes in deep plum purple (dark purple cardigan, or dark suit with plum tie), deep plum-purple color accent
 ```
 
 ### 4.5 Người phán xử · 裁く人 (`phan_xu`)
@@ -112,7 +113,7 @@ Nhân vật truyện = **quy tắc vẽ của khuôn** + **ngoại hình riêng*
 Thêm câu tương ứng vào cuối prompt mỗi tranh, theo cột `tong_mau`:
 | `tong_mau` | Dùng khi | Câu thêm vào prompt |
 |---|---|---|
-| `binh_thuong` | Đặt nền, yên ấm, kết ấm | `Warm golden-hour light, cozy amber and beige tones.` |
+| `binh_thuong` | Đặt nền, yên ấm, kết ấm | `Bright soft natural lighting, warm cozy tones.` (ghi rõ giờ: morning / afternoon / warm evening) |
 | `xung_dot` | Leo thang, mỉa mai, nội tâm bị đè | `Desaturated cool lighting, grayish-blue shadows, overcast light through the window, tense atmosphere.` |
 | `cao_trao` | Lật mặt, bằng chứng lộ, cú hả dạ | `Dramatic high-contrast lighting, strong rim light on the faces, deep shadows, intense moment.` |
 
@@ -120,6 +121,6 @@ Thêm câu tương ứng vào cuối prompt mỗi tranh, theo cột `tong_mau`:
 - **Đồ vật then chốt (`do_vat_nhan`):** mỗi truyện một đồ vật hoặc con số giữ cảm xúc (phong bì mừng, sổ tiết kiệm, túi đồ lót cho con, chiếc nhẫn…). Đồ vật đó **là thứ duy nhất màu đỏ son** trong tranh: thêm `The [object] is the only vivid crimson-red (#C83E3A) object in the scene, everything else in muted tones.` Không nhân vật nào mặc đỏ son.
 
 ## 6. Bộ thử nét
-Phiếu vẽ: `ho_so_kenh/phieu_ve_thu_net.md` (7 tranh: 5 khuôn vai + phòng khách + bếp). Anh vẽ trên Muse, đặt tên đúng, đưa lên Drive `Kenh-truyen/00_ho_so_kenh/ja/` (ID trong `phong_ban/drive.md`). Trưởng phòng ghép `xem_nhanh.jpg` để anh duyệt.
+Phiếu vẽ: `ho_so_kenh/phieu_ve_thu_net.md` (8 tranh: 1 tranh so với video mẫu + 5 khuôn vai + phòng khách + bếp). Anh vẽ trên Muse, đặt tên đúng, đưa lên Drive `Kenh-truyen/00_ho_so_kenh/ja/` (ID trong `phong_ban/drive.md`). Trưởng phòng ghép `xem_nhanh.jpg` để anh duyệt.
 
-**Tiêu chí duyệt:** che hết chữ, nhìn 5 tranh vai vẫn nói đúng ai bị oan, ai gây chuyện, ai né, ai có quyền, ai phán xử; nét anime ấm như video mẫu; không chữ trong tranh; khung dọc 4:5.
+**Tiêu chí duyệt:** tranh `thu_00` so trực tiếp với video mẫu; che hết chữ, nhìn 5 tranh vai vẫn nói đúng ai bị oan, ai gây chuyện, ai né, ai có quyền, ai phán xử; nét manga màu như video mẫu; không chữ trong tranh; khung dọc 4:5.

@@ -12,3 +12,9 @@
 - Đầu ra: `ho_so_kenh/ho_so_kenh.md`, `ho_so_kenh/mau_dan_vai.md`, `ho_so_kenh/phieu_ve_thu_net.md`. Chưa có `xem_nhanh.jpg` (chờ tranh Muse).
 - Ghi chú cho phòng sau: đỏ son `#C83E3A` chỉ dành cho đồ vật then chốt, không nhân vật nào mặc đỏ. Dàn ý chép `mau_dan_vai.md` vào thư mục truyện. `flow.md` còn dòng "Dàn nhân vật Nhật cố định cho cả kênh", trái với quyết định tuyển tập: đề xuất trưởng phòng sửa.
 - Câu hỏi cho anh: (1) anh gửi prompt gốc Muse của video mẫu để thay đoạn STYLE? (2) Muse có cho đính ảnh tham chiếu và chọn khung 4:5 không?
+
+## Nhân vật · 18/12 · XONG (sửa theo prompt gốc video mẫu, commit 87f3386)
+- STYLE đổi sang khuôn "Color manga illustration panel, vertical 4:5 …" của video mẫu; bỏ ép nắng chiều, ánh sáng ghi theo cảnh; tông `binh_thuong` đổi thành ánh sáng tự nhiên dịu.
+- Giữ mặt: tranh gốc tả đủ ngoại hình, tranh sau đính kèm + "Using the first image as character reference…". Mẫu prompt 4a trong `mau_dan_vai.md` sửa theo.
+- Phiếu vẽ nay 8 tranh: thêm `thu_00_demo_so_sanh.png` (Panel 1 video mẫu ở khung 4:5). `thu_01`–`thu_05` đính kèm `thu_00` làm style reference; `thu_04` thử bản nam (sếp kiêm bố chồng) vì bản nữ đã có ở `thu_00`; quy tắc vẽ khuôn `co_quyen` khớp mẹ chồng video mẫu.
+- Câu hỏi cho anh: Muse có cho chọn khung 4:5 và đính nhiều ảnh tham chiếu không?
