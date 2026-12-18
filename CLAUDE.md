@@ -52,6 +52,9 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [x] Học sâu 6 kênh slide Việt: cả 6 đăng ảnh lướt, truyện trọn 1 bài, ~30 chữ/ảnh. anh duyệt, đã viết lại flow, skill, nguyên tắc: ảnh lướt, truyện trọn, thêm bước dàn ý 2a (18/12)
 - [x] 9 đề xuất khuôn kênh Nhật + flow 2 nhánh: anh duyệt, đã áp vào flow, skill, nguyên tắc (18/12)
 - [x] Viết công cụ xuất song ngữ `tools/xuat_anh.py`, chạy thử tranh giả (18/12). Chờ anh duyệt khuôn qua ảnh mẫu
+- [x] Anh chốt: ảnh lướt không giọng là định dạng chính; thử video sau 5 bài kênh Nhật. Công cụ có thêm vệt tập trung (`hieu_ung`) và bản duyệt Nhật kèm dịch Việt (18/12)
+- [ ] 9 đề xuất sửa khuôn Nhật sau khi đối chiếu ponko/youichi/honda/tamako (khung 1:1 ô tranh viền, chữ to, bong bóng đen/ý nghĩ, tiếng động, đỏ từng từ, ảnh bìa, thẻ cuối, phông manga, 14–22 ảnh): CHỜ ANH DUYỆT
+- [ ] Anh chốt nét vẽ: bút chì tô màu nhẹ (đã chốt trước) hay anime ấm như video mẫu
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh

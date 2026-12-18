@@ -82,6 +82,8 @@ Gửi anh duyệt. Chỉ sang bước 3 khi anh đồng ý.
 ## Bước 5: Xuất bộ ảnh
 - Lấy tranh từ Drive `Kenh-truyen/truyen_XX/ja/tranh/` hoặc `vi/tranh/`.
 - Chạy `python3 kenh-truyen/tools/xuat_anh.py --thi-truong ja|vi --kich-ban <csv> --tranh <thư mục> --ra <thư mục> --ten-truyen "<tên>"`. Khuôn Nhật: 1080×1350, bong bóng chữ dọc. Khuôn Việt: 1080×1440, chữ trên, tranh dưới. Chi tiết ở "Khuôn ảnh Nhật" và "Khuôn ảnh Việt" trong `flow.md`.
+- Khuôn Nhật tự xuất thêm `duyet/` (ảnh kèm dải dịch tiếng Việt). Gửi anh `duyet/xem_nhanh.jpg` để duyệt, đăng bản trong thư mục chính.
+- Không làm video, không giọng đọc. Phép thử video chỉ làm sau 5 bài kênh Nhật, theo mục "Phép thử video" trong `flow.md`.
 - Kiểm tra: số ảnh (Nhật ≤ 20, Việt ≤ 35), dấu tiếng Việt và chữ Nhật hiển thị đúng, chữ không tràn, bong bóng không che mặt. Trả ảnh về `xuat/` trên Drive hoặc gửi trực tiếp.
 
 ## Bước 6: Đăng và đo

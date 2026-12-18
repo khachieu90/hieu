@@ -1,8 +1,8 @@
-anh_so,loai,thoai,bong,loi_ke,chu_do,vi,mo_ta_canh,nhan_vat,tong_mau,do_vat_nhan,anh,hoi_tuong
-1,canh,義母:あんたの子に/お祝い？/3千円で/十分でしょ,trai_tren,,1,"Mẹ chồng: Quà mừng cho con cô á? 3 nghìn yên là đủ rồi.",,,,,moi,
-2,canh,夫:親父なりに考えてるんだよ | 私:……え？,phai_tren | trai_duoi,出産から三日後。,,"Lời kể: Ba ngày sau khi sinh. / Chồng: Bố cũng có cái lý của bố mà. / Tôi: ...Hả?",,,,,moi,
-3,the_chu,,,義妹の時は、30万円だった。,1,Hồi em chồng sinh là 300 nghìn yên.,,,,,,
-4,noi_tam,義母:（ちょろいもんだわ）,,,,"Mẹ chồng (nghĩ): Dễ dắt mũi ghê.",,,,,=01@0.3;0.4;0.6,
-5,canh,私:お義母さん、それは違います！,giua,,,"Tôi: Mẹ ơi, như thế là không đúng ạ!",,,,,moi,
-6,canh,義父:二人とも同じ孫だ,phai_tren,思い出される、あの日の約束。,,"Lời kể: Nhớ lại lời hứa hôm ấy. / Bố chồng: Hai đứa đều là cháu như nhau.",,,,,=04,co
-7,canh,私:ありがとう、ズル子さん。,phai_duoi,一年後。,,"Lời kể: Một năm sau. / Tôi: Cảm ơn nhé, Zuruko.",,,,,moi,
+anh_so,loai,thoai,bong,loi_ke,chu_do,vi,mo_ta_canh,nhan_vat,tong_mau,do_vat_nhan,anh,hoi_tuong,hieu_ung
+1,canh,義母:あんたの子に/お祝い？/3千円で/十分でしょ,trai_tren,,1,Mẹ chồng: Quà mừng cho con cô á? 3 nghìn yên là đủ rồi.,,,,,moi,,
+2,canh,夫:親父なりに考えてるんだよ | 私:……え？,phai_tren | trai_duoi,出産から三日後。,,Lời kể: Ba ngày sau khi sinh. / Chồng: Bố cũng có cái lý của bố mà. / Tôi: ...Hả?,,,,,moi,,
+3,the_chu,,,義妹の時は、30万円だった。,1,Hồi em chồng sinh là 300 nghìn yên.,,,,,,,
+4,noi_tam,義母:（ちょろいもんだわ）,,,,Mẹ chồng (nghĩ): Dễ dắt mũi ghê.,,,,,=01@0.3;0.4;0.6,,
+5,canh,私:お義母さん、それは違います！,giua,,,"Tôi: Mẹ ơi, như thế là không đúng ạ!",,,,,moi,,tap_trung
+6,canh,義父:二人とも同じ孫だ,phai_tren,思い出される、あの日の約束。,,Lời kể: Nhớ lại lời hứa hôm ấy. / Bố chồng: Hai đứa đều là cháu như nhau.,,,,,=04,co,"tap_trung@0.6,0.4"
+7,canh,私:ありがとう、ズル子さん。,phai_duoi,一年後。,,"Lời kể: Một năm sau. / Tôi: Cảm ơn nhé, Zuruko.",,,,,moi,,

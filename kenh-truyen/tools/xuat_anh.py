@@ -20,11 +20,15 @@ Cột kịch bản dùng tới (xem docs/flow.md):
   - anh   : moi | =05 (dùng lại tranh ảnh 05) | =05@x,y,r (cắt phóng: tâm x,y; r = bề
             rộng vùng cắt so với tranh, 0.5 = phóng 2 lần; mọi số trong khoảng 0–1).
   - hoi_tuong: co = phủ xám.
+  - hieu_ung: tap_trung = vệt tập trung (集中線) lúc sốc; tap_trung@x,y = dồn về điểm x,y (0–1).
+Bản duyệt (khuôn Nhật, mặc định bật): thư mục duyet/ có thêm dải dịch tiếng Việt từ cột vi
+dưới mỗi ảnh, chỉ để anh đọc duyệt, không đăng.
 Đầu ra: 01.jpg, 02.jpg... và xem_nhanh.jpg (trang xem nhanh cả bộ).
 """
 import argparse
 import csv
 import math
+import random
 import re
 import sys
 import unicodedata
@@ -123,6 +127,31 @@ def cat_vua(img, w, h, cat=None, tam_y=0.5):
     cy = min(max(y * H0, ch / 2), H0 - ch / 2)
     hop = (cx - cw / 2, cy - ch / 2, cx + cw / 2, cy + ch / 2)
     return img.resize((w, h), Image.LANCZOS, box=hop)
+
+
+def ve_tap_trung(img, gia_tri, toi=False, seed=0):
+    """Vệt tập trung (集中線): tia nhọn từ mép khung dồn vào một điểm, chừa vùng giữa."""
+    m = re.fullmatch(r"tap_trung(?:@\s*([\d.]+)\s*[,;]\s*([\d.]+))?", (gia_tri or "").strip())
+    if not m:
+        return img, False
+    w, h = img.size
+    cx = float(m.group(1)) * w if m.group(1) else w / 2
+    cy = float(m.group(2)) * h if m.group(2) else h * 0.45
+    lop = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lop)
+    R = math.hypot(max(cx, w - cx), max(cy, h - cy)) * 1.05
+    r_trong = 0.40 * min(w, h)
+    mau = (255, 255, 255, 215) if toi else (25, 25, 25, 200)
+    rng = random.Random(seed)
+    so_tia = 150
+    for k in range(so_tia):
+        g = 2 * math.pi * k / so_tia + rng.uniform(-0.015, 0.015)
+        r_in = r_trong * rng.uniform(0.8, 1.4)
+        dg = rng.uniform(0.003, 0.011)
+        d.polygon([(cx + r_in * math.cos(g), cy + r_in * math.sin(g)),
+                   (cx + R * math.cos(g - dg), cy + R * math.sin(g - dg)),
+                   (cx + R * math.cos(g + dg), cy + R * math.sin(g + dg))], fill=mau)
+    return Image.alpha_composite(img.convert("RGBA"), lop).convert("RGB"), True
 
 
 def phu_hoi_tuong(img):
@@ -332,8 +361,14 @@ def ve_ja(dong, tranh, cuoi, so):
         nen = Image.new("RGB", (W, H), (10, 10, 10))
     else:
         nen = cat_vua(tranh, W, H, dong["_cat"])
-        if (dong.get("hoi_tuong") or "").strip() == "co":
+        hoi = (dong.get("hoi_tuong") or "").strip() == "co"
+        if hoi:
             nen = phu_hoi_tuong(nen)
+        hu = (dong.get("hieu_ung") or "").strip()
+        if hu:
+            nen, ok = ve_tap_trung(nen, hu, toi=hoi or loai == "noi_tam", seed=so)
+            if not ok:
+                canh_bao(so, f"hiệu ứng lạ {hu!r}, bỏ qua")
     lop = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lop)
     bong = tach_thoai(dong.get("thoai"), dong.get("bong"), ["phai_tren", "trai_duoi", "giua"])
@@ -521,8 +556,14 @@ def ve_vi(dong, tranh, ten_truyen, so):
     else:
         nen = nen_kem(W, H)
         t = cat_vua(tranh, W, VI_TRANH * S, dong["_cat"], tam_y=0.45)
-        if (dong.get("hoi_tuong") or "").strip() == "co":
+        hoi = (dong.get("hoi_tuong") or "").strip() == "co"
+        if hoi:
             t = phu_hoi_tuong(t)
+        hu = (dong.get("hieu_ung") or "").strip()
+        if hu:
+            t, ok = ve_tap_trung(t, hu, toi=hoi, seed=so)
+            if not ok:
+                canh_bao(so, f"hiệu ứng lạ {hu!r}, bỏ qua")
         nen.paste(t, (0, VI_CHU * S))
         d = ImageDraw.Draw(nen)
         if loi_ke:
@@ -581,8 +622,7 @@ def ve_vi(dong, tranh, ten_truyen, so):
 
 # ---------------------------------------------------------------- trang xem nhanh
 def xem_nhanh(anh, duong_dan, so_cot=6, rong=270):
-    w0, h0 = anh[0].size
-    cao = int(rong * h0 / w0)
+    cao = max(int(rong * x.size[1] / x.size[0]) for x in anh)
     hang = math.ceil(len(anh) / so_cot)
     trang = Image.new("RGB", (so_cot * (rong + 10) + 10, hang * (cao + 44) + 10), (235, 235, 235))
     d = ImageDraw.Draw(trang)
@@ -590,12 +630,35 @@ def xem_nhanh(anh, duong_dan, so_cot=6, rong=270):
     for i, a in enumerate(anh):
         x = 10 + (i % so_cot) * (rong + 10)
         y = 10 + (i // so_cot) * (cao + 44)
-        trang.paste(a.resize((rong, cao), Image.LANCZOS), (x, y))
+        trang.paste(a.resize((rong, int(rong * a.size[1] / a.size[0])), Image.LANCZOS), (x, y))
         d.text((x + rong / 2, y + cao + 30), f"{i + 1:02d}", font=f, fill=(40, 40, 40), anchor="ms")
     trang.save(duong_dan, quality=88)
 
 
 # ---------------------------------------------------------------- chạy
+def them_dai_dich(anh, vi, so):
+    """Bản duyệt: thêm dải dịch tiếng Việt dưới ảnh. ' / ' = xuống dòng."""
+    f = phong(FONT_VI, 30, 500)
+    f_nhan = phong(FONT_VI, 22, 700)
+    W = anh.size[0]
+    dong = []
+    for doan in [x.strip() for x in re.split(r"\s+/\s+", vi or "") if x.strip()] or ["(chưa có bản dịch)"]:
+        doan = unicodedata.normalize("NFC", doan)
+        for dg in xep_dong(doan, [False] * len(doan), f, W - 80):
+            dong.append(" ".join(t for t, _ in dg))
+    cao = 60 + 42 * len(dong) + 20
+    ra = Image.new("RGB", (W, anh.size[1] + cao), (28, 28, 30))
+    ra.paste(anh, (0, 0))
+    d = ImageDraw.Draw(ra)
+    y = anh.size[1] + 36
+    d.text((40, y), f"BẢN DUYỆT · ảnh {so:02d} · không đăng", font=f_nhan, fill=(150, 150, 150), anchor="ls")
+    y += 46
+    for x in dong:
+        d.text((40, y), x, font=f, fill=(245, 240, 230), anchor="ls")
+        y += 42
+    return ra
+
+
 def doc_kich_ban(duong_dan):
     with open(duong_dan, encoding="utf-8-sig", newline="") as fh:
         dong = []
@@ -616,6 +679,7 @@ def main(argv=None):
     p.add_argument("--ra", required=True, help="thư mục xuất 01.jpg...")
     p.add_argument("--ten-truyen", default="", help="tên truyện (chân trang khuôn Việt)")
     p.add_argument("--khong-xem-nhanh", action="store_true")
+    p.add_argument("--khong-ban-duyet", action="store_true", help="khuôn Nhật: không xuất bản duyệt")
     a = p.parse_args(argv)
 
     dong = doc_kich_ban(a.kich_ban)
@@ -633,6 +697,10 @@ def main(argv=None):
     ra.mkdir(parents=True, exist_ok=True)
     kho = {}
     ket_qua = []
+    duyet = []
+    co_duyet = a.thi_truong == "ja" and not a.khong_ban_duyet
+    if co_duyet:
+        (ra / "duyet").mkdir(exist_ok=True)
     for i, r in enumerate(dong, 1):
         so = int(r["anh_so"])
         if so != i:
@@ -655,9 +723,15 @@ def main(argv=None):
             anh = ve_vi(r, tranh, a.ten_truyen, so)
         anh.save(ra / f"{i:02d}.jpg", quality=92)
         ket_qua.append(anh)
+        if co_duyet:
+            bd = them_dai_dich(anh, r.get("vi"), so)
+            bd.save(ra / "duyet" / f"{i:02d}.jpg", quality=88)
+            duyet.append(bd)
 
     if not a.khong_xem_nhanh:
         xem_nhanh(ket_qua, ra / "xem_nhanh.jpg")
+        if duyet:
+            xem_nhanh(duyet, ra / "duyet" / "xem_nhanh.jpg", so_cot=4, rong=400)
     print(f"Đã xuất {len(ket_qua)} ảnh vào {ra}")
     if CANH_BAO:
         print("Cảnh báo:")

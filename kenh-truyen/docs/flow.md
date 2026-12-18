@@ -48,7 +48,7 @@ Dàn ý giữ cho truyện có chiều sâu và logic xuyên suốt. Chưa duy�
 
 ## Bước 2b-vi: Kịch bản ảnh nhánh Việt (`kich_ban_vi.csv`)
 Mỗi dòng một ảnh, các cột:
-`anh_so, loai, loi_ke, thoai, bong, tu_khoa_do, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong`
+`anh_so, loai, loi_ke, thoai, bong, tu_khoa_do, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong, hieu_ung`
 - `loai`: `canh` (ảnh có tranh) | `canh_trong` (tranh bối cảnh không người: phòng khách, ngõ, cổng bệnh viện, bầu trời chiều; lưu vào kho bối cảnh, dùng lại nhiều truyện) | `the_chu` (một câu to trên nền tối, không tranh).
 - `the_chu` có 3 vai, mỗi truyện 2–3 thẻ:
   - Nhảy thời gian: "8 năm trước…", "Ba tháng sau."
@@ -65,6 +65,7 @@ Mỗi dòng một ảnh, các cột:
   - `=05@x,y,r` = cắt phóng từ tranh ảnh 05 thành cận cảnh: `x,y` là tâm, `r` là bề rộng vùng cắt so với tranh (0.5 = phóng 2 lần), mọi số 0–1. Trong CSV đặt ô này trong ngoặc kép, hoặc dùng `;` thay dấu phẩy.
   - Mục tiêu: số tranh cần tạo ít hơn số ảnh 30–40%.
 - `hoi_tuong`: `co` = ảnh thuộc đoạn hồi tưởng. Công cụ phủ xám lên tranh. Ảnh đầu đoạn có "Nhớ lại…", ảnh sau đoạn có thẻ nhảy thời gian.
+- `hieu_ung`: `tap_trung` = vệt tập trung (集中線) do code vẽ, cho khoảnh khắc sốc, lật mặt. `tap_trung@x,y` = dồn vào điểm x,y. Mỗi truyện 1–3 lần, chỉ ở điểm cao trào.
 - Một ảnh chỉ một tranh. Không ghép nhiều ô nhỏ vào một ảnh.
 
 ### Khung truyện 4 hồi (25–35 ảnh)
@@ -105,7 +106,7 @@ Mỗi dòng một ảnh, các cột:
 
 ## Bước 2b-ja: Kịch bản ảnh nhánh Nhật (`kich_ban_ja.csv`)
 Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ**. Mỗi dòng một ảnh, các cột:
-`anh_so, loai, thoai, bong, loi_ke, chu_do, vi, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong`
+`anh_so, loai, thoai, bong, loi_ke, chu_do, vi, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong, hieu_ung`
 - `loai`:
   - `canh`: tranh tràn khung.
   - `canh_trong`: bối cảnh không người.
@@ -116,7 +117,8 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 - `loi_ke`: ô lời kể vuông chữ dọc, dưới 25 ký tự, chỉ ghi thời gian, bối cảnh hoặc một ý ngắn: "出産から三日後。"
 - `chu_do`: số thứ tự bong bóng in đỏ (thường `1`; nhiều thì `1,2`). Bong bóng đỏ vẽ dạng gai, chữ to hơn. Với `noi_tam`, `the_chu`: điền bất kỳ = chữ đỏ.
 - `vi`: bản dịch tiếng Việt của mọi chữ trên ảnh, để anh duyệt. Không in ra.
-- Các cột `mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong` giống nhánh Việt.
+- Các cột `mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong, hieu_ung` giống nhánh Việt.
+- **Bản duyệt:** công cụ tự xuất thêm thư mục `xuat/duyet/`, mỗi ảnh Nhật có dải dịch tiếng Việt (lấy từ cột `vi`) ở dưới. Anh duyệt bản Nhật bằng thư mục này. Bản duyệt không đăng.
 
 ### Khung truyện Nhật (12–20 ảnh)
 | Hồi | Ảnh | Việc cần làm |
@@ -167,7 +169,8 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 - Không viết chữ trong tranh do Gemini vẽ. Mọi chữ do code thêm.
 - Xuất `01.jpg`…`35.jpg`. Tối đa 35 ảnh (giới hạn của TikTok).
 - Kiểm tra trước khi giao: số ảnh, dấu tiếng Việt, chữ không tràn khung, không bong bóng che mặt nhân vật.
-- **MP4 để sau:** nếu muốn thử video, công cụ ghép thêm chuyển động máy quay theo `hoc-manga-may-quay.md` (90% ảnh đứng yên, 3 giây/ảnh). Không phải định dạng chính.
+- **Định dạng chính là ảnh lướt, không giọng đọc** (anh chốt 18/12 sau khi xem video mẫu 16:9 có giọng máy). Căn cứ: video có giọng máy 6,5 nghìn view so với chỉ chữ + nhạc 1,65 triệu; các kênh slide Nhật 88–100% ảnh đứng yên; 10/10 kênh slide Việt và Nhật đăng ảnh lướt.
+- **Phép thử video (sau 5 bài kênh Nhật):** dựng bản video của 1–2 truyện mạnh nhất bằng ffmpeg từ chính tranh và kịch bản: khung 9:16, không giọng máy, phần lớn ảnh đứng yên, phóng nhanh và vệt tập trung ở 2–3 điểm cao trào (theo `hoc-manga-may-quay.md`). Đăng song song, so số liệu 48 giờ. Video thắng rõ mới chuyển.
 
 ## Khuôn ảnh Nhật (bước 5)
 - 1080×1350 (4:5). Tranh tràn khung, cắt vừa khung.
