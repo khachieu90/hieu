@@ -63,6 +63,7 @@ Không dán nguyên văn kịch bản vào tin nhắn; trưởng phòng tự đ�
 ## Chế độ Muse (anh chốt 18/12, chạy thử flow đầu)
 - Tranh vẽ bằng **web Muse (Meta)**, anh tự vẽ. Không gọi Gemini.
 - Phòng Nhân vật và Họa sĩ không vẽ mà soạn **phiếu vẽ** `phieu_ve_*.md`: mỗi tranh một khối có tên file (`t01.png`), đoạn prompt tiếng Anh dán nguyên vào Muse, ảnh tham chiếu cần đính kèm, khung 4:5 dọc.
+- **Trang phiếu vẽ có nút Chép** (anh dùng trên điện thoại): https://claude.ai/artifact/9dvE9uC6VNc7UdVcJax8s3. Mỗi phiếu vẽ mới: trưởng phòng chạy `python3 kenh-truyen/tools/phieu_ve_html.py kenh-truyen/trang/phieu_ve_muse.html "<tên tab>=<phiếu 1>" "<tên tab>=<phiếu 2>" …` (liệt kê mọi phiếu còn dùng, phiếu mới nhất để cuối) rồi cập nhật đúng trang đó (cùng file, giữ link). Phòng soạn phiếu phải giữ đúng khuôn khối `### tên.png (mô tả)` / `Đính kèm:` / `Prompt:` / `Ghi chú tiếng Việt:` để công cụ đọc được.
 - Anh vẽ, tải về, đặt đúng tên, đưa lên thư mục Drive (ID ở `phong_ban/drive.md`) hoặc gửi thẳng vào phiên chính.
 - Trưởng phòng tải tranh về, nén JPG, commit vào `kich_ban/truyen_XX/tranh/` rồi giao Dàn trang.
 

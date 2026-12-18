@@ -24,6 +24,7 @@ Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt**
 | Kho chủ đề Nhật (17 chủ đề tách riêng, đo view) | `kenh-truyen/y_tuong/chu_de.md`, thô: `chu_de_top.json` |
 | Kho mô-típ | `kenh-truyen/y_tuong/mo_tip.md` |
 | Quy chế phòng ban + thẻ 10 phòng | `kenh-truyen/phong_ban/` |
+| Trang phiếu vẽ Muse (nút Chép prompt, anh dùng trên điện thoại) | https://claude.ai/artifact/9dvE9uC6VNc7UdVcJax8s3, tạo bằng `kenh-truyen/tools/phieu_ve_html.py` |
 | Skill chạy flow | `.claude/skills/kenh-truyen-slide/SKILL.md` |
 | Công cụ tạo ảnh Gemini | `kenh-truyen/tools/gemimg.py` |
 | Hồ sơ kênh, ý tưởng, kịch bản, số liệu | `kenh-truyen/ho_so_kenh/`, `y_tuong/`, `kich_ban/`, `so_lieu/` |
