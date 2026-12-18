@@ -51,3 +51,13 @@
 - Đầu ra: `kich_ban/truyen_01/dan_y.md`, `kich_ban/truyen_01/dan_vai.md`
 - Ghi chú cho phòng sau: 8 ảnh dùng lại R1–R4 (cắt phóng phần dưới, 40% trên trống), 11 tranh mới N1–N11 (bảng cuối `dan_vai.md`), 3 bối cảnh. Thêm 2 vai: Kenji (`dung_giua`), bố chồng Shigeru (`phan_xu`, cựu nhân viên ngân hàng). Đỏ son chỉ ở con dấu 法務局 (tập hồ sơ giữ màu be như R3). Lời Nhật trong dàn ý là nháp, phòng Kịch bản chỉnh.
 - Câu hỏi cho anh: (1) Mẹ chồng khớp khuôn `co_quyen` (cardigan tím) nhưng đóng vai kẻ xấu, truyện không có vai `gay_chuyen` riêng: anh chấp nhận? (2) Nạn nhân là con dâu bị đòi ly hôn, không phải trẻ con/mẹ bỉm/người ốm: đủ "yếu thế" chưa, hay thêm chi tiết Misaki đang mang thai?
+
+## Giao: Kiểm duyệt · 18/12
+- Việc: soát dàn ý và dàn vai truyện 01 trước khi đưa anh. Chấm ĐẠT hoặc SỬA kèm danh sách lỗi đánh số.
+- Đầu vào: `kich_ban/truyen_01/dan_y.md`, `dan_vai.md`; dòng Y01 trong `y_tuong/kho_y_tuong.csv`; `ho_so_kenh/ho_so_kenh.md`; `docs/flow.md` (Bước 2a, Khung truyện Nhật, 5 điểm cốt truyện); 4 ảnh `kich_ban/truyen_01/tranh_goc/`.
+- Soát thêm:
+  - Pháp lý Nhật: 株式会社 thành lập, 登記簿謄本 (ai xin được, phí, ghi gì, không ghi cổ đông), 代表取締役; vì sao mẹ chồng không biết 3 năm.
+  - Dòng thời gian, số tiền, tuổi khớp nhau.
+  - Ảnh "dùng lại R1–R4" có thật khớp nội dung 4 tranh đã vẽ không (xem ảnh).
+  - Ý kiến cho 2 câu hỏi của phòng Dàn ý: (1) mẹ chồng khuôn `co_quyen` đóng vai kẻ xấu, không có `gay_chuyen` riêng; (2) có nên thêm chi tiết Misaki mang thai để tăng "yếu thế".
+- Đầu ra: mục "Kiểm duyệt · 18/12" trong phiếu này.
