@@ -34,7 +34,7 @@ Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt**
 Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytelling-analysis-94q8aq`. Khi anh tạo kho riêng `kenh-truyen`, chuyển toàn bộ sang đó.
 
 ## Phân vai đã chốt
-- **Chế độ phòng ban (18/12):** phiên này ("học Tiktok") là phiên chính, đóng vai trưởng phòng: anh thảo luận ở đây, em giao từng khâu cho phiên phụ `KT · <Phòng>` rồi nhận báo cáo về. Quy chế, phiếu giao việc, thẻ 10 phòng: `kenh-truyen/phong_ban/`. Phiên chính id `session_01GDMCGKRymrzygexGQoJQXc`.
+- **Chế độ phòng ban (18/12):** phiên này ("học Tiktok") là phiên chính, đóng vai trưởng phòng: anh thảo luận ở đây, em giao từng khâu cho phiên phụ rồi nhận báo cáo về. Mỗi truyện mỗi khâu một phiên mới `KT · T01 · <Phòng>`, nhãn `kt`, xong khâu thì lưu trữ; Dàn trang và Số liệu chạy sonnet mức suy nghĩ thấp. Quy chế, phiếu giao việc, thẻ 10 phòng: `kenh-truyen/phong_ban/`. Phiên chính id `session_01GDMCGKRymrzygexGQoJQXc`.
 - **Claude Code:** ý tưởng, kịch bản, mô tả ảnh, viết công cụ xuất bộ ảnh, chạy công cụ.
 - **Gemini API** (Claude Code điều khiển): tạo ảnh nhân vật mẫu và ảnh từng slide. Dự phòng: anh tự dán mô tả vào ChatGPT.
 - **Công cụ xuất do Claude Code viết:** chèn chữ, bong bóng thoại vào tranh, xuất 01.jpg…35.jpg để đăng ảnh lướt. Mấy truyện đầu đi qua Google Drive, em xuất. Khi khuôn ổn định thì chuyển sang chạy trên máy anh.

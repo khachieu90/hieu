@@ -9,15 +9,15 @@ description: Chạy flow sản xuất bài truyện TikTok dạng ảnh lướt 
 
 ## Chế độ phòng ban (anh chốt 18/12)
 - **Phiên chính "học Tiktok" là trưởng phòng:** anh chỉ thảo luận ở phiên chính. Phiên chính không tự làm các khâu; nó giao việc cho phiên phụ.
-- **Mỗi khâu có một phiên phụ riêng, tên `KT · <Phòng>`.** Quy chế ở `kenh-truyen/phong_ban/quy_che.md`. Thẻ từng phòng nằm ở `kenh-truyen/phong_ban/<phong>.md`.
+- **Mỗi truyện, mỗi khâu một phiên phụ mới, tên `KT · T01 · <Phòng>`, nhãn `kt` + `truyen_01`; xong khâu và anh duyệt thì lưu trữ phiên ngay.** Quy chế ở `kenh-truyen/phong_ban/quy_che.md`. Thẻ từng phòng nằm ở `kenh-truyen/phong_ban/<phong>.md`.
 - **Giao việc:**
   - Ghi phần giao vào `phieu.md`, commit và push.
   - Nếu phòng chưa có phiên thì mở phiên mới bằng `create_session` với các tham số:
     - `source_url` `https://github.com/khachieu90/hieu`
     - `source_revision` và `outcome_branch`: nhánh làm việc
-    - `title` `KT · <Phòng>`
-    - `model` theo quy chế
-  - Nếu phòng đã có phiên thì gửi việc bằng `send_message`.
+    - `title` `KT · T01 · <Phòng>`
+    - `model` và `effort` theo bảng trong quy chế; rồi `set_session_tags`
+  - Góp ý sửa trong cùng truyện thì gửi vào phiên đó bằng `send_message`.
   - Lời giao: "Em là phòng <X>. Đọc CLAUDE.md, kenh-truyen/phong_ban/quy_che.md, kenh-truyen/phong_ban/<x>.md, rồi làm phiếu <đường dẫn>."
 - **Nhận báo cáo:**
   - Đọc file đầu ra.

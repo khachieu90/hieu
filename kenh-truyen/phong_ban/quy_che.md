@@ -63,6 +63,15 @@ Không dán nguyên văn kịch bản vào tin nhắn; trưởng phòng tự đ�
 ## Kỹ thuật
 - Mọi phiên phụ làm trên kho `khachieu90/hieu`, nhánh `claude/tiktok-storytelling-analysis-94q8aq`. Trước khi push: `git pull --rebase`. Chỉ sửa file trong phần việc của mình.
 - Key Gemini nằm trong Network secrets của môi trường, phiên phụ dùng chung. Không ghi key vào file.
-- Phiên phụ đặt tên `KT · <Phòng>`. Mỗi phòng giữ một phiên dùng lại qua nhiều truyện. Phiên quá dài thì trưởng phòng mở phiên mới.
-- Mô hình: Nhân vật, Dàn ý, Kịch bản, Kiểm duyệt dùng mô hình mạnh như phiên chính; Nghiên cứu, Ý tưởng, Họa sĩ, Dàn trang, Số liệu dùng `sonnet` cho đỡ tốn.
+- **Mỗi truyện một phiên mới cho mỗi phòng** (anh chốt 18/12). Góp ý sửa trong cùng truyện gửi vào phiên đó. Phiên không cần nhớ truyện cũ vì mọi thứ nằm trong file.
+- **Tên phiên:** `KT · T01 · <Phòng>` (truyện 01). Việc theo đợt: `KT · Nghiên cứu · <ngày>`, `KT · Ý tưởng · <ngày>`, `KT · Nhân vật · ja`.
+- **Nhãn:** `kt` + `truyen_01` (hoặc `nghien_cuu`, `y_tuong`, `nhan_vat`).
+- **Đóng phiên:** phòng XONG và anh duyệt xong khâu đó → trưởng phòng lưu trữ (archive) phiên ngay. Cùng lúc chỉ để 1–2 phiên mở. Cần xem lại thì mở lại phiên đã lưu trữ.
+- **Mô hình và mức suy nghĩ:**
+  | Phòng | Mô hình | Mức suy nghĩ |
+  |---|---|---|
+  | Nhân vật, Dàn ý, Kịch bản, Kiểm duyệt | mạnh như phiên chính | mặc định |
+  | Nghiên cứu, Ý tưởng, Họa sĩ | `sonnet` | mặc định |
+  | Dàn trang, Số liệu | `sonnet` | `low` |
+- Mỗi báo cáo kèm số token phiên đã dùng.
 - Giữ nguyên các lời dặn trong `CLAUDE.md`: chưa làm video; không ghi "dựa trên chuyện có thật"; không lẫn việc FMCG hay trading.
