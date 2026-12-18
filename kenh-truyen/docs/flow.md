@@ -174,7 +174,7 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 - Xuất `01.jpg`…`35.jpg`. Tối đa 35 ảnh (giới hạn của TikTok).
 - Kiểm tra trước khi giao: số ảnh, dấu tiếng Việt, chữ không tràn khung, không bong bóng che mặt nhân vật.
 - **Định dạng chính là ảnh lướt, không giọng đọc** (anh chốt 18/12 sau khi xem video mẫu 16:9 có giọng máy). Căn cứ: video có giọng máy 6,5 nghìn view so với chỉ chữ + nhạc 1,65 triệu; các kênh slide Nhật 88–100% ảnh đứng yên; 10/10 kênh slide Việt và Nhật đăng ảnh lướt.
-- **Phép thử video (sau 5 bài kênh Nhật):** dựng bản video của 1–2 truyện mạnh nhất bằng ffmpeg từ chính tranh và kịch bản: khung 9:16, không giọng máy, phần lớn ảnh đứng yên, phóng nhanh và vệt tập trung ở 2–3 điểm cao trào (theo `hoc-manga-may-quay.md`). Đăng song song, so số liệu 48 giờ. Video thắng rõ mới chuyển.
+- **Phép thử video (sau 5 bài kênh Nhật, chỉ làm khi anh bảo; anh dặn 18/12 chưa làm video):** dựng bản video của 1–2 truyện mạnh nhất bằng ffmpeg từ chính tranh và kịch bản: khung 9:16, không giọng máy, phần lớn ảnh đứng yên, phóng nhanh và vệt tập trung ở 2–3 điểm cao trào (theo `hoc-manga-may-quay.md`). Đăng song song, so số liệu 48 giờ. Video thắng rõ mới chuyển.
 
 ## Khuôn ảnh Nhật (bước 5)
 - 1080×1350 (4:5). Tranh tràn khung, cắt vừa khung.

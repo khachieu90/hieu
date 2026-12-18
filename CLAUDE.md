@@ -36,6 +36,7 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - **Công cụ xuất do Claude Code viết:** chèn chữ, bong bóng thoại vào tranh, xuất 01.jpg…35.jpg để đăng ảnh lướt. Mấy truyện đầu đi qua Google Drive, em xuất. Khi khuôn ổn định thì chuyển sang chạy trên máy anh.
 - **Anh:** góp ý tưởng thô, duyệt ở các điểm kiểm tra, chọn nhạc trong TikTok khi đăng, ghi số liệu.
 - **Không** dùng Google Flow hay làm hoạt ảnh. Chỉ ảnh tĩnh.
+- **Chưa làm video** (anh dặn 18/12). Phép thử video chỉ làm khi anh bảo, sớm nhất sau 5 bài kênh Nhật.
 
 ## Gemini API
 - Key lưu trong **Network secrets** của môi trường cloud "Mặc định": host `generativelanguage.googleapis.com`, header `x-goog-api-key`. Proxy tự gắn key. Code gửi giá trị giả `proxy-injected`.
