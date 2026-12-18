@@ -161,3 +161,6 @@
   - Ảnh 8 đã chuyển sang ô lời kể, N5 không cần vẽ điện thoại trừ khi dàn ý ghi.
   - Câu full-bleed + câu tông đúng theo mẫu phiếu. Mỗi phiếu có ghi chú tiếng Việt.
 - Đầu ra: 2 file phiếu vẽ. Chạy `python3 kenh-truyen/tools/phieu_ve_html.py /tmp/x.html "4a=…" "4b=…"` để chắc trình phân tích đọc đủ khối (không commit file html, trưởng phòng tự xuất trang).
+
+## Kịch bản (sửa sau anh duyệt) · 18/12 · XONG
+- Ảnh 8: lời mẹ chồng qua điện thoại chuyển sang ô lời kể 「木曜、義母の電話。/『日曜、あんたの/今後の話よ』」, kèm bong bóng ý nghĩ 「金曜、法務局で/紙一枚。/六百円。」 ở góc trên trái. Ảnh 9: sửa cột vi thành "Tôi dẫn cả ông nhà đến. Để làm chứng." Ảnh 19: 「この証人欄には/署名できない」 (vi: "tôi không thể ký."). Ảnh 21 giữ nguyên. Xuất lại `thu_xuat/` và `thu_xuat/duyet/xem_nhanh.jpg`: 0 cảnh báo.
