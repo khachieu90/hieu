@@ -64,7 +64,8 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [ ] Học đợt mới kênh Nhật cho đa dạng nội dung (18/12): CHỜ ANH GỬI TÊN KÊNH. Chủ đề: ママ友, công sở, hàng xóm, trường học, ngoại tình, gia tài, chăm bố mẹ, khách quá quắt, cảm động, trinh thám, tội phạm, siêu nhiên. Công cụ tự lấy danh sách bài + tải ảnh lướt (yt-dlp, `kenh-truyen/tools/hoc/pm.py`, `hoso.py`; dữ liệu 4.285 bài ở `kenh-truyen/du_lieu_hoc/`); TikTok search không dùng được từ cloud
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
-- [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh
+- [x] Tên kênh Nhật (anh chốt 18/12): **お茶の間劇場**, handle đề xuất `@ochanoma_gekijo` (còn trống lúc kiểm tra 18/12; anh đăng ký sớm), màu kênh `#C83E3A`. Chạy xuất: `--kenh "@ochanoma_gekijo" --mau-kenh "#C83E3A"`
+- [ ] Anh chốt 3 điểm còn lại bước 0: bối cảnh/cách dựng vai (kênh nhiều chủ đề), người kể "tôi", giọng đọc (đề xuất: không)
 - [ ] Bước 0: hồ sơ kênh và ảnh mẫu nhân vật
 - [ ] Viết công cụ bước 3–4 (ghép mô tả, gọi Gemini)
 - [ ] Truyện 1: dàn ý → kịch bản → ảnh → đăng thử
