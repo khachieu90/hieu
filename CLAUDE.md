@@ -40,12 +40,12 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - Mô hình ảnh đề xuất: `gemini-3.1-flash-image` (khung 9:16). Có thêm `gemini-3-pro-image`.
 - Ngày 14/12/2026: key hoạt động nhưng project đang ở Free Tier, hạn mức ảnh = 0. Cần bật thanh toán (anh hẹn làm ngày 15/12).
 
-## Trạng thái (cập nhật 17/12/2026)
+## Trạng thái (cập nhật 18/12/2026)
 - [x] Học 34 kênh, 1.591 video
 - [x] Chốt flow 7 bước và phân vai
 - [x] Lưu key Gemini vào Network secrets
 - [x] Học 3 kênh manga Nhật (33 video), áp 9 thay đổi vào flow: cột `loai`, `may_quay`, `anh`; mở lạnh; thẻ chữ; dùng lại/cắt ảnh (17/12)
-- [x] Học 17 kênh manga Nhật (160 video), 7 đề xuất sửa flow chờ duyệt (17/12)
+- [x] Học 17 kênh manga Nhật (160 video). Anh duyệt, đã áp 7 thay đổi vào flow: 90% slide tĩnh 3 giây, `canh_trong`, `hoi_tuong`, 3 vai thẻ chữ, 5 điểm cốt truyện, chửi lý lẽ, chú thích khi đăng (18/12)
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh

@@ -24,5 +24,5 @@ Bản đầy đủ: Claude Doc, tab "Manga Nhật 18 kênh". Ghi chú thô: scra
 - Tiếng động viết bằng chữ.
 
 ## Trạng thái
-- 7 đề xuất sửa flow (tab doc, mục cuối): CHỜ ANH DUYỆT.
+- 7 đề xuất sửa flow: anh duyệt 18/12, đã áp vào flow.md, SKILL.md, nguyen-tac.md.
 - Văn phong tiếng Trung: chưa có nguồn video, chỉ có kiến thức chung.

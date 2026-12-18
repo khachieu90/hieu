@@ -29,26 +29,29 @@ Cần 4 điểm anh chốt: bối cảnh, người kể "tôi", giọng đọc (
 Tạo ảnh mẫu mỗi nhân vật (mặt trước, toàn thân) bằng `tools/gemimg.py`, gửi anh duyệt. Lưu ảnh đã duyệt vào Drive `Kenh-truyen/00_ho_so_kenh/`.
 
 ## Bước 1: Ý tưởng
-Chuẩn hóa 10–20 ý một lượt vào `kenh-truyen/y_tuong/kho_y_tuong.csv`, cột: `id, ten_series, ai_bi_thiet, con_so_tien, bi_mat, moc_mo_dau, trang_thai`. Loại ý nào thiếu người bị thiệt, con số tiền hoặc bí mật.
+Chuẩn hóa 10–20 ý một lượt vào `kenh-truyen/y_tuong/kho_y_tuong.csv`, cột: `id, ten_series, ai_bi_thiet, con_so_tien, bi_mat, moc_mo_dau, trang_thai`. Loại ý nào thiếu người bị thiệt, con số tiền hoặc bí mật. Soát thêm 5 điểm cốt truyện trong `flow.md` (đúng–sai rõ, nạn nhân yếu thế, đồ vật/con số giữ cảm xúc, người thứ ba phán xử, biệt danh kẻ xấu).
 
 ## Bước 2: Kịch bản
 Viết `kenh-truyen/kich_ban/series_XX/tap_XX.csv` theo định dạng trong `flow.md`. Soát checklist trước khi gửi anh:
-- [ ] Slide 1 là câu thoại gắt nhất của tập, slide 2 là thẻ tên + "Phần X"
+- [ ] Slide 1 là câu thoại gắt MỚI của tập (không tóm tắt tập trước), slide 2 là thẻ tên + "Phần X"
 - [ ] Con số tiền trong 5 slide đầu
 - [ ] Có câu né tránh của người đứng giữa
 - [ ] Có phản bác bằng sự thật
 - [ ] Có câu chốt dễ nhớ
-- [ ] 2–3 điểm "sướng", mỗi điểm một cận cảnh `zoom_nhanh`
-- [ ] 2–3 thẻ chữ (`loai = the_chu`) cho câu treo và câu chốt
+- [ ] 2–3 điểm "sướng", mỗi điểm một cận cảnh; chỉ 1–2 điểm mạnh nhất dùng `zoom_nhanh`
+- [ ] 2–3 thẻ chữ (`loai = the_chu`): nhảy thời gian, mỉa mai báo trước, câu treo cuối
+- [ ] Cảnh chửi bằng lý lẽ (nếu có): mỗi câu một slide, xen mặt người nói với tranh minh họa, câu chốt đỏ
+- [ ] Hồi tưởng đánh dấu cột `hoi_tuong = co`; chuyển cảnh dùng `canh_trong` lấy từ kho bối cảnh
+- [ ] Đạt 5 điểm kiểm tra cốt truyện
 - [ ] Cắt trước khi lộ bí mật, slide cuối là câu hỏi bỏ ngỏ + "Phần 2: …"
 - [ ] 20–35 slide, mỗi slide dưới 15 từ, đúng chính tả
-- [ ] Cột `may_quay` điền hoặc để trống theo tông; khoảng 60% slide đứng yên/trôi
+- [ ] Cột `may_quay`: để trống = đứng yên; khoảng 90% slide đứng yên, chỉ 1–2 `zoom_nhanh` ở cao trào
 - [ ] Cột `anh`: thoại liền nhau dùng chung ảnh (`=05`), cận cảnh cắt từ toàn cảnh (`=05@x,y,r`); ảnh mới ít hơn số slide 30–40%
 - [ ] Không tên hoặc logo nhãn hàng thật
-Gửi anh duyệt. Chỉ sang bước 3 khi anh đồng ý.
+Viết kèm `tap_XX_chu_thich.txt` theo khuôn chú thích trong `flow.md`. Gửi anh duyệt. Chỉ sang bước 3 khi anh đồng ý.
 
 ## Bước 3 + 4: Mô tả ảnh và tạo ảnh
-- Chỉ tạo ảnh cho slide có `anh = moi` và `loai = canh`. Khung toàn cảnh chừa khoảng trống, mặt nhân vật đủ rõ để cắt phóng làm cận cảnh.
+- Chỉ tạo ảnh cho slide có `anh = moi` và `loai` là `canh` hoặc `canh_trong`. Ảnh `canh_trong` lưu vào kho bối cảnh `Kenh-truyen/00_ho_so_kenh/boi_canh/` để dùng lại. Khung toàn cảnh chừa khoảng trống, mặt nhân vật đủ rõ để cắt phóng làm cận cảnh.
 - Tạo xong, xem ảnh rồi điền tọa độ cắt `=NN@x,y,r` cho các slide dùng lại.
 - Mô tả mỗi slide = STYLE + mô tả ngoại hình cố định của các nhân vật có mặt + `mo_ta_canh` + tông màu + đồ vật nhấn. Đưa kèm ảnh mẫu nhân vật làm tham chiếu.
 - Chạy: `python3 kenh-truyen/tools/gemimg.py gemini-3.1-flash-image slide_01.png "<mô tả>" ref1.png ref2.png`
@@ -58,8 +61,8 @@ Gửi anh duyệt. Chỉ sang bước 3 khi anh đồng ý.
 
 ## Bước 5: Ghép video
 - Lấy ảnh từ Drive `Kenh-truyen/series_XX/tap_XX/anh/` (`slide_01.png`…, hai chữ số).
-- Công cụ ghép (viết ở đợt 3 nếu chưa có, lưu vào `kenh-truyen/tools/`): 1080×1920, nền kem, chữ nửa trên, tranh nửa dưới, từ khóa đỏ, thời gian theo độ dài chữ (tối thiểu 2 giây cho xung đột, 3–5 giây cho cảnh lắng), không nhạc.
-- Đọc cột `loai`, `may_quay`, `anh`: vẽ thẻ chữ/thẻ tên bằng code; dùng lại và cắt phóng ảnh; chuyển động máy quay bằng ffmpeg zoompan có gia tốc mềm, chỉ trên khung tranh.
+- Công cụ ghép (viết ở đợt 3 nếu chưa có, lưu vào `kenh-truyen/tools/`): 1080×1920, nền kem, chữ nửa trên, tranh nửa dưới, từ khóa đỏ, mặc định 3 giây/slide (2,5 giây cho câu một chữ, 4–5 giây cho slide nhiều chữ hoặc cảnh lắng), không nhạc.
+- Đọc cột `loai`, `may_quay`, `anh`, `hoi_tuong` (phủ xám/tối lên tranh): vẽ thẻ chữ/thẻ tên bằng code; dùng lại và cắt phóng ảnh; chuyển động máy quay bằng ffmpeg zoompan có gia tốc mềm, chỉ trên khung tranh.
 - Chuyển cảnh: cắt thẳng; nền tối 0,3 giây trước slide `zoom_nhanh`; mờ dần chỉ ở slide kết. Chi tiết số đo: `kenh-truyen/docs/hoc-manga-may-quay.md`.
 - Kiểm tra: số ảnh khớp số slide, dấu tiếng Việt hiển thị đúng. Trả MP4 về `video/` trên Drive hoặc gửi trực tiếp.
 
