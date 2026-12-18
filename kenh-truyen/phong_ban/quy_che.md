@@ -2,7 +2,7 @@
 
 ## Sơ đồ
 ```
-                 ANH (duyệt ở 5 điểm kiểm tra)
+                 ANH (duyệt 3 lần mỗi truyện)
                           ↕  chỉ nói chuyện ở đây
         PHIÊN CHÍNH "học Tiktok" = TRƯỞNG PHÒNG (điều phối)
    giao việc ↓ (create_session / send_message)   ↑ báo cáo (send_message)
@@ -51,19 +51,22 @@ Gửi bằng `send_message` tới phiên chính `session_01GDMCGKRymrzygexGQoJQX
 `[<phòng>] <truyện> · XONG | TRẢ LẠI` · file đầu ra · 3 điểm chính · câu hỏi cho anh (nếu có).
 Không dán nguyên văn kịch bản vào tin nhắn; trưởng phòng tự đọc file.
 
-## Điểm anh duyệt (không phòng nào được bỏ qua)
-| Sau phòng | Anh duyệt |
+## Điểm anh duyệt: 3 lần mỗi truyện (anh chốt 18/12, làm gọn)
+| Lần | Anh làm |
 |---|---|
-| Nhân vật | Nét vẽ và 5 khuôn vai (1 lần) |
-| Dàn ý (+ Kiểm duyệt) | Logic truyện |
-| Kịch bản (+ Kiểm duyệt) | Kịch bản qua cột `vi` |
-| Họa sĩ | 4a dàn vai truyện; 4b trang tổng tranh |
-| Dàn trang (+ Kiểm duyệt) | Lướt thử bản duyệt |
+| 1. Sau Ý tưởng | Chọn 1 ý trong top 3 |
+| 2. Sau Kịch bản (+ Kiểm duyệt) | Đọc cột `vi` + xem ảnh duyệt `xem_nhanh.jpg`. Dàn ý không đưa anh riêng nữa: Kiểm duyệt ĐẠT là đi tiếp |
+| 3. Sau Dàn trang (+ Kiểm duyệt) | Lướt bộ ảnh cuối trước khi đăng |
+
+Ngoài 3 lần này anh chỉ **vẽ trên Muse** theo trang phiếu vẽ rồi gửi ảnh.
+
+**Việc nhỏ trưởng phòng tự quyết, không hỏi anh:** chỗ ngồi, bố cục, câu chữ nhỏ, tông từng tranh, cách đính kèm, lỗi Kiểm duyệt đã có đề xuất. Lấy đề xuất của Kiểm duyệt làm mặc định, ghi quyết định vào phiếu (`Trưởng phòng quyết: …`). Chỉ hỏi anh khi đổi cốt truyện, đổi định hướng kênh, tốn tiền, hoặc đăng/công khai. Câu hỏi của phòng thì gộp vào lần duyệt kế tiếp, không hỏi lẻ.
+Nét vẽ và 5 khuôn vai của kênh: anh đã duyệt 1 lần ở bước 0 (18/12).
 
 ## Chế độ Muse (anh chốt 18/12, chạy thử flow đầu)
 - Tranh vẽ bằng **web Muse (Meta)**, anh tự vẽ. Không gọi Gemini.
-- Phòng Nhân vật và Họa sĩ không vẽ mà soạn **phiếu vẽ** `phieu_ve_*.md`: mỗi tranh một khối có tên file (`t01.png`), đoạn prompt tiếng Anh dán nguyên vào Muse, ảnh tham chiếu cần đính kèm, khung 4:5 dọc.
-- **Trang phiếu vẽ có nút Chép** (anh dùng trên điện thoại): https://claude.ai/artifact/9dvE9uC6VNc7UdVcJax8s3. Mỗi phiếu vẽ mới: trưởng phòng chạy `python3 kenh-truyen/tools/phieu_ve_html.py kenh-truyen/trang/phieu_ve_muse.html "<tên tab>=<phiếu 1>" "<tên tab>=<phiếu 2>" …` (liệt kê mọi phiếu còn dùng, phiếu mới nhất để cuối) rồi cập nhật đúng trang đó (cùng file, giữ link). Phòng soạn phiếu phải giữ đúng khuôn khối `### tên.png (mô tả)` / `Đính kèm:` / `Prompt:` / `Ghi chú tiếng Việt:` để công cụ đọc được.
+- Phòng Nhân vật và Họa sĩ không vẽ mà soạn **phiếu vẽ** `phieu_ve_*.md`: mỗi tranh một khối có tên file (`t01.png`), đoạn prompt tiếng Anh dán nguyên vào Muse, **đúng 1 ảnh** tham chiếu cần đính kèm (anh chốt 18/12: không dùng nhiều ảnh), khung 4:5 dọc. Truyện có nhân vật chưa có trong tranh gốc: vẽ trước 1 **tranh neo** có đủ cả dàn vai (tả kỹ bằng chữ), các tranh sau đính kèm tranh neo. Không vẽ ảnh mẫu nhân vật riêng.
+- **Trang phiếu vẽ có nút Chép** (anh dùng trên điện thoại): https://claude.ai/artifact/9dvE9uC6VNc7UdVcJax8s3. Mỗi phiếu vẽ mới: trưởng phòng chạy `python3 kenh-truyen/tools/phieu_ve_html.py kenh-truyen/trang/phieu_ve_muse.html --anh kenh-truyen/kich_ban/truyen_XX/tranh_goc "<tên tab>=<phiếu 1>" "<tên tab>=<phiếu 2>" …` (liệt kê mọi phiếu còn dùng, phiếu mới nhất để cuối) rồi cập nhật đúng trang đó bằng Artifact với `url` của trang (giữ link), kèm `files` cho từng dòng `tai len: anh/<tên>` công cụ in ra, để ảnh đính kèm hiện ngay trong thẻ có nút Lưu ảnh. Phòng soạn phiếu phải giữ đúng khuôn khối `### tên.png (mô tả)` / `Đính kèm:` / `Prompt:` / `Ghi chú tiếng Việt:` để công cụ đọc được.
 - Anh vẽ, tải về, đặt đúng tên, đưa lên thư mục Drive (ID ở `phong_ban/drive.md`) hoặc gửi thẳng vào phiên chính.
 - Trưởng phòng tải tranh về, nén JPG, commit vào `kich_ban/truyen_XX/tranh/` rồi giao Dàn trang.
 

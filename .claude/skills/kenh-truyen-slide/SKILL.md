@@ -21,7 +21,7 @@ description: Chạy flow sản xuất bài truyện TikTok dạng ảnh lướt 
   - Lời giao: "Em là phòng <X>. Đọc CLAUDE.md, kenh-truyen/phong_ban/quy_che.md, kenh-truyen/phong_ban/<x>.md, rồi làm phiếu <đường dẫn>."
 - **Nhận báo cáo:**
   - Đọc file đầu ra.
-  - Với Dàn ý, Kịch bản và Dàn trang: gửi phòng Kiểm duyệt trước, rồi mới đưa anh duyệt.
+  - Với Dàn ý, Kịch bản và Dàn trang: gửi phòng Kiểm duyệt trước. Anh chỉ duyệt 3 lần mỗi truyện (ý tưởng, kịch bản, bộ ảnh cuối); dàn ý Kiểm duyệt ĐẠT là đi tiếp. Việc nhỏ tự quyết theo đề xuất Kiểm duyệt, ghi vào phiếu, không hỏi lẻ (quy_che.md).
   - Anh duyệt xong thì ghi dòng duyệt vào phiếu và giao phòng sau.
 - **Phiên phụ khi nhận việc:** làm đúng 5 bước trong quy chế: nhận, xét đầu vào, làm, tự soát, giao. Không hỏi anh trực tiếp.
 

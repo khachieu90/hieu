@@ -173,3 +173,10 @@
 - Đầu ra: `kich_ban/truyen_01/phieu_ve_4a.md`, `phieu_ve_4b.md`.
 - Ghi chú cho phòng sau (Dàn trang): ảnh 19 cắt `=20@0.35;0.55;0.6` cần Shigeru nằm khoảng 35–45% từ trái ở t20; em đã ghi vào prompt, chỉnh lại tọa độ khi có tranh. Câu tông đêm (t07) chỉnh nhẹ từ câu `xung_dot` cho cảnh đêm; t20 dùng tông chuyển từ cao trào sang dịu.
 - Câu hỏi cho anh: (1) Chỗ ngồi bàn 4 người, em hiểu "hai đầu bàn": Misaki trái, Sawako phải, Kenji (cạnh Misaki) và Shigeru (giữa-phải) ngồi phía xa bàn. Anh ok không? (2) Tông `xung_dot` lạnh (t05–t10) cạnh tranh gốc ấm (R2) có thể lệch màu; Dàn trang chỉnh được, hay anh muốn giữ tranh mới ấm hơn? (3) Muse nhận mấy ảnh đính kèm? Anh thử giúp em để chốt phương án.
+
+## Anh chốt làm gọn · 18/12 + Trưởng phòng quyết
+- Anh chỉ duyệt 3 lần mỗi truyện (ý tưởng, kịch bản, bộ ảnh cuối). Việc nhỏ trưởng phòng tự quyết, ghi ở đây. Mỗi tranh đính kèm đúng 1 ảnh. Quy chế đã sửa.
+- Trưởng phòng quyết: bỏ phiếu 4a (ảnh mẫu Kenji, Shigeru). **t10 là tranh neo**, vẽ đầu tiên, đính kèm `muse_panel1.jpg`, Kenji và Shigeru tả bằng chữ. Tranh có Kenji/Shigeru (t04–t07, t09, t18, t20, t21) đính kèm t10; tranh chỉ có Misaki/Sawako (t08, t13, t17, t22) đính kèm `muse_panel1.jpg`.
+- Trưởng phòng quyết: tông `xung_dot`/`cao_trao` đổi sang bản ấm (tối hơn, bóng sâu), không dùng xanh lạnh, để khớp tranh gốc. Đã sửa `ho_so_kenh.md` và phiếu 4b.
+- Trưởng phòng quyết: chỗ ngồi giữ như phòng Họa sĩ đề xuất (Kenji cạnh Misaki, Shigeru giữa-phải phía xa bàn).
+- Khi anh gửi t10: trưởng phòng tự soát mặt Kenji/Shigeru so với `dan_vai.md`, không đưa anh duyệt riêng.

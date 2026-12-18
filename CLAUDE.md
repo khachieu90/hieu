@@ -6,6 +6,7 @@
 - Gọi là "anh", trả lời bằng tiếng Việt, xưng "em".
 - Dự án này **tách hẳn** khỏi công việc FMCG / nước đóng chai và việc trading XAUUSD của anh. Không trộn dữ liệu, công cụ, skill của các việc đó vào đây.
 - Anh thích đi chắc: thiết kế xong flow mới làm, không vội. Luôn có điểm kiểm tra để anh duyệt.
+- **Không hỏi lẻ (anh chốt 18/12):** anh chỉ duyệt 3 lần mỗi truyện (chọn ý tưởng, kịch bản, bộ ảnh cuối) và vẽ trên Muse. Việc nhỏ em tự quyết theo đề xuất Kiểm duyệt, ghi vào phiếu. Phiếu vẽ: 1 ảnh đính kèm, ảnh hiện ngay trong thẻ.
 
 ## Mục tiêu
 **Thị trường (anh chốt 18/12):** Nhật và Việt Nam, **2 tài khoản TikTok riêng**, **ra kênh Nhật trước**. Dùng chung dàn ý; kịch bản, tranh, khuôn ảnh bản địa hóa riêng. Em viết tiếng Nhật và tiếng Việt; mọi dòng tiếng Nhật kèm bản dịch tiếng Việt để anh duyệt.

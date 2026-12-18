@@ -114,8 +114,8 @@ Thêm câu tương ứng vào cuối prompt mỗi tranh, theo cột `tong_mau`:
 | `tong_mau` | Dùng khi | Câu thêm vào prompt |
 |---|---|---|
 | `binh_thuong` | Đặt nền, yên ấm, kết ấm | `Warm golden sunlight through the windows, rich warm wood tones, warm amber palette, cozy atmosphere.` (ghi rõ giờ: morning / afternoon / evening) |
-| `xung_dot` | Leo thang, mỉa mai, nội tâm bị đè | `Desaturated cool lighting, grayish-blue shadows, overcast light through the window, tense atmosphere.` |
-| `cao_trao` | Lật mặt, bằng chứng lộ, cú hả dạ | `Dramatic high-contrast lighting, strong rim light on the faces, deep shadows, intense moment.` |
+| `xung_dot` | Leo thang, mỉa mai, nội tâm bị đè | `Dimmer warm light, low amber glow with deeper warm shadows, muted warm palette, tense quiet atmosphere.` (18/12: bỏ tông xanh lạnh vì lệch màu cạnh tranh ấm) |
+| `cao_trao` | Lật mặt, bằng chứng lộ, cú hả dạ | `Warm amber light with dramatic high contrast, strong warm rim light on the faces, deep warm shadows, intense moment.` |
 
 - Hồi tưởng (`hoi_tuong = co`) và `noi_tam`: công cụ xuất phủ xám/tối, không cần ghi vào prompt.
 - **Đồ vật then chốt (`do_vat_nhan`):** mỗi truyện một đồ vật hoặc con số giữ cảm xúc (phong bì mừng, sổ tiết kiệm, túi đồ lót cho con, chiếc nhẫn…). Đồ vật đó **là thứ duy nhất màu đỏ son** trong tranh: thêm `The [object] is the only vivid crimson-red (#C83E3A) object in the scene, everything else in muted tones.` Không nhân vật nào mặc đỏ son.

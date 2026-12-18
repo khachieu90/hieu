@@ -10,7 +10,7 @@
 7. Trả lời anh ngắn gọn, đi thẳng vào việc.
 
 ## 2. Chất lượng
-1. Chưa qua điểm kiểm tra thì chưa sang bước sau. Anh duyệt ở bước 0, 2a (dàn ý), 2b (kịch bản), 4, 5.
+1. Chưa qua điểm kiểm tra thì chưa sang bước sau. Anh duyệt 3 lần mỗi truyện: chọn ý tưởng, kịch bản (cột `vi` + ảnh duyệt), bộ ảnh cuối. Việc nhỏ trưởng phòng tự quyết, ghi vào phiếu (anh chốt 18/12).
 2. Duyệt kịch bản **trước** khi tốn tiền tạo ảnh.
 3. Không viết chữ tiếng Việt vào tranh. Chữ và bong bóng thoại luôn do code thêm ở bước xuất bộ ảnh.
 4. Không dùng tên hay logo nhãn hàng thật.
