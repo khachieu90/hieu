@@ -44,3 +44,10 @@
   - Ghi rõ ảnh nào **dùng lại 4 panel đã vẽ** (cắt phóng), ảnh nào cần vẽ mới; mục tiêu ≤ 12 tranh mới.
   - Lý do bí mật phải hợp lý pháp lý Nhật (代表取締役, 登記簿謄本, vì sao mẹ chồng không biết suốt 3 năm). Không trùng hợp cứu nguy.
   - Mọi câu tiếng Nhật kèm dịch Việt.
+
+## Dàn ý · 18/12 · XONG
+- Xét đầu vào: đủ (Y01 anh đã chọn; hồ sơ kênh, mẫu dàn vai, prompt video mẫu, 4 tranh gốc).
+- Đã làm: dàn ý 7 mục, 22 ảnh + thẻ cuối, kết khép. Bí mật hợp lý pháp lý: Kenji bị cắt giảm 9/2023, Misaki bỏ 500万 tiết kiệm lập 株式会社ちゃのは 12/2023 (代表取締役, 100% cổ phần), Kenji nói dối mẹ là công ty của anh; 登記簿 công khai nhưng người thường không tra, và không ghi cổ đông. Misaki xin giấy (600円) vì được báo trước buổi họp; bố chồng là người Sawako tự mời làm chứng → không trùng hợp cứu nguy. 7 cặp gài–gặt (trà, sổ 500万, lời nói dối, "kế toán", 600円, người làm chứng, đơn ly hôn).
+- Đầu ra: `kich_ban/truyen_01/dan_y.md`, `kich_ban/truyen_01/dan_vai.md`
+- Ghi chú cho phòng sau: 8 ảnh dùng lại R1–R4 (cắt phóng phần dưới, 40% trên trống), 11 tranh mới N1–N11 (bảng cuối `dan_vai.md`), 3 bối cảnh. Thêm 2 vai: Kenji (`dung_giua`), bố chồng Shigeru (`phan_xu`, cựu nhân viên ngân hàng). Đỏ son chỉ ở con dấu 法務局 (tập hồ sơ giữ màu be như R3). Lời Nhật trong dàn ý là nháp, phòng Kịch bản chỉnh.
+- Câu hỏi cho anh: (1) Mẹ chồng khớp khuôn `co_quyen` (cardigan tím) nhưng đóng vai kẻ xấu, truyện không có vai `gay_chuyen` riêng: anh chấp nhận? (2) Nạn nhân là con dâu bị đòi ly hôn, không phải trẻ con/mẹ bỉm/người ốm: đủ "yếu thế" chưa, hay thêm chi tiết Misaki đang mang thai?
