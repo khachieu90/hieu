@@ -57,6 +57,7 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [x] Khuôn Nhật v2 (anh duyệt 18/12, đối chiếu ponko/youichi/honda/tamako): chữ to, bong bóng mập, 4 kiểu bong bóng (thường/gai/đen/ý nghĩ), cột `am_thanh`, `tu_khoa_do`, ảnh bìa viền màu kênh, thẻ cuối mời theo dõi, đóng dấu @kênh, phông kana kiểu truyện tranh, 14–22 ảnh. Giữ khung tràn 4:5
 - [x] Anh chốt nét vẽ (18/12): kênh Nhật anime ấm như video mẫu, kênh Việt giữ bút chì (thử 2 kiểu khi mở kênh Việt). Đã ghi STYLE vào skill, bật nhãn AI khi đăng
 - [ ] Xin anh prompt/công cụ đã tạo video mẫu để khớp màu
+- [ ] Học đợt mới kênh Nhật cho đa dạng nội dung (18/12): CHỜ ANH GỬI TÊN KÊNH. Chủ đề: ママ友, công sở, hàng xóm, trường học, ngoại tình, gia tài, chăm bố mẹ, khách quá quắt, cảm động, trinh thám, tội phạm, siêu nhiên. Công cụ tự lấy danh sách bài + tải ảnh lướt (yt-dlp, scratchpad tools/pm.py, tools/hoso.py); TikTok search không dùng được từ cloud
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh
