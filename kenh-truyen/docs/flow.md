@@ -1,25 +1,38 @@
-# Flow chốt: từ nguyên liệu đến bài đăng (14/12/2026, đợt 2 sửa ngày 18/12/2026: chuyển sang ảnh lướt, mỗi bài một truyện trọn)
+# Flow chốt: từ nguyên liệu đến bài đăng (14/12/2026; 18/12/2026: chuyển sang ảnh lướt, mỗi bài một truyện trọn; 18/12/2026: 2 thị trường Nhật – Việt, ra kênh Nhật trước)
 
-**Định dạng:** bài ảnh lướt TikTok (photo), 25–35 ảnh khung 3:4. Nét bút chì tô màu nhẹ, chữ tiếng Việt trên nền giấy kem. Mỗi bài là **một truyện trọn**. Chỉ có chữ và nhạc, không giọng đọc. Căn cứ: `hoc-anh-luot.md` (6/6 kênh mẫu Việt đăng ảnh lướt).
+**Định dạng chung:** bài ảnh lướt TikTok (photo), nét bút chì tô màu nhẹ, mỗi bài là **một truyện trọn**, chỉ có chữ và nhạc, không giọng đọc.
+
+**Hai thị trường, hai tài khoản riêng. Kênh Nhật ra trước.** Dùng chung hồ sơ vai, ý tưởng, dàn ý. Từ bước 2b, mỗi nước có kịch bản, tranh và khuôn ảnh riêng.
+
+| | Kênh Nhật (ra trước) | Kênh Việt |
+|---|---|---|
+| Số ảnh | 12–20 | 25–35 |
+| Khung | 1080×1350 (4:5), tranh tràn khung | 1080×1440 (3:4), chữ trên, tranh dưới |
+| Chữ | Thoại trong bong bóng chữ dọc (縦書き); lời kể là ô vuông ngắn; nội tâm trên nền tối | Lời kể 20–35 chữ ở trên; thoại trong bong bóng |
+| Nhạc | Vui hoặc hợp chủ đề | Piano, violin nhẹ |
+| Giờ đăng | 19–20h giờ Nhật (17–18h giờ Việt) | 18–21h |
+| Căn cứ | `hoc-manga-18-kenh.md`, doc tab "Kênh Nhật: khuôn ra mắt" | `hoc-anh-luot.md` |
 
 ```
 [0] Hồ sơ kênh (1 lần)
         ↓
-[1] Ý tưởng → [2a] Dàn ý → [2b] Kịch bản ảnh → [3] Mô tả ảnh → [4] Tạo ảnh → [5] Xuất bộ ảnh → [6] Đăng & đo
-        ↑                                                                                          │
-        └──────────────── số liệu quay lại chọn ý tưởng / ngoại truyện ────────────────────────────┘
+[1] Ý tưởng → [2a] Dàn ý (tiếng Việt, chung)
+                     ├─→ [2b-ja] Kịch bản Nhật → [3] Mô tả → [4] Tranh Nhật → [5] Xuất khuôn Nhật → [6] Đăng TikTok Nhật
+                     └─→ [2b-vi] Kịch bản Việt → [3] Mô tả → [4] Tranh Việt → [5] Xuất khuôn Việt → [6] Đăng TikTok Việt
+        ↑                                                                                              │
+        └────────────────── số liệu 2 kênh quay lại chọn ý tưởng / ngoại truyện ──────────────────────┘
 ```
 
 | Bước | Ai làm | Đầu vào | Đầu ra | Điểm kiểm tra | Token |
 |---|---|---|---|---|---|
-| 0. Hồ sơ kênh (1 lần) | Claude Code viết hồ sơ và mô tả nhân vật, Gemini vẽ ảnh mẫu | 4 điểm anh chốt | `ho_so_kenh/ho_so_kenh.md`, ảnh mẫu 5 nhân vật, khuôn ảnh | Anh duyệt nhân vật và 3 ảnh mẫu | Vừa, 1 lần |
+| 0. Hồ sơ kênh (1 lần) | Claude Code viết hồ sơ và mô tả nhân vật, Gemini vẽ ảnh mẫu | 4 điểm anh chốt | `ho_so_kenh/ho_so_kenh.md`: 5 vai, mỗi vai một bản Nhật và một bản Việt, ảnh mẫu riêng | Anh duyệt nhân vật và 3 ảnh mẫu | Vừa, 1 lần |
 | 1. Ý tưởng | Anh ghi ý thô, Claude Code chuẩn hóa 10–20 ý một lượt | Ý tưởng của anh và mô-típ đã kiểm chứng | `y_tuong/kho_y_tuong.csv` | Đạt 5 điểm cốt truyện, có câu mở | Ít |
 | 2a. Dàn ý | Claude Code | Ý tưởng đã chọn | `kich_ban/truyen_XX/dan_y.md` | **Anh duyệt logic truyện** trước khi viết từng ảnh | Vừa |
-| 2b. Kịch bản ảnh | Claude Code | Dàn ý đã duyệt | `kich_ban/truyen_XX/kich_ban.csv`, `chu_thich.txt` | Anh duyệt chữ trước khi tạo ảnh | Chính |
+| 2b. Kịch bản ảnh | Claude Code | Dàn ý đã duyệt | `kich_ban/truyen_XX/kich_ban_ja.csv` (kèm cột `vi` dịch từng dòng), `kich_ban_vi.csv`, `chu_thich_ja.txt`, `chu_thich_vi.txt` | Anh duyệt (bản Nhật qua cột `vi`) trước khi tạo ảnh | Chính |
 | 3. Mô tả ảnh | Code tự ghép | Kịch bản và hồ sơ kênh | Mô tả từng ảnh | Máy tự soát | 0 |
 | 4. Tạo ảnh | Gemini API (Claude Code điều khiển) | Mô tả và ảnh mẫu nhân vật | Tranh `t01.png`… (chỉ ảnh có `anh = moi`), trang xem nhanh | Anh xem trang tổng, báo ảnh cần vẽ lại | Rất ít |
-| 5. Xuất bộ ảnh | Công cụ Claude Code viết | Tranh, kịch bản, khuôn ảnh | `01.jpg`…`35.jpg` đã có chữ, lưu lên Drive | Anh lướt thử trên điện thoại | Rất ít |
-| 6. Đăng và đo | Anh (đăng ảnh lướt, chọn nhạc trong TikTok) | Bộ ảnh + chú thích | `so_lieu/so_lieu.csv`, số sau 48 giờ | Truyện ≥ 3 lần trung vị → viết ngoại truyện | Rất ít |
+| 5. Xuất bộ ảnh | Công cụ Claude Code viết | Tranh, kịch bản, khuôn ảnh | Bộ ảnh đã có chữ theo khuôn từng nước, lưu lên Drive | Anh lướt thử trên điện thoại | Rất ít |
+| 6. Đăng và đo | Anh (đăng ảnh lướt trên đúng tài khoản, chọn nhạc trong TikTok) | Bộ ảnh + chú thích | `so_lieu/so_lieu.csv` (cột `thi_truong`), số sau 48 giờ; kênh Nhật kiểm tra quốc gia người xem sau 5 bài | Truyện ≥ 3 lần trung vị → viết ngoại truyện | Rất ít |
 
 **Dự phòng bước 4:** anh tự dán mô tả vào ChatGPT, tải ảnh lên Drive theo đúng tên file.
 
@@ -33,7 +46,7 @@ Dàn ý giữ cho truyện có chiều sâu và logic xuyên suốt. Chưa duy�
 6. **4 hồi và số ảnh:** theo khung truyện bên dưới.
 7. **Câu mở và câu kết:** viết sẵn hai câu này.
 
-## Bước 2b: Kịch bản ảnh (`kich_ban.csv`)
+## Bước 2b-vi: Kịch bản ảnh nhánh Việt (`kich_ban_vi.csv`)
 Mỗi dòng một ảnh, các cột:
 `anh_so, loai, loi_ke, thoai, bong, tu_khoa_do, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong`
 - `loai`: `canh` (ảnh có tranh) | `canh_trong` (tranh bối cảnh không người: phòng khách, ngõ, cổng bệnh viện, bầu trời chiều; lưu vào kho bối cảnh, dùng lại nhiều truyện) | `the_chu` (một câu to trên nền tối, không tranh).
@@ -72,7 +85,7 @@ Mỗi dòng một ảnh, các cột:
   - Theo 3 bước: nêu quy tắc → đưa sự thật cụ thể vạch ra kẻ xấu nói một đằng làm một nẻo → chốt nguyên tắc.
 - **Câu kết:** khép lại, không treo. Một câu lặng có dư âm, ví dụ một câu thoại ngắn hoặc một hình ảnh đồ vật nhấn.
 
-### Kiểm tra cốt truyện (5 điểm bắt buộc)
+### Kiểm tra cốt truyện (5 điểm bắt buộc, áp cho cả 2 nhánh)
 1. Đúng–sai rõ: người xem biết ngay phải đứng về ai.
 2. Nạn nhân yếu thế: trẻ con, người già, người đang ốm, mẹ bỉm.
 3. Mỗi truyện một đồ vật hoặc con số giữ cảm xúc.
@@ -85,12 +98,63 @@ Mỗi dòng một ảnh, các cột:
 - Tiếng Việt đời thường, xưng hô đúng vai (mẹ chồng, em chồng, bố chồng).
 - Không dùng từ Hán Việt nặng.
 
-### Chú thích khi đăng (`chu_thich.txt`)
+### Chú thích khi đăng (`chu_thich_vi.txt`)
 - Dòng 1: câu móc lấy từ ảnh 1, rút còn dưới 15 chữ.
 - Dòng 2: Kẻ xấu: "…" → Tôi: "…" → kết lửng ("…và kết cục là", "Không ai ngờ…").
 - 3–5 hashtag chủ đề: `#truyenhay #nhachong #giadinh` + 1–2 thẻ riêng truyện.
 
-## Khuôn ảnh (bước 5)
+## Bước 2b-ja: Kịch bản ảnh nhánh Nhật (`kich_ban_ja.csv`)
+Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ**. Mỗi dòng một ảnh, các cột:
+`anh_so, loai, thoai, bong, loi_ke, chu_do, vi, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong`
+- `loai`:
+  - `canh`: tranh tràn khung.
+  - `canh_trong`: bối cảnh không người.
+  - `noi_tam`: tranh phủ tối, chữ trắng là ý nghĩ thật của nhân vật. Dùng cho kẻ xấu hai mặt: ngoài ngọt (bong bóng trắng), trong độc (nền tối).
+  - `the_chu`: nền đen, chữ dọc to, ví dụ "8年前に遡る".
+- `thoai`: một hoặc nhiều bong bóng, ngăn bằng ` | `, dạng `người nói:câu` (ví dụ `夫:親父なりに考えてるんだよ | 私:……え？`). Mỗi bong bóng dưới 25 ký tự. Người nói chỉ để soát, không in ra.
+- `bong`: vị trí từng bong bóng, cùng thứ tự với `thoai`: `phai_tren`, `trai_tren`, `phai_duoi`, `trai_duoi`, `giua`.
+- `loi_ke`: ô lời kể vuông chữ dọc, dưới 25 ký tự, chỉ ghi thời gian, bối cảnh hoặc một ý ngắn: "出産から三日後。"
+- `chu_do`: `1` = câu gắt nhất của ảnh, in đỏ đậm.
+- `vi`: bản dịch tiếng Việt của mọi chữ trên ảnh, để anh duyệt. Không in ra.
+- Các cột `mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong` giống nhánh Việt.
+
+### Khung truyện Nhật (12–20 ảnh)
+| Hồi | Ảnh | Việc cần làm |
+|---|---|---|
+| 1. Mở | 1–2 | Câu gắt nhất của kẻ xấu (chữ đỏ), hoặc kẻ xấu tự kể cái kết bằng giọng khoe |
+| 2. Đặt nền | 3–5 | Ô lời kể thời gian, bối cảnh; "私" là ai; thẻ đen nhảy thời gian nếu cần |
+| 3. Leo thang | 6–14 | 2–3 lần vượt giới hạn có đồ vật hoặc con số; mặt ngoài/mặt trong (表/裏); chồng đứng giữa né tránh |
+| 4. Lật và khép | 15–20 | Chửi bằng lý lẽ 3 bước (正論パンチ) hoặc bằng chứng lộ ra; người thứ ba phán xử; cú hả dạ (スカッと); câu kết |
+
+- Ảnh cuối có dòng nhỏ "※この物語はフィクションです" (truyện hư cấu). Không ghi "dựa trên chuyện có thật".
+- Dàn nhân vật Nhật cố định cho cả kênh. Kẻ xấu quen mặt có biệt danh (kiểu ズル子). Bài nào cũng trọn, không treo.
+- Văn phong:
+  - Thoại ngắn, có câu cảm thán một chữ đứng riêng một ảnh: 「は？」「え…？」「ぐっ」.
+  - Kính ngữ đúng vai: con dâu với mẹ chồng dùng です/ます, mẹ chồng nói trống không.
+  - Tiếng động viết bằng chữ: ガチャッ, ドン.
+
+### Bản địa hóa (Việt → Nhật)
+| Việt | Nhật |
+|---|---|
+| Mẹ chồng, bố chồng, em chồng | お義母さん (義母), お義父さん (義父), 義妹 |
+| Đầy tháng, ở cữ | お宮参り, 里帰り出産, 産後 |
+| Tiền triệu | Quy theo ý nghĩa xã hội, không theo tỷ giá: 60 triệu / 600 nghìn → 30万円 / 3千円 |
+| Nhà ống, mâm cơm | マンション, 実家, 食卓 |
+| Tên người | Tên Nhật phổ thông, 2–3 âm tiết |
+
+### Soát tiếng Nhật
+1. Em soát 2 lượt: ngữ pháp và chính tả; độ tự nhiên, kính ngữ đúng vai.
+2. Cột `vi` phải khớp nghĩa từng chữ trên ảnh.
+3. 2–3 truyện đầu: nếu anh nhờ được người Nhật thì gửi bản xuất để đọc soát.
+4. Sau khi đăng: đọc bình luận, ghi lại cách nói bị chê là thiếu tự nhiên.
+
+### Chú thích khi đăng (`chu_thich_ja.txt`)
+- Dòng 1: 【tên truyện】.
+- Dòng 2: 義母「…」私「…」→結果… (kết lửng).
+- Dòng 3: ※この物語はフィクションです.
+- 3–5 hashtag: `#漫画 #スカッと #義母 #漫画が読めるハッシュタグ` + 1 thẻ riêng truyện.
+
+## Khuôn ảnh Việt (bước 5)
 - 1080×1440 (3:4), nền giấy kem.
 - **Vùng chữ** khoảng 30% phía trên: lời kể 2–4 dòng, chữ đậm, từ khóa đỏ.
 - **Tranh** ở dưới. Bong bóng thoại do code vẽ lên tranh, đặt theo cột `bong`.
@@ -102,10 +166,22 @@ Mỗi dòng một ảnh, các cột:
 - Kiểm tra trước khi giao: số ảnh, dấu tiếng Việt, chữ không tràn khung, không bong bóng che mặt nhân vật.
 - **MP4 để sau:** nếu muốn thử video, công cụ ghép thêm chuyển động máy quay theo `hoc-manga-may-quay.md` (90% ảnh đứng yên, 3 giây/ảnh). Không phải định dạng chính.
 
+## Khuôn ảnh Nhật (bước 5)
+- 1080×1350 (4:5). Tranh tràn khung, cắt vừa khung.
+- Bong bóng thoại trắng viền đen, chữ dọc (縦書き) đọc từ phải sang trái. Font Noto Sans JP đậm. `chu_do = 1`: chữ đỏ, to hơn.
+- Ô lời kể: vuông, nền kem, viền đen, chữ dọc, đặt góc trên phải.
+- `noi_tam`: phủ tối tranh 70%, chữ trắng dọc giữa ảnh.
+- `the_chu`: nền đen, chữ trắng dọc to giữa ảnh.
+- Hồi tưởng: phủ xám.
+- Ảnh cuối thêm "※この物語はフィクションです" chữ nhỏ ở đáy.
+- Không chân trang số trang.
+- Xuất `01.jpg`…`20.jpg`. Kiểm tra: bong bóng không che mặt, chữ không tràn bong bóng, đúng thứ tự đọc.
+
 ## Nhạc (bước 6, anh chọn trong TikTok)
 - Nhạc không lời nhẹ trong thư viện TikTok: piano, violin, hộp nhạc. Ví dụ: "Violin and Bow", "Deep Reflection", "Moonlit Letter", "Silent Drizzle on Keys", "Paper Rain Window".
 - Truyện buồn có thể dùng bài hát Việt buồn đang thịnh.
-- Không dùng nhạc sôi động.
+- Không dùng nhạc sôi động cho kênh Việt.
+- **Kênh Nhật:** nhạc vui hoặc hợp chủ đề trong thư viện TikTok Nhật, ví dụ "因果応報" (nhân quả báo ứng) mà ponko dùng cho truyện trả đũa. Truyện cảm động dùng piano nhẹ.
 
 ## Google Drive
 ```
@@ -113,20 +189,24 @@ Kenh-truyen/
 ├── 00_ho_so_kenh/          ← ảnh mẫu nhân vật
 │   └── boi_canh/           ← kho tranh cảnh trống dùng lại
 └── truyen_01/
-    ├── tranh/              ← t01.png ... (tranh chưa có chữ)
-    └── xuat/               ← 01.jpg ... (ảnh đã có chữ, để đăng)
+    ├── ja/
+    │   ├── tranh/          ← t01.png ... (tranh chưa có chữ)
+    │   └── xuat/           ← 01.jpg ... (ảnh đã có chữ, để đăng)
+    └── vi/
+        ├── tranh/
+        └── xuat/
 ```
 
 ## Lịch 30 ngày đầu
 | Ngày | Việc | Mục tiêu |
 |---|---|---|
-| 1–10 | 1 truyện trọn mỗi 1–2 ngày, cùng dàn nhân vật, cùng giờ (18–21h) | Tìm 2–3 truyện có view 48 giờ gấp 3 lần trung vị |
+| 1–10 | Kênh Nhật: 1 truyện trọn mỗi 1–2 ngày, cùng dàn nhân vật, 19–20h giờ Nhật. Sau 5 bài kiểm tra quốc gia người xem | Người xem chủ yếu ở Nhật; tìm 2–3 truyện có view 48 giờ gấp 3 lần trung vị |
 | 11–20 | Truyện mạnh nhất viết ngoại truyện hoặc phần tiếp (vẫn trọn trong 1 bài); xen truyện mới | Ngoại truyện giữ ≥ 40% view truyện gốc |
-| 21–30 | Ổn định nhịp 4–5 truyện/tuần, thử 1 bối cảnh phụ | Có bình luận xin truyện tiếp |
+| 21–30 | Ổn định nhịp 4–5 truyện/tuần. Mở kênh Việt bằng bản Việt của các truyện mạnh nhất | Có bình luận xin truyện tiếp |
 
 **Đổi hướng khi:** sau 30 bài không bài nào vượt 5 lần trung vị → đổi hình ảnh hoặc kiểu nhân vật, giữ tài khoản.
 
 ## Thứ tự triển khai
-1. Viết công cụ bước 3–5 (xuất bộ ảnh), chạy thử bằng tranh giả.
-2. Bước 0: hồ sơ kênh và ảnh mẫu nhân vật (cần Gemini có tiền).
-3. Truyện 1: dàn ý → kịch bản → ảnh → đăng thử.
+1. Viết công cụ xuất bộ ảnh song ngữ (khuôn Nhật, khuôn Việt), chạy thử bằng tranh giả.
+2. Bước 0: hồ sơ kênh, 5 vai với bản Nhật và bản Việt, ảnh mẫu nhân vật (cần Gemini có tiền).
+3. Truyện 1 bản Nhật: dàn ý → kịch bản → tranh → xuất → đăng thử.

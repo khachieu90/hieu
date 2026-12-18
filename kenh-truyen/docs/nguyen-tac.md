@@ -32,3 +32,10 @@
 8. Mỗi tranh tạo ra dùng được nhiều ảnh: cận cảnh cắt từ toàn cảnh, cảnh trống dùng lại nhiều truyện.
 9. Không xen bài bán hàng, video tổng hợp hay nội dung ngoài chủ đề.
 10. Không bỏ cuộc trước khi thử ít nhất hai định dạng.
+
+## 5. Hai thị trường Nhật – Việt
+1. Hai tài khoản riêng, mỗi tài khoản một thứ tiếng. Không trộn tiếng Nhật và tiếng Việt trong một tài khoản.
+2. Bản địa hóa chứ không dịch từng chữ: tên, xưng hô, phong tục, nhà cửa, tiền theo ý nghĩa xã hội.
+3. Mọi chữ tiếng Nhật đều kèm bản dịch tiếng Việt để anh duyệt.
+4. Truyện hư cấu ghi rõ "※この物語はフィクションです". Không bao giờ ghi "dựa trên chuyện có thật".
+5. Kênh Nhật ra trước. Kênh Việt dùng lại dàn ý của các truyện Nhật mạnh nhất.
