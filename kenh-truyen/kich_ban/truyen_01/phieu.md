@@ -164,3 +164,12 @@
 
 ## Kịch bản (sửa sau anh duyệt) · 18/12 · XONG
 - Ảnh 8: lời mẹ chồng qua điện thoại chuyển sang ô lời kể 「木曜、義母の電話。/『日曜、あんたの/今後の話よ』」, kèm bong bóng ý nghĩ 「金曜、法務局で/紙一枚。/六百円。」 ở góc trên trái. Ảnh 9: sửa cột vi thành "Tôi dẫn cả ông nhà đến. Để làm chứng." Ảnh 19: 「この証人欄には/署名できない」 (vi: "tôi không thể ký."). Ảnh 21 giữ nguyên. Xuất lại `thu_xuat/` và `thu_xuat/duyet/xem_nhanh.jpg`: 0 cảnh báo.
+
+## Họa sĩ (chế độ Muse) · 18/12 · XONG
+- Xét đầu vào: đủ (kịch bản đã duyệt, dàn vai, STYLE, 4 tranh gốc đã xem). **Sai lệch với phiếu giao:** phiếu ghi Kenji có trong 4 tranh gốc, nhưng cả 4 tranh chỉ có Misaki và Sawako. Em soạn ảnh mẫu cho cả Kenji lẫn Shigeru.
+- Đã làm: `phieu_ve_4a.md` (2 phiếu: `nv_kenji.png`, `nv_shigeru.png`, đính kèm `muse_panel1.jpg` chỉ để giữ nét vẽ) và `phieu_ve_4b.md` (13 phiếu: t04 N1, t05 N2, t06 N3, t07 N4, t08 N5, t09 N6, t10 N7, t13 N8, t17 N9, t18 N10, t20 N11, t21 N12, t22 N13). Tên file theo ảnh dùng đầu tiên (công cụ xuất đọc `t<số>`). Trình `phieu_ve_html.py` đọc đủ 15 khối.
+- Cách đính kèm: ảnh chính 1 tranh (phương án 1 ảnh) + ảnh thêm nếu Muse nhận nhiều. Tranh Misaki/Sawako: `muse_panel1.jpg`; tranh có Kenji: thêm `nv_kenji.png`; t09 thêm `nv_shigeru.png`; t18, t20 đính kèm **t10.png** (tranh neo 4 người, vẽ trước). Prompt viết "attached image(s)" nên dán được cả hai trường hợp.
+- Theo ghi chú Kiểm duyệt/Kịch bản: N7/N10/N11 Misaki trái, Sawako phải; mặt nhân vật ở giữa hoặc dưới, không xin chừa trống; N9 mặt lệch phải-dưới; N5 không có điện thoại. Dấu vuông đỏ son là thứ đỏ duy nhất (t13, t18); sổ tiết kiệm, đơn ly hôn không đỏ. N5 để hồ sơ đóng kín, chưa lộ dấu đỏ (dấu đỏ lộ lần đầu ở ảnh 13).
+- Đầu ra: `kich_ban/truyen_01/phieu_ve_4a.md`, `phieu_ve_4b.md`.
+- Ghi chú cho phòng sau (Dàn trang): ảnh 19 cắt `=20@0.35;0.55;0.6` cần Shigeru nằm khoảng 35–45% từ trái ở t20; em đã ghi vào prompt, chỉnh lại tọa độ khi có tranh. Câu tông đêm (t07) chỉnh nhẹ từ câu `xung_dot` cho cảnh đêm; t20 dùng tông chuyển từ cao trào sang dịu.
+- Câu hỏi cho anh: (1) Chỗ ngồi bàn 4 người, em hiểu "hai đầu bàn": Misaki trái, Sawako phải, Kenji (cạnh Misaki) và Shigeru (giữa-phải) ngồi phía xa bàn. Anh ok không? (2) Tông `xung_dot` lạnh (t05–t10) cạnh tranh gốc ấm (R2) có thể lệch màu; Dàn trang chỉnh được, hay anh muốn giữ tranh mới ấm hơn? (3) Muse nhận mấy ảnh đính kèm? Anh thử giúp em để chốt phương án.
