@@ -100,3 +100,12 @@
   1. Ảnh 16 (R3 x 140–800): mép phải lọt bàn tay Sawako đang với tới tập hồ sơ, trong khi ở ảnh 14 bà đã cầm tờ giấy, nên cảnh bị lùi lại. Nên cắt x 0–660, y 900–1725. Việc của Dàn trang.
   2. Phòng Họa sĩ: tranh N7, N10, N11 giữ chỗ ngồi giống tranh gốc (Misaki bên trái, Sawako bên phải); Kenji và Shigeru ngồi hai đầu bàn. Như vậy các ảnh cắt cận từ R2–R4 không bị lệch chỗ.
   3. Phòng Kịch bản: ảnh 16 có 3 câu, phải tách thành 2–3 bong bóng, mỗi bong bóng dưới 25 ký tự. Bố chồng tự xưng 「わし」 hơi cổ so với người 65 tuổi làm ngân hàng, cân nhắc đổi sang 「私」.
+
+## Anh duyệt · 18/12
+- **Dàn ý + dàn vai: DUYỆT** (bản sau Kiểm duyệt vòng 2, commit c64e7fd).
+
+## Giao: Kịch bản (bản Nhật) · 18/12
+- Việc: viết `kich_ban_ja.csv` + `chu_thich_ja.txt` cho truyện 01 từ dàn ý đã duyệt.
+- Đầu vào: `kich_ban/truyen_01/dan_y.md`, `dan_vai.md`, các mục Kiểm duyệt trong phiếu này (nhất là 3 ghi chú vòng 2: ảnh 16 tách 2–3 bong bóng < 25 ký tự, cân nhắc 「わし」→「私」); `ho_so_kenh/ho_so_kenh.md`; `docs/flow.md` mục Bước 2b-ja, Khuôn ảnh Nhật; skill mục Bước 2b-ja; mẫu cột `tools/mau_thu/kich_ban_ja_v2.csv`.
+- Đầu ra: `kich_ban/truyen_01/kich_ban_ja.csv` (cột `vi` dịch từng dòng), `chu_thich_ja.txt`, và `kich_ban/truyen_01/thu_xuat/duyet/xem_nhanh.jpg`: chạy thử `tools/xuat_anh.py` với 4 tranh thật ở `tranh_goc/` cho ảnh R1–R4 (theo vùng cắt dàn ý ghi) + tranh giả cho N1–N13, `--kenh "@ochanoma_gekijo" --mau-kenh "#C83E3A"`. Sửa hết cảnh báo của công cụ.
+- Lưu ý: cột `anh` cho ảnh dùng R1–R4 trỏ đúng file tranh; ảnh dùng tranh mới ghi `moi` và tên N tương ứng ở cột `mo_ta_canh`.
