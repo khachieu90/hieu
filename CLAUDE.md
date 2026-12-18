@@ -18,11 +18,12 @@ Lập một kênh TikTok mới kể truyện gia đình dạng **slide ảnh tĩ
 | Tóm tắt kết quả học 34 kênh | `kenh-truyen/docs/hoc-34-kenh.md` |
 | Học manga Nhật: panel tĩnh + máy quay | `kenh-truyen/docs/hoc-manga-may-quay.md` |
 | Học 17 kênh manga Nhật + văn phong Nhật/Trung | `kenh-truyen/docs/hoc-manga-18-kenh.md` |
+| Học sâu 6 kênh slide Việt: định dạng ảnh lướt | `kenh-truyen/docs/hoc-anh-luot.md` |
 | Skill chạy flow | `.claude/skills/kenh-truyen-slide/SKILL.md` |
 | Công cụ tạo ảnh Gemini | `kenh-truyen/tools/gemimg.py` |
 | Hồ sơ kênh, ý tưởng, kịch bản, số liệu | `kenh-truyen/ho_so_kenh/`, `y_tuong/`, `kich_ban/`, `so_lieu/` |
 | Ảnh và video | Google Drive, thư mục `Kenh-truyen/series_XX/tap_XX/anh` và `/video` |
-| Báo cáo phân tích đầy đủ (Claude Doc) | https://claude.ai/artifact/2WzPvGR5moHCQUPhLm5ax9 (tab "Cẩm nang mở kênh mới", "10 kênh đợt 3", "Panel tĩnh + máy quay", "Manga Nhật 18 kênh") |
+| Báo cáo phân tích đầy đủ (Claude Doc) | https://claude.ai/artifact/2WzPvGR5moHCQUPhLm5ax9 (tab "Cẩm nang mở kênh mới", "10 kênh đợt 3", "Panel tĩnh + máy quay", "Manga Nhật 18 kênh", "Ảnh lướt 6 kênh Việt") |
 | Video gốc 34 kênh | Drive folder `1JOMSI5UjrBY8f7H-mtF7wVHXZGdtOFm6` (+ `muc-luc-tong-hop.csv`) |
 
 Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytelling-analysis-94q8aq`. Khi anh tạo kho riêng `kenh-truyen`, chuyển toàn bộ sang đó.
@@ -46,6 +47,7 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [x] Lưu key Gemini vào Network secrets
 - [x] Học 3 kênh manga Nhật (33 video), áp 9 thay đổi vào flow: cột `loai`, `may_quay`, `anh`; mở lạnh; thẻ chữ; dùng lại/cắt ảnh (17/12)
 - [x] Học 17 kênh manga Nhật (160 video). Anh duyệt, đã áp 7 thay đổi vào flow: 90% slide tĩnh 3 giây, `canh_trong`, `hoi_tuong`, 3 vai thẻ chữ, 5 điểm cốt truyện, chửi lý lẽ, chú thích khi đăng (18/12)
+- [x] Học sâu 6 kênh slide Việt: cả 6 đăng ảnh lướt, truyện trọn 1 bài, ~30 chữ/ảnh. 7 đề xuất sửa flow đợt 2 CHỜ DUYỆT (18/12)
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh
