@@ -18,4 +18,4 @@ Dữ liệu: 274 bài của 6 kênh (bebethichnghe, nangthocuaanh25, cuuvuive.tr
 - **Văn phong:** truyện top phần lớn chuyển ngữ từ truyện ngắn mạng Trung Quốc (kiểu Zhihu). Đây là bằng chứng văn phong Trung kéo được view ở thị trường Việt.
 
 ## Trạng thái
-7 đề xuất sửa flow đợt 2 (chuyển sang ảnh lướt, truyện trọn 1 bài): CHỜ ANH DUYỆT.
+7 đề xuất sửa flow đợt 2: anh duyệt 18/12, đã áp vào flow.md, SKILL.md, nguyen-tac.md, thêm bước dàn ý 2a để giữ logic xuyên suốt.
