@@ -60,6 +60,12 @@ Không dán nguyên văn kịch bản vào tin nhắn; trưởng phòng tự đ�
 | Họa sĩ | 4a dàn vai truyện; 4b trang tổng tranh |
 | Dàn trang (+ Kiểm duyệt) | Lướt thử bản duyệt |
 
+## Chế độ Muse (anh chốt 18/12, chạy thử flow đầu)
+- Tranh vẽ bằng **web Muse (Meta)**, anh tự vẽ. Không gọi Gemini.
+- Phòng Nhân vật và Họa sĩ không vẽ mà soạn **phiếu vẽ** `phieu_ve_*.md`: mỗi tranh một khối có tên file (`t01.png`), đoạn prompt tiếng Anh dán nguyên vào Muse, ảnh tham chiếu cần đính kèm, khung 4:5 dọc.
+- Anh vẽ, tải về, đặt đúng tên, đưa lên thư mục Drive (ID ở `phong_ban/drive.md`) hoặc gửi thẳng vào phiên chính.
+- Trưởng phòng tải tranh về, nén JPG, commit vào `kich_ban/truyen_XX/tranh/` rồi giao Dàn trang.
+
 ## Kỹ thuật
 - Mọi phiên phụ làm trên kho `khachieu90/hieu`, nhánh `claude/tiktok-storytelling-analysis-94q8aq`. Trước khi push: `git pull --rebase`. Chỉ sửa file trong phần việc của mình.
 - Key Gemini nằm trong Network secrets của môi trường, phiên phụ dùng chung. Không ghi key vào file.
