@@ -1,6 +1,6 @@
 ---
 name: kenh-truyen-slide
-description: Chạy flow sản xuất bài truyện TikTok dạng ảnh lướt (nét bút chì tô màu nhẹ, mỗi bài một truyện trọn) cho 2 kênh truyện mới của anh: kênh Nhật (ra trước, 12–20 ảnh, bong bóng chữ dọc) và kênh Việt (25–35 ảnh). Các bước: ý tưởng → dàn ý chung → kịch bản Nhật/Việt → mô tả ảnh → tạo ảnh Gemini → xuất bộ ảnh → đo số liệu. Dùng khi anh nhắc tới kênh truyện, dàn ý, kịch bản, truyện mới, bản tiếng Nhật, tạo ảnh nhân vật, xuất ảnh/slide hoặc số liệu đăng TikTok. Không dùng cho việc FMCG hay trading.
+description: Chạy flow sản xuất bài truyện TikTok dạng ảnh lướt (kênh Nhật nét anime ấm, kênh Việt nét bút chì tô màu nhẹ, mỗi bài một truyện trọn) cho 2 kênh truyện mới của anh: kênh Nhật (ra trước, 12–20 ảnh, bong bóng chữ dọc) và kênh Việt (25–35 ảnh). Các bước: ý tưởng → dàn ý chung → kịch bản Nhật/Việt → mô tả ảnh → tạo ảnh Gemini → xuất bộ ảnh → đo số liệu. Dùng khi anh nhắc tới kênh truyện, dàn ý, kịch bản, truyện mới, bản tiếng Nhật, tạo ảnh nhân vật, xuất ảnh/slide hoặc số liệu đăng TikTok. Không dùng cho việc FMCG hay trading.
 ---
 
 # Kênh truyện ảnh lướt: cách chạy flow
@@ -24,8 +24,10 @@ Hỏi hoặc suy ra anh đang ở bước nào, rồi chỉ làm đúng bước 
 Cần 4 điểm anh chốt: bối cảnh, người kể "tôi", giọng đọc (mặc định không), tên kênh. Viết `kenh-truyen/ho_so_kenh/ho_so_kenh.md` gồm:
 - Định vị một đoạn.
 - 5 vai: người bị oan / người gây chuyện / người đứng giữa né tránh / người có quyền / người phán xử. Mỗi vai có **bản Nhật** (tên Nhật, cách nói, kính ngữ) và **bản Việt** (tên Việt, xưng hô), cùng động cơ và tính cách. Mỗi bản có **đoạn mô tả ngoại hình cố định bằng tiếng Anh** (tuổi, tóc, trang phục, màu chủ đạo, bối cảnh Nhật hoặc Việt) để dùng nguyên văn mỗi lần tạo ảnh.
-- Đoạn mô tả nét vẽ cố định (STYLE), ví dụ:
-  `Hand-drawn colored pencil illustration, soft graphite outlines, light watercolor wash, cream paper texture, muted warm palette, storybook style. No text, no letters, no captions, no speech bubbles in the image.`
+- Đoạn mô tả nét vẽ cố định (STYLE), mỗi kênh một đoạn:
+  - Kênh Nhật (anh chốt 18/12, theo video mẫu anh tạo): `Warm Japanese anime illustration, clean thin lineart, soft cel shading, painterly detailed background, golden-hour sunlight through windows, warm amber, beige and wood-brown palette with soft green plants, cozy Japanese home interior, expressive faces, same character design in every image. No text, no letters, no captions, no speech bubbles in the image.`
+  - Kênh Việt: `Hand-drawn colored pencil illustration, soft graphite outlines, light watercolor wash, cream paper texture, muted warm palette, storybook style. No text, no letters, no captions, no speech bubbles in the image.`
+  - Nếu anh gửi prompt gốc đã dùng cho video mẫu, thay đoạn kênh Nhật bằng prompt đó.
   - Khung tranh: kênh Nhật `4:5 vertical composition` (tràn khung 1080×1350), bối cảnh Nhật; kênh Việt `5:4 composition` (vùng tranh 1080×950), bối cảnh Việt. Chừa khoảng trống phía trên cho bong bóng.
 - 3 tông màu: `binh_thuong`, `xung_dot`, `cao_trao`, và quy tắc một đồ vật then chốt tô màu nổi.
 Tạo ảnh mẫu mỗi nhân vật của cả 2 bản (mặt trước, toàn thân) bằng `tools/gemimg.py`, làm bản Nhật trước, gửi anh duyệt. Lưu ảnh đã duyệt vào Drive `Kenh-truyen/00_ho_so_kenh/`.

@@ -1,11 +1,12 @@
 # Flow chốt: từ nguyên liệu đến bài đăng (14/12/2026; 18/12/2026: chuyển sang ảnh lướt, mỗi bài một truyện trọn; 18/12/2026: 2 thị trường Nhật – Việt, ra kênh Nhật trước)
 
-**Định dạng chung:** bài ảnh lướt TikTok (photo), nét bút chì tô màu nhẹ, mỗi bài là **một truyện trọn**, chỉ có chữ và nhạc, không giọng đọc.
+**Định dạng chung:** bài ảnh lướt TikTok (photo), mỗi bài là **một truyện trọn**, chỉ có chữ và nhạc, không giọng đọc.
 
 **Hai thị trường, hai tài khoản riêng. Kênh Nhật ra trước.** Dùng chung hồ sơ vai, ý tưởng, dàn ý. Từ bước 2b, mỗi nước có kịch bản, tranh và khuôn ảnh riêng.
 
 | | Kênh Nhật (ra trước) | Kênh Việt |
 |---|---|---|
+| Nét vẽ (anh chốt 18/12) | Anime ấm như video mẫu của anh: nắng chiều vàng, tông be – nâu gỗ, nét mảnh, mặt rõ cảm xúc | Bút chì tô màu nhẹ, nền kem (theo 34 kênh Việt). Khi mở kênh Việt: vẽ thử 1 cảnh cả 2 kiểu để anh chọn |
 | Số ảnh | 12–20 | 25–35 |
 | Khung | 1080×1350 (4:5), tranh tràn khung | 1080×1440 (3:4), chữ trên, tranh dưới |
 | Chữ | Thoại trong bong bóng chữ dọc (縦書き); lời kể là ô vuông ngắn; nội tâm trên nền tối | Lời kể 20–35 chữ ở trên; thoại trong bong bóng |

@@ -10,7 +10,7 @@
 ## Mục tiêu
 **Thị trường (anh chốt 18/12):** Nhật và Việt Nam, **2 tài khoản TikTok riêng**, **ra kênh Nhật trước**. Dùng chung dàn ý; kịch bản, tranh, khuôn ảnh bản địa hóa riêng. Em viết tiếng Nhật và tiếng Việt; mọi dòng tiếng Nhật kèm bản dịch tiếng Việt để anh duyệt.
 
-Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt** (TikTok photo, 25–35 ảnh khung 3:4, **mỗi bài một truyện trọn**, logic xuyên suốt), nét **bút chì tô màu nhẹ**, chữ tiếng Việt trên nền giấy kem, **chỉ có chữ và nhạc, không giọng đọc**. Dựa trên kết quả học 34 kênh / 1.591 video (xem `kenh-truyen/docs/hoc-34-kenh.md`).
+Lập một kênh TikTok mới kể truyện gia đình dạng **ảnh lướt** (TikTok photo, 25–35 ảnh khung 3:4, **mỗi bài một truyện trọn**, logic xuyên suốt), nét vẽ: **kênh Nhật anime ấm** (theo video mẫu anh tạo), **kênh Việt bút chì tô màu nhẹ** trên nền giấy kem, **chỉ có chữ và nhạc, không giọng đọc**. Dựa trên kết quả học 34 kênh / 1.591 video (xem `kenh-truyen/docs/hoc-34-kenh.md`).
 
 ## Tài liệu và nơi lưu
 | Thứ | Ở đâu |
@@ -53,8 +53,9 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [x] 9 đề xuất khuôn kênh Nhật + flow 2 nhánh: anh duyệt, đã áp vào flow, skill, nguyên tắc (18/12)
 - [x] Viết công cụ xuất song ngữ `tools/xuat_anh.py`, chạy thử tranh giả (18/12). Chờ anh duyệt khuôn qua ảnh mẫu
 - [x] Anh chốt: ảnh lướt không giọng là định dạng chính; thử video sau 5 bài kênh Nhật. Công cụ có thêm vệt tập trung (`hieu_ung`) và bản duyệt Nhật kèm dịch Việt (18/12)
-- [ ] 9 đề xuất sửa khuôn Nhật sau khi đối chiếu ponko/youichi/honda/tamako (khung 1:1 ô tranh viền, chữ to, bong bóng đen/ý nghĩ, tiếng động, đỏ từng từ, ảnh bìa, thẻ cuối, phông manga, 14–22 ảnh): CHỜ ANH DUYỆT
-- [ ] Anh chốt nét vẽ: bút chì tô màu nhẹ (đã chốt trước) hay anime ấm như video mẫu
+- [ ] 9 đề xuất sửa khuôn Nhật sau khi đối chiếu ponko/youichi/honda/tamako (em rút đề xuất khung 1:1 vì tranh anime hợp khung tràn 4:5; còn: chữ to, bong bóng đen/ý nghĩ, tiếng động, đỏ từng từ, ảnh bìa, thẻ cuối, phông manga, 14–22 ảnh): CHỜ ANH DUYỆT
+- [x] Anh chốt nét vẽ (18/12): kênh Nhật anime ấm như video mẫu, kênh Việt giữ bút chì (thử 2 kiểu khi mở kênh Việt). Đã ghi STYLE vào skill, bật nhãn AI khi đăng
+- [ ] Xin anh prompt/công cụ đã tạo video mẫu để khớp màu
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
 - [ ] Anh tạo kho GitHub `kenh-truyen`
 - [ ] Anh chốt 4 điểm bước 0: bối cảnh (a: tiệm ăn / món gia truyền, b: nhà chồng tiền bạc làm dâu, c: chia gia tài thử thách anh em), người kể "tôi", giọng đọc (đề xuất: không), tên kênh

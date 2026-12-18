@@ -39,3 +39,5 @@
 3. Mọi chữ tiếng Nhật đều kèm bản dịch tiếng Việt để anh duyệt.
 4. Truyện hư cấu ghi rõ "※この物語はフィクションです". Không bao giờ ghi "dựa trên chuyện có thật".
 5. Kênh Nhật ra trước. Kênh Việt dùng lại dàn ý của các truyện Nhật mạnh nhất.
+6. Nét vẽ riêng mỗi kênh: Nhật anime ấm, Việt bút chì tô màu nhẹ (anh chốt 18/12).
+7. Tranh do AI vẽ: khi đăng bật nhãn "Nội dung do AI tạo" của TikTok. 5 bài đầu kênh Nhật theo dõi bình luận chê tranh AI ("AI絵") và báo anh.
