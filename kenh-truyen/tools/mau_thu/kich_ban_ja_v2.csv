@@ -1,0 +1,5 @@
+anh_so,loai,thoai,bong,loi_ke,chu_do,tu_khoa_do,vi,mo_ta_canh,nhan_vat,tong_mau,do_vat_nhan,anh,hoi_tuong,hieu_ung,am_thanh
+1,canh,義母:うちの嫁に/ふさわしく/ないのよ,trai_tren,結婚して三年。,1,,"Lời kể: Cưới nhau ba năm. / Mẹ chồng: Loại con dâu như cô không xứng với nhà này đâu.",,,,,"=02@0.33,0.45,0.62",,,
+2,canh,義母:この家も会社も/全部/息子のもの | 義母:嫁は黙って/お茶でも/出しなさい,trai_tren | phai_duoi:den,,,息子のもの,"Mẹ chồng: Nhà này, công ty này, tất cả là của con trai tôi. / Mẹ chồng (câu ác ý): Làm dâu thì im mà đi pha trà.",,,,,"=02@0.4,0.5,0.75",,,
+3,canh,私:お義母さん、/この書類を/もう一度/見てください | 私:（やっと/この日が/来た）,phai_tren | trai_duoi:nghi,,,,"Tôi: Mẹ ơi, mẹ xem lại tờ giấy này một lần nữa đi ạ. / Tôi (nghĩ): Cuối cùng ngày này cũng đến.",,,,,"=03@0.6,0.5,0.6",,,
+4,canh,義母:えっ…/代表取締役…/あんたの/名前…？ | 私:はい。/三年前から/私が社長です,trai_tren | phai_duoi,,,社長,"Mẹ chồng: Hả… tổng giám đốc… là tên cô…? / Tôi: Vâng. Ba năm nay, con là giám đốc.",,,,,"=04@0.5,0.5,0.75",,tap_trung@0.35;0.45,ガーン@0.26;0.86:do

@@ -7,7 +7,7 @@
 | | Kênh Nhật (ra trước) | Kênh Việt |
 |---|---|---|
 | Nét vẽ (anh chốt 18/12) | Anime ấm như video mẫu của anh: nắng chiều vàng, tông be – nâu gỗ, nét mảnh, mặt rõ cảm xúc | Bút chì tô màu nhẹ, nền kem (theo 34 kênh Việt). Khi mở kênh Việt: vẽ thử 1 cảnh cả 2 kiểu để anh chọn |
-| Số ảnh | 12–20 | 25–35 |
+| Số ảnh | 14–22 (+ thẻ cuối) | 25–35 |
 | Khung | 1080×1350 (4:5), tranh tràn khung | 1080×1440 (3:4), chữ trên, tranh dưới |
 | Chữ | Thoại trong bong bóng chữ dọc (縦書き); lời kể là ô vuông ngắn; nội tâm trên nền tối | Lời kể 20–35 chữ ở trên; thoại trong bong bóng |
 | Nhạc | Vui hoặc hợp chủ đề | Piano, violin nhẹ |
@@ -107,29 +107,32 @@ Mỗi dòng một ảnh, các cột:
 
 ## Bước 2b-ja: Kịch bản ảnh nhánh Nhật (`kich_ban_ja.csv`)
 Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ**. Mỗi dòng một ảnh, các cột:
-`anh_so, loai, thoai, bong, loi_ke, chu_do, vi, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong, hieu_ung`
+`anh_so, loai, thoai, bong, loi_ke, chu_do, tu_khoa_do, vi, mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong, hieu_ung, am_thanh`
 - `loai`:
   - `canh`: tranh tràn khung.
   - `canh_trong`: bối cảnh không người.
   - `noi_tam`: tranh phủ tối, chữ trắng là ý nghĩ thật của nhân vật. Dùng cho kẻ xấu hai mặt: ngoài ngọt (bong bóng trắng), trong độc (nền tối).
   - `the_chu`: nền đen, chữ dọc to, ví dụ "8年前に遡る".
 - `thoai`: một hoặc nhiều bong bóng, ngăn bằng ` | `, dạng `người nói:câu` (ví dụ `夫:親父なりに考えてるんだよ | 私:……え？`). Mỗi bong bóng dưới 25 ký tự. Người nói chỉ để soát, không in ra. Dấu `/` trong câu = ngắt sang cột mới; nên ngắt ở chỗ tự nhiên (`あんたの子に/お祝い？/3千円で/十分でしょ`), không để máy cắt đôi một từ.
-- `bong`: vị trí từng bong bóng, cùng thứ tự với `thoai`: `phai_tren`, `trai_tren`, `phai_duoi`, `trai_duoi`, `giua`.
+- `bong`: vị trí từng bong bóng, cùng thứ tự với `thoai`: `phai_tren`, `trai_tren`, `phai_duoi`, `trai_duoi`, `giua` (hoặc `x;y` tỉ lệ 0–1). Thêm kiểu sau dấu `:`: `:den` = bong bóng đen chữ trắng cho câu ác ý nói ra trong cảnh; `:nghi` = bong bóng ý nghĩ, đuôi chấm tròn. Không ghi = bong bóng trắng thường.
+- Mỗi đoạn giữa hai dấu `/` tối đa 7 ký tự (bong bóng gai 6). Bong bóng không rộng quá 60% khung; công cụ cảnh báo nếu vượt.
 - `loi_ke`: ô lời kể vuông chữ dọc, dưới 25 ký tự, chỉ ghi thời gian, bối cảnh hoặc một ý ngắn: "出産から三日後。"
-- `chu_do`: số thứ tự bong bóng in đỏ (thường `1`; nhiều thì `1,2`). Bong bóng đỏ vẽ dạng gai, chữ to hơn. Với `noi_tam`, `the_chu`: điền bất kỳ = chữ đỏ.
+- `chu_do`: số thứ tự bong bóng gai chữ to (câu gắt, thường `1`). Với `noi_tam`, `the_chu`: điền bất kỳ = chữ đỏ.
+- `tu_khoa_do`: từ in đỏ trong câu, ngăn bằng dấu phẩy (ví dụ `息子のもの,社長`). Dùng cho con số, đồ vật, chữ then chốt; không tô đỏ cả câu.
+- `am_thanh`: chữ tiếng động to, nghiêng, viền trắng: `ズバッ@phai_duoi`, nhiều cái ngăn ` | `, thêm `:do` = chữ đỏ (`ガーン@0.26;0.86:do`). Gần như ảnh nào có hành động cũng nên có: ガチャッ (mở cửa), ドンッ (đập bàn), ズバッ (câu đâm thẳng), ニヤ (cười nham hiểm), ガーン (sốc).
 - `vi`: bản dịch tiếng Việt của mọi chữ trên ảnh, để anh duyệt. Không in ra.
 - Các cột `mo_ta_canh, nhan_vat, tong_mau, do_vat_nhan, anh, hoi_tuong, hieu_ung` giống nhánh Việt.
 - **Bản duyệt:** công cụ tự xuất thêm thư mục `xuat/duyet/`, mỗi ảnh Nhật có dải dịch tiếng Việt (lấy từ cột `vi`) ở dưới. Anh duyệt bản Nhật bằng thư mục này. Bản duyệt không đăng.
 
-### Khung truyện Nhật (12–20 ảnh)
+### Khung truyện Nhật (14–22 ảnh + thẻ cuối)
 | Hồi | Ảnh | Việc cần làm |
 |---|---|---|
-| 1. Mở | 1–2 | Câu gắt nhất của kẻ xấu (chữ đỏ), hoặc kẻ xấu tự kể cái kết bằng giọng khoe |
+| 1. Mở | 1–2 | Ảnh bìa: câu gắt nhất của kẻ xấu (bong bóng gai), hoặc kẻ xấu tự kể cái kết bằng giọng khoe |
 | 2. Đặt nền | 3–5 | Ô lời kể thời gian, bối cảnh; "私" là ai; thẻ đen nhảy thời gian nếu cần |
-| 3. Leo thang | 6–14 | 2–3 lần vượt giới hạn có đồ vật hoặc con số; mặt ngoài/mặt trong (表/裏); chồng đứng giữa né tránh |
-| 4. Lật và khép | 15–20 | Chửi bằng lý lẽ 3 bước (正論パンチ) hoặc bằng chứng lộ ra; người thứ ba phán xử; cú hả dạ (スカッと); câu kết |
+| 3. Leo thang | 6–15 | 2–3 lần vượt giới hạn có đồ vật hoặc con số; mặt ngoài/mặt trong (表/裏); chồng đứng giữa né tránh |
+| 4. Lật và khép | 16–22 | Chửi bằng lý lẽ 3 bước (正論パンチ) hoặc bằng chứng lộ ra; người thứ ba phán xử; cú hả dạ (スカッと); câu kết |
 
-- Ảnh cuối có dòng nhỏ "※この物語はフィクションです" (truyện hư cấu). Không ghi "dựa trên chuyện có thật".
+- Công cụ tự thêm **thẻ cuối** 「次のお話も/フォローして/待っててね」 (truyện tiếp theo, theo dõi kênh và chờ nhé) kèm @tên kênh và dòng "※この物語はフィクションです" (truyện hư cấu). Không ghi "dựa trên chuyện có thật".
 - Dàn nhân vật Nhật cố định cho cả kênh. Kẻ xấu quen mặt có biệt danh (kiểu ズル子). Bài nào cũng trọn, không treo.
 - Văn phong:
   - Thoại ngắn, có câu cảm thán một chữ đứng riêng một ảnh: 「は？」「え…？」「ぐっ」.
@@ -175,14 +178,18 @@ Viết từ cùng dàn ý, **bản địa hóa chứ không dịch từng chữ*
 
 ## Khuôn ảnh Nhật (bước 5)
 - 1080×1350 (4:5). Tranh tràn khung, cắt vừa khung.
-- Bong bóng thoại trắng viền đen, chữ dọc (縦書き) đọc từ phải sang trái. Font Noto Sans JP đậm. `chu_do = 1`: chữ đỏ, to hơn.
+- Bong bóng thoại trắng viền đen, chữ dọc (縦書き) đọc từ phải sang trái, bầu dục mập, chữ lấp gần kín. Cỡ chữ (khung 1080): thoại 58px, câu gắt 84px trong bong bóng gai, lời kể 44px, thẻ chữ 96px, tiếng động 118px (theo ponko ~60/~100px).
+- Phông kiểu truyện tranh: kana nét thanh đậm (Noto Serif JP), chữ Hán nét đều (Noto Sans JP Black).
+- 4 kiểu bong bóng: thường, gai (câu gắt), đen (câu ác ý), ý nghĩ.
 - Ô lời kể: vuông, nền kem, viền đen, chữ dọc, đặt góc trên phải.
 - `noi_tam`: phủ tối tranh 70%, chữ trắng dọc giữa ảnh.
 - `the_chu`: nền đen, chữ trắng dọc to giữa ảnh.
 - Hồi tưởng: phủ xám.
-- Ảnh cuối thêm "※この物語はフィクションです" chữ nhỏ ở đáy.
+- **Ảnh 1 là ảnh bìa:** viền màu kênh (`--mau-kenh`), chữ to hơn 12%. Câu gắt nhất đặt ở đây.
+- **Đóng dấu** @tên kênh nhỏ góc dưới phải mọi ảnh (`--kenh @tên`), chống lấy cắp như honda, tamako.
+- **Thẻ cuối** mời theo dõi, nền kem viền màu kênh, kèm dòng truyện hư cấu.
 - Không chân trang số trang.
-- Xuất `01.jpg`…`20.jpg`. Kiểm tra: bong bóng không che mặt, chữ không tràn bong bóng, đúng thứ tự đọc.
+- Xuất `01.jpg`…`23.jpg`. Kiểm tra: bong bóng không che mặt, chữ không tràn bong bóng, đúng thứ tự đọc.
 
 ## Nhạc (bước 6, anh chọn trong TikTok)
 - Nhạc không lời nhẹ trong thư viện TikTok: piano, violin, hộp nhạc. Ví dụ: "Violin and Bow", "Deep Reflection", "Moonlit Letter", "Silent Drizzle on Keys", "Paper Rain Window".

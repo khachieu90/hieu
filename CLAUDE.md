@@ -53,7 +53,7 @@ Hiện đang lưu trong kho `khachieu90/hieu`, nhánh `claude/tiktok-storytellin
 - [x] 9 đề xuất khuôn kênh Nhật + flow 2 nhánh: anh duyệt, đã áp vào flow, skill, nguyên tắc (18/12)
 - [x] Viết công cụ xuất song ngữ `tools/xuat_anh.py`, chạy thử tranh giả (18/12). Chờ anh duyệt khuôn qua ảnh mẫu
 - [x] Anh chốt: ảnh lướt không giọng là định dạng chính; thử video sau 5 bài kênh Nhật. Công cụ có thêm vệt tập trung (`hieu_ung`) và bản duyệt Nhật kèm dịch Việt (18/12)
-- [ ] 9 đề xuất sửa khuôn Nhật sau khi đối chiếu ponko/youichi/honda/tamako (em rút đề xuất khung 1:1 vì tranh anime hợp khung tràn 4:5; còn: chữ to, bong bóng đen/ý nghĩ, tiếng động, đỏ từng từ, ảnh bìa, thẻ cuối, phông manga, 14–22 ảnh): CHỜ ANH DUYỆT
+- [x] Khuôn Nhật v2 (anh duyệt 18/12, đối chiếu ponko/youichi/honda/tamako): chữ to, bong bóng mập, 4 kiểu bong bóng (thường/gai/đen/ý nghĩ), cột `am_thanh`, `tu_khoa_do`, ảnh bìa viền màu kênh, thẻ cuối mời theo dõi, đóng dấu @kênh, phông kana kiểu truyện tranh, 14–22 ảnh. Giữ khung tràn 4:5
 - [x] Anh chốt nét vẽ (18/12): kênh Nhật anime ấm như video mẫu, kênh Việt giữ bút chì (thử 2 kiểu khi mở kênh Việt). Đã ghi STYLE vào skill, bật nhãn AI khi đăng
 - [ ] Xin anh prompt/công cụ đã tạo video mẫu để khớp màu
 - [ ] Anh bật thanh toán Gemini (17/12: Gemini báo 402, hết tiền trả trước)
